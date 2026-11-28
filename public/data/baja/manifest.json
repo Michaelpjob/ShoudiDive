@@ -194,7 +194,7 @@
         25.0
       ],
       "tz": "America/Los_Angeles",
-      "generated_at": "2026-11-28T07:41:18Z"
+      "generated_at": "2026-11-28T18:44:46Z"
     },
     "wave": {
       "height_range_m": [
@@ -210,15 +210,15 @@
         "height": 110
       },
       "source": "NOAA gfswave (WaveWatch III)",
-      "generated_at": "2026-11-28T07:41:23Z",
+      "generated_at": "2026-11-28T18:44:52Z",
       "windows": {
         "now": {
           "url": "/data/wave_now.png",
-          "valid_at": "2026-11-28T00:00:00Z"
+          "valid_at": "2026-11-28T12:00:00Z"
         },
         "max_3d": {
           "url": "/data/wave_max_3d.png",
-          "valid_at": "2026-11-28T00:00:00Z"
+          "valid_at": "2026-11-28T12:00:00Z"
         }
       }
     },
@@ -238,11 +238,11 @@
       ],
       "unit": "kt",
       "vector_convention": "direction_to",
-      "generated_at": "2026-11-28T07:41:24Z",
+      "generated_at": "2026-11-28T18:44:52Z",
       "best_window": {
-        "day": 2,
+        "day": 1,
         "bucket": "predawn",
-        "mean_kt": 0.4
+        "mean_kt": 0.38
       }
     },
     "sst": {
@@ -253,30 +253,30 @@
       "scale": "linear",
       "unit": "degC",
       "grid": {
-        "width": 576,
-        "height": 531
+        "width": 231,
+        "height": 212
       },
-      "generated_at": "2026-11-28T07:34:51Z",
+      "generated_at": "2026-11-28T18:35:29Z",
       "windows": {
         "1d": {
           "url": "/data/sst_1d.png",
           "dates": [
-            "2026-11-25"
+            "2026-11-27"
           ]
         },
         "2d": {
           "url": "/data/sst_2d.png",
           "dates": [
-            "2026-11-24",
-            "2026-11-25"
+            "2026-11-26",
+            "2026-11-27"
           ]
         },
         "3d": {
           "url": "/data/sst_3d.png",
           "dates": [
-            "2026-11-23",
-            "2026-11-24",
-            "2026-11-25"
+            "2026-11-25",
+            "2026-11-26",
+            "2026-11-27"
           ]
         }
       },
@@ -292,11 +292,11 @@
             "name": "Tanner Bank",
             "lat": 32.418,
             "lng": -119.535,
-            "wtmp_c": 19.27,
+            "wtmp_c": 19.32,
             "mur_c": null,
             "residual_c": null,
-            "n_samples": 129,
-            "age_hours": 0.7,
+            "n_samples": 130,
+            "age_hours": 0.8,
             "skipped": "no MUR coverage at buoy location"
           },
           {
@@ -304,11 +304,11 @@
             "name": "Santa Monica Basin",
             "lat": 33.765,
             "lng": -119.077,
-            "wtmp_c": 22.52,
+            "wtmp_c": 22.45,
             "mur_c": null,
             "residual_c": null,
-            "n_samples": 129,
-            "age_hours": 0.7,
+            "n_samples": 128,
+            "age_hours": 0.8,
             "skipped": "no MUR coverage at buoy location"
           },
           {
@@ -316,11 +316,11 @@
             "name": "Cape San Martin",
             "lat": 35.763,
             "lng": -121.893,
-            "wtmp_c": 17.66,
+            "wtmp_c": 17.54,
             "mur_c": null,
             "residual_c": null,
-            "n_samples": 126,
-            "age_hours": 0.7,
+            "n_samples": 120,
+            "age_hours": 0.8,
             "skipped": "no MUR coverage at buoy location"
           },
           {
@@ -328,11 +328,11 @@
             "name": "Monterey",
             "lat": 36.787,
             "lng": -122.408,
-            "wtmp_c": 19.37,
+            "wtmp_c": 19.34,
             "mur_c": null,
             "residual_c": null,
-            "n_samples": 134,
-            "age_hours": 0.7,
+            "n_samples": 132,
+            "age_hours": 0.8,
             "skipped": "no MUR coverage at buoy location"
           }
         ]
@@ -342,12 +342,13 @@
         "layers": [
           {
             "name": "upwelling",
-            "contrib_frac": 0.001,
-            "max_abs_c": 0.088
+            "contrib_frac": 0.002,
+            "max_abs_c": 0.192
           }
         ]
       },
-      "source": "MUR L4 SST (1 km)",
+      "source": "NOAA Geo-polar blended SST",
+      "source_fallback": true,
       "history_summary_url": "/data/sst/summary.json",
       "forecast_summary_url": "/data/sst5d/summary.json"
     },
@@ -367,21 +368,21 @@
         "1d": {
           "url": "/data/chl_1d.png",
           "dates": [
-            "2026-11-25",
-            "2026-11-26"
+            "2026-11-26",
+            "2026-11-27"
           ],
           "blended": true,
-          "coverage_frac": 0.556,
-          "mean_age_days": 2.0,
+          "coverage_frac": 0.557,
+          "mean_age_days": 1.02,
           "sources": {
             "aqua_modis_nrt": {
               "label": "AQUA_MODIS NRT 4km",
               "priority": 1,
-              "freshest_date": "2026-11-25",
-              "age_days": 3,
+              "freshest_date": "2026-11-27",
+              "age_days": 1,
               "frames_used": 1,
-              "valid_cells_in_source": 268,
-              "cells_owned": 0
+              "valid_cells_in_source": 115,
+              "cells_owned": 115
             },
             "s3a_olci_nrt": {
               "label": "S3A_OLCI ERR-NRT 4km",
@@ -390,16 +391,16 @@
               "age_days": 2,
               "frames_used": 1,
               "valid_cells_in_source": 2533,
-              "cells_owned": 2533
+              "cells_owned": 78
             },
             "cmems_globcolour": {
               "label": "Copernicus Marine GlobColour L4 (EU, gap-free)",
               "priority": 6,
-              "freshest_date": "2026-11-26",
-              "age_days": 2,
+              "freshest_date": "2026-11-27",
+              "age_days": 1,
               "frames_used": 1,
               "valid_cells_in_source": 3370,
-              "cells_owned": 915
+              "cells_owned": 3260
             }
           },
           "age_days_url": "/data/chl_1d_age_days.png",
@@ -438,22 +439,22 @@
         "2d": {
           "url": "/data/chl_2d.png",
           "dates": [
-            "2026-11-22",
             "2026-11-25",
-            "2026-11-26"
+            "2026-11-26",
+            "2026-11-27"
           ],
           "blended": true,
           "coverage_frac": 0.557,
-          "mean_age_days": 3.0,
+          "mean_age_days": 2.13,
           "sources": {
             "aqua_modis_nrt": {
               "label": "AQUA_MODIS NRT 4km",
               "priority": 1,
-              "freshest_date": "2026-11-25",
-              "age_days": 3,
+              "freshest_date": "2026-11-27",
+              "age_days": 1,
               "frames_used": 2,
-              "valid_cells_in_source": 795,
-              "cells_owned": 5
+              "valid_cells_in_source": 383,
+              "cells_owned": 383
             },
             "s3a_olci_nrt": {
               "label": "S3A_OLCI ERR-NRT 4km",
@@ -462,16 +463,16 @@
               "age_days": 2,
               "frames_used": 2,
               "valid_cells_in_source": 2712,
-              "cells_owned": 2712
+              "cells_owned": 75
             },
             "cmems_globcolour": {
               "label": "Copernicus Marine GlobColour L4 (EU, gap-free)",
               "priority": 6,
-              "freshest_date": "2026-11-26",
-              "age_days": 2,
+              "freshest_date": "2026-11-27",
+              "age_days": 1,
               "frames_used": 2,
               "valid_cells_in_source": 3370,
-              "cells_owned": 739
+              "cells_owned": 2998
             }
           },
           "age_days_url": "/data/chl_2d_age_days.png",
@@ -513,20 +514,21 @@
             "2026-11-22",
             "2026-11-24",
             "2026-11-25",
-            "2026-11-26"
+            "2026-11-26",
+            "2026-11-27"
           ],
           "blended": true,
           "coverage_frac": 0.557,
-          "mean_age_days": 4.0,
+          "mean_age_days": 3.72,
           "sources": {
             "aqua_modis_nrt": {
               "label": "AQUA_MODIS NRT 4km",
               "priority": 1,
-              "freshest_date": "2026-11-25",
-              "age_days": 3,
-              "frames_used": 2,
-              "valid_cells_in_source": 795,
-              "cells_owned": 5
+              "freshest_date": "2026-11-27",
+              "age_days": 1,
+              "frames_used": 3,
+              "valid_cells_in_source": 808,
+              "cells_owned": 808
             },
             "s3a_olci_nrt": {
               "label": "S3A_OLCI ERR-NRT 4km",
@@ -535,16 +537,16 @@
               "age_days": 2,
               "frames_used": 3,
               "valid_cells_in_source": 2719,
-              "cells_owned": 2719
+              "cells_owned": 67
             },
             "cmems_globcolour": {
               "label": "Copernicus Marine GlobColour L4 (EU, gap-free)",
               "priority": 6,
-              "freshest_date": "2026-11-26",
-              "age_days": 2,
+              "freshest_date": "2026-11-27",
+              "age_days": 1,
               "frames_used": 3,
               "valid_cells_in_source": 3370,
-              "cells_owned": 732
+              "cells_owned": 2583
             }
           },
           "age_days_url": "/data/chl_3d_age_days.png",
@@ -581,7 +583,7 @@
           }
         }
       },
-      "source": "S3A_OLCI ERR-NRT 4km"
+      "source": "Copernicus Marine GlobColour L4 (EU, gap-free)"
     },
     "kd490": {
       "range": [
@@ -621,8 +623,8 @@
     "sst7d": {
       "summary_url": "/data/sst/summary.json",
       "grid": {
-        "width": 576,
-        "height": 531
+        "width": 231,
+        "height": 212
       },
       "range": [
         14.0,
@@ -630,7 +632,7 @@
       ],
       "scale": "linear",
       "unit": "degC",
-      "generated_at": "2026-11-28T07:34:51Z",
+      "generated_at": "2026-11-28T18:35:29Z",
       "tz": "UTC"
     },
     "sst5d": {
@@ -647,8 +649,8 @@
       "scale": "linear",
       "unit": "degC",
       "grid": {
-        "width": 576,
-        "height": 531
+        "width": 231,
+        "height": 212
       },
       "method": "persistence_decay",
       "beta": true
@@ -663,7 +665,7 @@
         "height": 110
       },
       "source": "NOAA CPC Global Unified Daily Precip (7-day cumulative)",
-      "generated_at": "2026-11-28T07:35:47Z",
+      "generated_at": "2026-11-28T18:38:27Z",
       "windows": {
         "now": {
           "url": "/data/precip_7d.png",
@@ -693,17 +695,17 @@
       "source": "viz_predict (PREDICTED)",
       "beta": true,
       "beta_reason": "NorCal predictions unvalidated; chl input affected by gap-fill",
-      "generated_at": "2026-11-28T07:40:35Z",
+      "generated_at": "2026-11-28T18:43:50Z",
       "windows": {
         "now": {
           "url": "/data/viz_p50_ft.png",
           "p10_url": "/data/viz_p10_ft.png",
           "p90_url": "/data/viz_p90_ft.png",
           "quality_url": "/data/viz_quality.png",
-          "valid_at": "2026-11-28T07:40:35Z"
+          "valid_at": "2026-11-28T18:43:50Z"
         }
       }
     }
   },
-  "generated_at": "2026-11-28T07:35:44Z"
+  "generated_at": "2026-11-28T18:38:25Z"
 }
