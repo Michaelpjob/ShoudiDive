@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-01T21:37:17Z",
+  "generated_at": "2026-12-02T01:01:40Z",
   "tz": "America/Los_Angeles",
   "anchor_date": "2026-12-01",
   "hrrr_cycle": "2026-12-01T18:00:00Z",
-  "gfs_cycle": "2026-12-01T12:00:00Z",
+  "gfs_cycle": "2026-12-01T18:00:00Z",
   "buckets_def": [
     {
       "name": "predawn",
@@ -80,10 +80,11 @@
           "day": 0,
           "bucket": "evening",
           "hours": [
-            19
+            19,
+            20
           ],
-          "mean_kt": 12.7,
-          "min_kt": 12.7,
+          "mean_kt": 12.4,
+          "min_kt": 12.1,
           "max_kt": 12.7,
           "mean_dir_deg": 335.0,
           "uv_url": "/data/wind/buckets/d0_evening_uv.png",
@@ -100,7 +101,38 @@
       "label": "+1",
       "weekday": "Wednesday",
       "confidence": "high",
-      "buckets": [],
+      "buckets": [
+        {
+          "day": 1,
+          "bucket": "predawn",
+          "hours": [
+            4
+          ],
+          "mean_kt": 11.1,
+          "min_kt": 11.1,
+          "max_kt": 11.1,
+          "mean_dir_deg": 218.0,
+          "uv_url": "/data/wind/buckets/d1_predawn_uv.png",
+          "sources": [
+            "hrrr"
+          ]
+        },
+        {
+          "day": 1,
+          "bucket": "afternoon",
+          "hours": [
+            17
+          ],
+          "mean_kt": 15.1,
+          "min_kt": 15.1,
+          "max_kt": 15.1,
+          "mean_dir_deg": 203.0,
+          "uv_url": "/data/wind/buckets/d1_afternoon_uv.png",
+          "sources": [
+            "hrrr"
+          ]
+        }
+      ],
       "hourly_url_template": "/data/wind/hourly/d1_h{HH}_uv.png"
     },
     {
@@ -118,7 +150,23 @@
       "label": "+3",
       "weekday": "Friday",
       "confidence": "medium",
-      "buckets": [],
+      "buckets": [
+        {
+          "day": 3,
+          "bucket": "afternoon",
+          "hours": [
+            17
+          ],
+          "mean_kt": 8.3,
+          "min_kt": 8.3,
+          "max_kt": 8.3,
+          "mean_dir_deg": 322.0,
+          "uv_url": "/data/wind/buckets/d3_afternoon_uv.png",
+          "sources": [
+            "gfs"
+          ]
+        }
+      ],
       "hourly_url_template": "/data/wind/hourly/d3_h{HH}_uv.png"
     },
     {
@@ -150,9 +198,9 @@
     }
   ],
   "best_window": {
-    "day": 0,
-    "bucket": "evening",
-    "mean_kt": 12.7
+    "day": 3,
+    "bucket": "afternoon",
+    "mean_kt": 8.3
   },
   "speed_range": [
     0.0,
