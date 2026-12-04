@@ -1,10 +1,10 @@
-# Validation watchdog — 2026-12-04T06:18Z
+# Validation watchdog — 2026-12-04T18:20Z
 
 **4 finding(s)** flagged across the gated rules. Each finding includes a suggested action; the watchdog never modifies coefficients itself.
 
 ## Findings
 
-### 🔴 1. Only 20 observations in the last 24h (floor: 50)
+### 🔴 1. Only 19 observations in the last 24h (floor: 50)
 
 Multiple scrapers may be silently broken.
 
@@ -16,15 +16,15 @@ A required upstream data source failed the latest feed-health probe.
 
 **Suggested action:** Inspect `pipeline/validation/data/feed_health.json`, then retry the affected fetch workflow after confirming the upstream feed recovered.
 
-### ⚠️ 3. 3 non-critical external feed(s) are red
+### ⚠️ 3. 5 non-critical external feed(s) are red
 
-Red feeds: chl_climo_modis_pfeg, osm_overpass_main, ingest_reddit. Fallbacks may keep the model running, but redundancy is degraded.
+Red feeds: chl_dineof_sci_9km, kd490_dineof_9km, chl_climo_modis_pfeg, osm_overpass_main, ingest_reddit. Fallbacks may keep the model running, but redundancy is degraded.
 
 **Suggested action:** Check `pipeline/check_feeds.py` probe URLs and the latest refresh logs for source-specific failures.
 
-### 🔴 4. Published-data freshness gate found 3 issue(s)
+### 🔴 4. Published-data freshness gate found 2 issue(s)
 
-Freshness/completeness failures: kd490:layer_date_stale, swell5d:summary_day_sparse, sst:sst_source_query_failed.
+Freshness/completeness failures: kd490:layer_date_stale, sst:sst_source_query_failed.
 
 **Suggested action:** Open `pipeline/validation/data/freshness_health.json`; fix the failing fetcher or rerun the matching workflow before trusting the deploy.
 
@@ -32,16 +32,17 @@ Freshness/completeness failures: kd490:layer_date_stale, swell5d:summary_day_spa
 
 | Zone | n | RMSE (ft) | Bias (ft) | Calibration | Pearson r |
 |---|---|---|---|---|---|
-| `bight_nearshore` | 2 | 11.59 | -7.09 | 50% | -1.00 |
-| `central_nearshore` | 1 | 0.97 | +0.97 | 100% | — |
+| `bight_islands` | 1 | 2.83 | +2.83 | 100% | — |
+| `bight_nearshore` | 2 | 16.08 | -14.22 | 100% | — |
+| `central_nearshore` | 1 | 1.74 | -1.74 | 100% | — |
 
 ## Per-source bias (informational)
 
 | Source | n | Mean residual (predicted − observed) |
 |---|---|---|
-| `cencoos` | 1 | +0.97 ft |
-| `dive-shop-diveviz` | 1 | -16.26 ft |
-| `dive-shop-justgetwet` | 1 | +2.08 ft |
+| `cencoos` | 1 | -1.74 ft |
+| `dive-shop-diveviz` | 1 | -21.72 ft |
+| `dive-shop-justgetwet` | 2 | -1.95 ft |
 
 ## How to act on this issue
 
