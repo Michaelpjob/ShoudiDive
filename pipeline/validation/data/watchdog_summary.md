@@ -1,10 +1,10 @@
-# Validation watchdog — 2026-12-05T06:18Z
+# Validation watchdog — 2026-12-05T18:15Z
 
 **4 finding(s)** flagged across the gated rules. Each finding includes a suggested action; the watchdog never modifies coefficients itself.
 
 ## Findings
 
-### 🔴 1. Only 15 observations in the last 24h (floor: 50)
+### 🔴 1. Only 19 observations in the last 24h (floor: 50)
 
 Multiple scrapers may be silently broken.
 
@@ -22,9 +22,9 @@ Red feeds: chl_climo_modis_pfeg, osm_overpass_main, ingest_reddit. Fallbacks may
 
 **Suggested action:** Check `pipeline/check_feeds.py` probe URLs and the latest refresh logs for source-specific failures.
 
-### 🔴 4. Published-data freshness gate found 4 issue(s)
+### 🔴 4. Published-data freshness gate found 3 issue(s)
 
-Freshness/completeness failures: kd490:layer_date_stale, precip:layer_date_stale, swell5d:summary_day_sparse, sst:sst_source_query_failed.
+Freshness/completeness failures: kd490:layer_date_stale, precip:layer_date_stale, sst:sst_source_query_failed.
 
 **Suggested action:** Open `pipeline/validation/data/freshness_health.json`; fix the failing fetcher or rerun the matching workflow before trusting the deploy.
 
@@ -32,17 +32,17 @@ Freshness/completeness failures: kd490:layer_date_stale, precip:layer_date_stale
 
 | Zone | n | RMSE (ft) | Bias (ft) | Calibration | Pearson r |
 |---|---|---|---|---|---|
-| `bight_islands` | 1 | 14.89 | +14.89 | 0% | — |
-| `bight_nearshore` | 2 | 11.32 | -2.59 | 0% | -1.00 |
-| `central_nearshore` | 1 | 4.89 | +4.89 | 0% | — |
+| `bight_islands` | 2 | 20.41 | +20.41 | 0% | — |
+| `bight_nearshore` | 2 | 10.32 | +0.01 | 0% | -1.00 |
+| `central_nearshore` | 1 | 2.99 | +2.99 | 0% | — |
 
 ## Per-source bias (informational)
 
 | Source | n | Mean residual (predicted − observed) |
 |---|---|---|
-| `cencoos` | 1 | +4.89 ft |
-| `dive-shop-diveviz` | 1 | -13.60 ft |
-| `dive-shop-justgetwet` | 2 | +11.66 ft |
+| `cencoos` | 1 | +2.99 ft |
+| `dive-shop-diveviz` | 1 | -10.30 ft |
+| `dive-shop-justgetwet` | 3 | +17.05 ft |
 
 ## How to act on this issue
 
