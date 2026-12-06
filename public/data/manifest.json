@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T06:25:35Z",
+  "generated_at": "2026-12-06T06:13:36Z",
   "bbox": [
     -128.5,
     31.8,
@@ -15,30 +15,30 @@
       "scale": "linear",
       "unit": "degC",
       "grid": {
-        "width": 586,
-        "height": 511
+        "width": 234,
+        "height": 206
       },
-      "generated_at": "2026-12-06T06:23:59Z",
+      "generated_at": "2026-12-06T06:11:32Z",
       "windows": {
         "1d": {
           "url": "/data/sst_1d.png",
           "dates": [
-            "2026-12-03"
+            "2026-12-04"
           ]
         },
         "2d": {
           "url": "/data/sst_2d.png",
           "dates": [
-            "2026-12-02",
-            "2026-12-03"
+            "2026-12-03",
+            "2026-12-04"
           ]
         },
         "3d": {
           "url": "/data/sst_3d.png",
           "dates": [
-            "2026-12-01",
             "2026-12-02",
-            "2026-12-03"
+            "2026-12-03",
+            "2026-12-04"
           ]
         }
       },
@@ -47,7 +47,7 @@
         "length_km": 60.0,
         "n_anchors_total": 5,
         "n_anchors_active": 5,
-        "rms_residual_c": 0.607,
+        "rms_residual_c": 0.466,
         "anchors": [
           {
             "stn": "46086",
@@ -55,9 +55,9 @@
             "lat": 32.499,
             "lng": -118.034,
             "wtmp_c": 21.18,
-            "mur_c": 22.28,
-            "residual_c": -1.1,
-            "n_samples": 18,
+            "mur_c": 22.06,
+            "residual_c": -0.88,
+            "n_samples": 17,
             "age_hours": 0.7,
             "skipped": null
           },
@@ -67,10 +67,10 @@
             "lat": 32.418,
             "lng": -119.535,
             "wtmp_c": 18.64,
-            "mur_c": 18.87,
-            "residual_c": -0.23,
-            "n_samples": 133,
-            "age_hours": 0.7,
+            "mur_c": 19.09,
+            "residual_c": -0.45,
+            "n_samples": 134,
+            "age_hours": 0.5,
             "skipped": null
           },
           {
@@ -79,10 +79,10 @@
             "lat": 33.765,
             "lng": -119.077,
             "wtmp_c": 21.88,
-            "mur_c": 22.31,
-            "residual_c": -0.43,
-            "n_samples": 127,
-            "age_hours": 0.7,
+            "mur_c": 21.92,
+            "residual_c": -0.04,
+            "n_samples": 128,
+            "age_hours": 0.5,
             "skipped": null
           },
           {
@@ -91,10 +91,10 @@
             "lat": 35.763,
             "lng": -121.893,
             "wtmp_c": 17.73,
-            "mur_c": 18.34,
-            "residual_c": -0.61,
-            "n_samples": 129,
-            "age_hours": 0.7,
+            "mur_c": 18.03,
+            "residual_c": -0.3,
+            "n_samples": 130,
+            "age_hours": 0.5,
             "skipped": null
           },
           {
@@ -105,8 +105,8 @@
             "wtmp_c": 19.17,
             "mur_c": 19.03,
             "residual_c": 0.14,
-            "n_samples": 135,
-            "age_hours": 0.7,
+            "n_samples": 136,
+            "age_hours": 0.5,
             "skipped": null
           }
         ]
@@ -121,7 +121,8 @@
           }
         ]
       },
-      "source": "MUR L4 SST (1 km)",
+      "source": "NOAA Geo-polar blended SST",
+      "source_fallback": true,
       "history_summary_url": "/data/sst/summary.json",
       "forecast_summary_url": "/data/sst5d/summary.json"
     },
@@ -141,11 +142,12 @@
         "1d": {
           "url": "/data/chl_1d.png",
           "dates": [
-            "2026-12-03"
+            "2026-12-03",
+            "2026-12-04"
           ],
           "blended": true,
-          "coverage_frac": 0.004,
-          "mean_age_days": 3.0,
+          "coverage_frac": 0.597,
+          "mean_age_days": 2.0,
           "sources": {
             "s3a_olci_nrt": {
               "label": "S3A_OLCI ERR-NRT 4km",
@@ -154,7 +156,16 @@
               "age_days": 3,
               "frames_used": 1,
               "valid_cells_in_source": 26,
-              "cells_owned": 26
+              "cells_owned": 0
+            },
+            "cmems_globcolour": {
+              "label": "Copernicus Marine GlobColour L4 (EU, gap-free)",
+              "priority": 6,
+              "freshest_date": "2026-12-04",
+              "age_days": 2,
+              "frames_used": 1,
+              "valid_cells_in_source": 3694,
+              "cells_owned": 3694
             }
           },
           "age_days_url": "/data/chl_1d_age_days.png",
@@ -194,11 +205,12 @@
           "url": "/data/chl_2d.png",
           "dates": [
             "2026-12-02",
-            "2026-12-03"
+            "2026-12-03",
+            "2026-12-04"
           ],
           "blended": true,
-          "coverage_frac": 0.115,
-          "mean_age_days": 4.0,
+          "coverage_frac": 0.598,
+          "mean_age_days": 3.0,
           "sources": {
             "s3a_olci_nrt": {
               "label": "S3A_OLCI ERR-NRT 4km",
@@ -207,7 +219,16 @@
               "age_days": 3,
               "frames_used": 2,
               "valid_cells_in_source": 712,
-              "cells_owned": 712
+              "cells_owned": 5
+            },
+            "cmems_globcolour": {
+              "label": "Copernicus Marine GlobColour L4 (EU, gap-free)",
+              "priority": 6,
+              "freshest_date": "2026-12-04",
+              "age_days": 2,
+              "frames_used": 2,
+              "valid_cells_in_source": 3694,
+              "cells_owned": 3694
             }
           },
           "age_days_url": "/data/chl_2d_age_days.png",
@@ -248,11 +269,12 @@
           "dates": [
             "2026-12-01",
             "2026-12-02",
-            "2026-12-03"
+            "2026-12-03",
+            "2026-12-04"
           ],
           "blended": true,
-          "coverage_frac": 0.156,
-          "mean_age_days": 5.0,
+          "coverage_frac": 0.598,
+          "mean_age_days": 4.0,
           "sources": {
             "s3a_olci_nrt": {
               "label": "S3A_OLCI ERR-NRT 4km",
@@ -261,7 +283,16 @@
               "age_days": 3,
               "frames_used": 3,
               "valid_cells_in_source": 963,
-              "cells_owned": 963
+              "cells_owned": 7
+            },
+            "cmems_globcolour": {
+              "label": "Copernicus Marine GlobColour L4 (EU, gap-free)",
+              "priority": 6,
+              "freshest_date": "2026-12-04",
+              "age_days": 2,
+              "frames_used": 3,
+              "valid_cells_in_source": 3695,
+              "cells_owned": 3695
             }
           },
           "age_days_url": "/data/chl_3d_age_days.png",
@@ -298,7 +329,7 @@
           }
         }
       },
-      "source": "S3A_OLCI ERR-NRT 4km"
+      "source": "Copernicus Marine GlobColour L4 (EU, gap-free)"
     },
     "wind": {
       "speed_range": [
@@ -465,14 +496,14 @@
       "source": "viz_predict (PREDICTED)",
       "beta": true,
       "beta_reason": "NorCal predictions unvalidated; chl input affected by gap-fill",
-      "generated_at": "2026-12-06T06:27:10Z",
+      "generated_at": "2026-12-06T06:16:23Z",
       "windows": {
         "now": {
           "url": "/data/viz_p50_ft.png",
           "p10_url": "/data/viz_p10_ft.png",
           "p90_url": "/data/viz_p90_ft.png",
           "quality_url": "/data/viz_quality.png",
-          "valid_at": "2026-12-06T06:27:10Z"
+          "valid_at": "2026-12-06T06:16:23Z"
         }
       }
     },
@@ -628,8 +659,8 @@
     "sst7d": {
       "summary_url": "/data/sst/summary.json",
       "grid": {
-        "width": 586,
-        "height": 511
+        "width": 234,
+        "height": 206
       },
       "range": [
         9.0,
@@ -637,7 +668,7 @@
       ],
       "scale": "linear",
       "unit": "degC",
-      "generated_at": "2026-12-06T06:23:59Z",
+      "generated_at": "2026-12-06T06:11:32Z",
       "tz": "UTC"
     },
     "sst5d": {
@@ -654,8 +685,8 @@
       "scale": "linear",
       "unit": "degC",
       "grid": {
-        "width": 586,
-        "height": 511
+        "width": 234,
+        "height": 206
       },
       "method": "persistence_decay",
       "beta": true
@@ -686,7 +717,7 @@
         5,
         7
       ],
-      "generated_at": "2026-12-06T06:27:11Z",
+      "generated_at": "2026-12-06T06:16:25Z",
       "tz": "UTC",
       "beta": true
     },
