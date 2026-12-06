@@ -1,5 +1,5 @@
 {
-  "computed_at": "2026-12-05T18:15:02Z",
+  "computed_at": "2026-12-06T06:17:28Z",
   "manifest": "public/data/manifest.json",
   "layers_checked": [
     "sst",
@@ -12,30 +12,37 @@
     "precip"
   ],
   "summary": {
-    "total_findings": 3,
+    "total_findings": 4,
     "healthy": false
   },
   "findings": [
     {
       "severity": "high",
       "code": "layer_date_stale",
-      "title": "Layer kd490 is 30.8d old",
+      "title": "Layer kd490 is 31.3d old",
       "layer": "kd490",
       "detail": "threshold=14d window=1d"
     },
     {
       "severity": "high",
       "code": "layer_date_stale",
-      "title": "Layer precip is 3.8d old",
+      "title": "Layer precip is 4.3d old",
       "layer": "precip",
       "detail": "threshold=3d window=now"
+    },
+    {
+      "severity": "high",
+      "code": "summary_day_sparse",
+      "title": "Layer swell5d has sparse day summaries",
+      "layer": "swell5d",
+      "detail": "d0 buckets=2"
     },
     {
       "severity": "medium",
       "code": "sst_source_query_failed",
       "title": "Could not query latest MUR SST source time",
       "layer": "sst",
-      "detail": "ConnectionError: HTTPSConnectionPool(host='coastwatch.pfeg.noaa.gov', port=443): Max retries exceeded with url: /erddap/griddap/jplMURSST41.csv?analysed_sst%5B(last)%5D%5B(32.93)%5D%5B(-118.49)%5D (Caused by NewConnectionError(\"HTTPSConnection(host='coastwatch.pfeg.noaa.gov', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+      "detail": "HTTPError: 403 Client Error:  for url: https://coastwatch.pfeg.noaa.gov/erddap/griddap/jplMURSST41.csv?analysed_sst%5B(last)%5D%5B(32.93)%5D%5B(-118.49)%5D"
     }
   ]
 }
