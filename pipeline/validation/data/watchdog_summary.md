@@ -1,24 +1,24 @@
-# Validation watchdog — 2026-12-06T18:09Z
+# Validation watchdog — 2026-12-07T06:22Z
 
 **3 finding(s)** flagged across the gated rules. Each finding includes a suggested action; the watchdog never modifies coefficients itself.
 
 ## Findings
 
-### 🔴 1. Only 19 observations in the last 24h (floor: 50)
+### 🔴 1. Only 13 observations in the last 24h (floor: 50)
 
 Multiple scrapers may be silently broken.
 
 **Suggested action:** Open the latest hourly ingest workflow run; look for `FAILED` lines per scraper.
 
-### ⚠️ 2. 4 non-critical external feed(s) are red
+### ⚠️ 2. 2 non-critical external feed(s) are red
 
-Red feeds: chl_dineof_sci_9km, kd490_dineof_9km, osm_overpass_main, ingest_reddit. Fallbacks may keep the model running, but redundancy is degraded.
+Red feeds: osm_overpass_main, ingest_reddit. Fallbacks may keep the model running, but redundancy is degraded.
 
 **Suggested action:** Check `pipeline/check_feeds.py` probe URLs and the latest refresh logs for source-specific failures.
 
-### 🔴 3. Published-data freshness gate found 2 issue(s)
+### 🔴 3. Published-data freshness gate found 3 issue(s)
 
-Freshness/completeness failures: kd490:layer_date_stale, precip:layer_date_stale.
+Freshness/completeness failures: kd490:layer_date_stale, precip:layer_date_stale, swell5d:summary_day_sparse.
 
 **Suggested action:** Open `pipeline/validation/data/freshness_health.json`; fix the failing fetcher or rerun the matching workflow before trusting the deploy.
 
@@ -26,17 +26,17 @@ Freshness/completeness failures: kd490:layer_date_stale, precip:layer_date_stale
 
 | Zone | n | RMSE (ft) | Bias (ft) | Calibration | Pearson r |
 |---|---|---|---|---|---|
-| `bight_islands` | 2 | 20.81 | +20.66 | 0% | — |
-| `bight_nearshore` | 2 | 10.90 | -1.28 | 0% | -1.00 |
-| `central_nearshore` | 1 | 3.51 | +3.51 | 0% | — |
+| `bight_islands` | 2 | 18.97 | +18.97 | 0% | — |
+| `bight_nearshore` | 2 | 11.24 | -3.58 | 0% | -1.00 |
+| `central_nearshore` | 1 | 3.72 | +3.72 | 0% | — |
 
 ## Per-source bias (informational)
 
 | Source | n | Mean residual (predicted − observed) |
 |---|---|---|
-| `cencoos` | 1 | +3.51 ft |
-| `dive-shop-diveviz` | 1 | -12.11 ft |
-| `dive-shop-justgetwet` | 3 | +16.96 ft |
+| `cencoos` | 1 | +3.72 ft |
+| `dive-shop-diveviz` | 1 | -14.24 ft |
+| `dive-shop-justgetwet` | 3 | +15.01 ft |
 
 ## How to act on this issue
 
