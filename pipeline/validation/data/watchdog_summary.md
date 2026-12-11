@@ -1,18 +1,18 @@
-# Validation watchdog — 2026-12-10T18:13Z
+# Validation watchdog — 2026-12-11T06:21Z
 
 **3 finding(s)** flagged across the gated rules. Each finding includes a suggested action; the watchdog never modifies coefficients itself.
 
 ## Findings
 
-### 🔴 1. Only 19 observations in the last 24h (floor: 50)
+### 🔴 1. Only 18 observations in the last 24h (floor: 50)
 
 Multiple scrapers may be silently broken.
 
 **Suggested action:** Open the latest hourly ingest workflow run; look for `FAILED` lines per scraper.
 
-### ⚠️ 2. 3 non-critical external feed(s) are red
+### ⚠️ 2. 4 non-critical external feed(s) are red
 
-Red feeds: usgs_nwis_stat, osm_overpass_main, ingest_reddit. Fallbacks may keep the model running, but redundancy is degraded.
+Red feeds: chl_dineof_sci_9km, kd490_dineof_9km, osm_overpass_main, ingest_reddit. Fallbacks may keep the model running, but redundancy is degraded.
 
 **Suggested action:** Check `pipeline/check_feeds.py` probe URLs and the latest refresh logs for source-specific failures.
 
@@ -26,17 +26,15 @@ Freshness/completeness failures: kd490:layer_date_stale, swell5d:summary_day_spa
 
 | Zone | n | RMSE (ft) | Bias (ft) | Calibration | Pearson r |
 |---|---|---|---|---|---|
-| `bight_islands` | 2 | 18.59 | +18.55 | 0% | — |
-| `bight_nearshore` | 2 | 9.76 | +1.38 | 0% | -1.00 |
-| `central_nearshore` | 1 | 3.29 | +3.29 | 0% | — |
+| `bight_islands` | 1 | 16.03 | +16.03 | 0% | — |
+| `bight_nearshore` | 2 | 7.84 | -0.83 | 0% | -1.00 |
 
 ## Per-source bias (informational)
 
 | Source | n | Mean residual (predicted − observed) |
 |---|---|---|
-| `cencoos` | 1 | +3.29 ft |
-| `dive-shop-diveviz` | 1 | -8.28 ft |
-| `dive-shop-justgetwet` | 3 | +16.05 ft |
+| `dive-shop-diveviz` | 1 | -8.63 ft |
+| `dive-shop-justgetwet` | 2 | +11.49 ft |
 
 ## How to act on this issue
 
