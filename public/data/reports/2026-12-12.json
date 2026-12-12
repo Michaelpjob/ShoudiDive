@@ -2,8 +2,8 @@
  "schema": "shoudidive.report/v2",
  "date": "2026-12-12",
  "date_label": "Saturday, December 12, 2026",
- "generated_utc": "2026-12-12T18:12Z",
- "generated_local": "10:12 AM PST",
+ "generated_utc": "2026-12-12T20:09Z",
+ "generated_local": "12:09 PM PST",
  "days": [
   {
    "key": "today",
@@ -55,9 +55,9 @@
         "key": "surf",
         "label": "Surf at the entry",
         "level": "marginal",
-        "value": "county sets to 6 ft from 280°; the entry takes the swell at an angle, so about 4 ft here",
-        "rule": "County sets scaled by how the entry faces the swell (1.0 facing, 0.6 at an angle, 0.35 in the lee); under 2.5 ft within, under 4.5 ft marginal, otherwise outside; long-period swell (13 s+) raises it one level where the entry faces the swell.",
-        "source": "srf_sgx",
+        "value": "CDIP MOP at this entry's 10 m line: 2.3 ft at 12 s from 327°, so sets about 2.9 ft",
+        "rule": "Set height (1.27 x the modeled significant height, the mean of the highest tenth of waves): under 2.5 ft within, under 4.5 ft marginal, otherwise outside.",
+        "source": "mop_D0482",
         "tag": "Modeled",
         "required": true
        },
@@ -93,10 +93,30 @@
        }
       ],
       "label": "Outside our thresholds",
-      "why": "Rip current risk: High (county forecast). Surf at the entry: county sets to 6 ft from 280°; the entry takes the swell at an angle, so about 4 ft here.",
+      "why": "Rip current risk: High (county forecast). Surf at the entry: CDIP MOP at this entry's 10 m line: 2.3 ft at 12 s from 327°, so sets about 2.9 ft.",
       "period": "TODAY",
       "period_fallback": false,
       "evidence": [
+       {
+        "kind": "series",
+        "label": "CDIP MOP waves at this entry's 10 m line (D0482)",
+        "tag": "Modeled",
+        "source": "mop_D0482",
+        "rows": [
+         {
+          "time": "1 PM",
+          "text": "2.3 ft at 12 s from 327°"
+         },
+         {
+          "time": "4 PM",
+          "text": "2.2 ft at 12 s from 326°"
+         },
+         {
+          "time": "7 PM",
+          "text": "2.1 ft at 12 s from 326°"
+         }
+        ]
+       },
        {
         "kind": "text",
         "label": "NWS surf zone forecast for the county",
@@ -106,10 +126,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 9:26 AM",
+        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 11:26 AM",
         "tag": "Observed",
         "source": "buoy_46254",
-        "text": "waves 3.3 ft, swell 1.6 ft at 10 s WNW, wind waves 3.0 ft at 8 s, water 71.2°F"
+        "text": "waves 3.9 ft, swell 2.0 ft at 10 s WNW, wind waves 3.3 ft at 9 s, water 71.4°F"
        }
       ]
      },
@@ -141,10 +161,10 @@
        {
         "key": "surf",
         "label": "Surf at the entry",
-        "level": "outside",
-        "value": "county sets to 5 ft from 330°; the entry faces the swell, so about 5 ft here",
-        "rule": "County sets scaled by how the entry faces the swell (1.0 facing, 0.6 at an angle, 0.35 in the lee); under 2.5 ft within, under 4.5 ft marginal, otherwise outside; long-period swell (13 s+) raises it one level where the entry faces the swell.",
-        "source": "srf_sgx",
+        "level": "marginal",
+        "value": "CDIP MOP at this entry's 10 m line: 2.0 ft at 12 s from 327°, so sets about 2.5 ft",
+        "rule": "Set height (1.27 x the modeled significant height, the mean of the highest tenth of waves): under 2.5 ft within, under 4.5 ft marginal, otherwise outside.",
+        "source": "mop_D0482",
         "tag": "Modeled",
         "required": true
        },
@@ -180,10 +200,38 @@
        }
       ],
       "label": "Outside our thresholds",
-      "why": "Rip current risk: High (county forecast). Surf at the entry: county sets to 5 ft from 330°; the entry faces the swell, so about 5 ft here. Wind into the entry: NE up to 15 kt (onshore here).",
+      "why": "Rip current risk: High (county forecast). Surf at the entry: CDIP MOP at this entry's 10 m line: 2.0 ft at 12 s from 327°, so sets about 2.5 ft. Wind into the entry: NE up to 15 kt (onshore here).",
       "period": "SUNDAY",
       "period_fallback": false,
       "evidence": [
+       {
+        "kind": "series",
+        "label": "CDIP MOP waves at this entry's 10 m line (D0482)",
+        "tag": "Modeled",
+        "source": "mop_D0482",
+        "rows": [
+         {
+          "time": "7 AM",
+          "text": "2.0 ft at 12 s from 327°"
+         },
+         {
+          "time": "10 AM",
+          "text": "1.9 ft at 12 s from 327°"
+         },
+         {
+          "time": "1 PM",
+          "text": "1.8 ft at 12 s from 327°"
+         },
+         {
+          "time": "4 PM",
+          "text": "1.8 ft at 12 s from 327°"
+         },
+         {
+          "time": "7 PM",
+          "text": "1.7 ft at 12 s from 327°"
+         }
+        ]
+       },
        {
         "kind": "text",
         "label": "NWS surf zone forecast for the county",
@@ -193,10 +241,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 9:26 AM",
+        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 11:26 AM",
         "tag": "Observed",
         "source": "buoy_46254",
-        "text": "waves 3.3 ft, swell 1.6 ft at 10 s WNW, wind waves 3.0 ft at 8 s, water 71.2°F"
+        "text": "waves 3.9 ft, swell 2.0 ft at 10 s WNW, wind waves 3.3 ft at 9 s, water 71.4°F"
        }
       ]
      }
@@ -211,8 +259,8 @@
     "depth_m": 12,
     "days": {
      "today": {
-      "level": "outside",
-      "exposure": "into",
+      "level": "marginal",
+      "exposure": "lee",
       "swell_from_deg": 280,
       "factors": [
        {
@@ -228,8 +276,8 @@
        {
         "key": "rip",
         "label": "Rip current risk",
-        "level": "outside",
-        "value": "High (county forecast)",
+        "level": "marginal",
+        "value": "High (county forecast); lowered one level because the entry is in the swell's lee",
         "rule": "Low is within, moderate marginal, high outside (NWS Surf Zone Forecast).",
         "source": "srf_sgx",
         "tag": "Rule",
@@ -238,10 +286,10 @@
        {
         "key": "surf",
         "label": "Surf at the entry",
-        "level": "outside",
-        "value": "county sets to 6 ft from 280°; the entry faces the swell, so about 6 ft here; raised one level for 14-second swell",
-        "rule": "County sets scaled by how the entry faces the swell (1.0 facing, 0.6 at an angle, 0.35 in the lee); under 2.5 ft within, under 4.5 ft marginal, otherwise outside; long-period swell (13 s+) raises it one level where the entry faces the swell.",
-        "source": "srf_sgx",
+        "level": "within",
+        "value": "CDIP MOP at this entry's 10 m line: 1.7 ft at 8 s from 274°, so sets about 2.1 ft",
+        "rule": "Set height (1.27 x the modeled significant height, the mean of the highest tenth of waves): under 2.5 ft within, under 4.5 ft marginal, otherwise outside.",
+        "source": "mop_D0500",
         "tag": "Modeled",
         "required": true
        },
@@ -276,11 +324,31 @@
         "required": false
        }
       ],
-      "label": "Outside our thresholds",
-      "why": "Rip current risk: High (county forecast). Surf at the entry: county sets to 6 ft from 280°; the entry faces the swell, so about 6 ft here; raised one level for 14-second swell.",
+      "label": "Marginal",
+      "why": "Rip current risk: High (county forecast); lowered one level because the entry is in the swell's lee.",
       "period": "TODAY",
       "period_fallback": false,
       "evidence": [
+       {
+        "kind": "series",
+        "label": "CDIP MOP waves at this entry's 10 m line (D0500)",
+        "tag": "Modeled",
+        "source": "mop_D0500",
+        "rows": [
+         {
+          "time": "1 PM",
+          "text": "1.7 ft at 8 s from 274°"
+         },
+         {
+          "time": "4 PM",
+          "text": "1.6 ft at 11 s from 272°"
+         },
+         {
+          "time": "7 PM",
+          "text": "1.5 ft at 11 s from 272°"
+         }
+        ]
+       },
        {
         "kind": "text",
         "label": "NWS surf zone forecast for the county",
@@ -290,16 +358,16 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 9:26 AM",
+        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 11:26 AM",
         "tag": "Observed",
         "source": "buoy_46254",
-        "text": "waves 3.3 ft, swell 1.6 ft at 10 s WNW, wind waves 3.0 ft at 8 s, water 71.2°F"
+        "text": "waves 3.9 ft, swell 2.0 ft at 10 s WNW, wind waves 3.3 ft at 9 s, water 71.4°F"
        }
       ]
      },
      "tomorrow": {
-      "level": "outside",
-      "exposure": "into",
+      "level": "marginal",
+      "exposure": "lee",
       "swell_from_deg": 330,
       "factors": [
        {
@@ -315,8 +383,8 @@
        {
         "key": "rip",
         "label": "Rip current risk",
-        "level": "outside",
-        "value": "High (county forecast)",
+        "level": "marginal",
+        "value": "High (county forecast); lowered one level because the entry is in the swell's lee",
         "rule": "Low is within, moderate marginal, high outside (NWS Surf Zone Forecast).",
         "source": "srf_sgx",
         "tag": "Rule",
@@ -325,10 +393,10 @@
        {
         "key": "surf",
         "label": "Surf at the entry",
-        "level": "outside",
-        "value": "county sets to 5 ft from 330°; the entry faces the swell, so about 5 ft here",
-        "rule": "County sets scaled by how the entry faces the swell (1.0 facing, 0.6 at an angle, 0.35 in the lee); under 2.5 ft within, under 4.5 ft marginal, otherwise outside; long-period swell (13 s+) raises it one level where the entry faces the swell.",
-        "source": "srf_sgx",
+        "level": "within",
+        "value": "CDIP MOP at this entry's 10 m line: 1.3 ft at 11 s from 272°, so sets about 1.7 ft",
+        "rule": "Set height (1.27 x the modeled significant height, the mean of the highest tenth of waves): under 2.5 ft within, under 4.5 ft marginal, otherwise outside.",
+        "source": "mop_D0500",
         "tag": "Modeled",
         "required": true
        },
@@ -363,11 +431,39 @@
         "required": false
        }
       ],
-      "label": "Outside our thresholds",
-      "why": "Rip current risk: High (county forecast). Surf at the entry: county sets to 5 ft from 330°; the entry faces the swell, so about 5 ft here.",
+      "label": "Marginal",
+      "why": "Rip current risk: High (county forecast); lowered one level because the entry is in the swell's lee.",
       "period": "SUNDAY",
       "period_fallback": false,
       "evidence": [
+       {
+        "kind": "series",
+        "label": "CDIP MOP waves at this entry's 10 m line (D0500)",
+        "tag": "Modeled",
+        "source": "mop_D0500",
+        "rows": [
+         {
+          "time": "7 AM",
+          "text": "1.3 ft at 11 s from 272°"
+         },
+         {
+          "time": "10 AM",
+          "text": "1.2 ft at 11 s from 272°"
+         },
+         {
+          "time": "1 PM",
+          "text": "1.1 ft at 11 s from 272°"
+         },
+         {
+          "time": "4 PM",
+          "text": "1.0 ft at 11 s from 271°"
+         },
+         {
+          "time": "7 PM",
+          "text": "0.9 ft at 11 s from 271°"
+         }
+        ]
+       },
        {
         "kind": "text",
         "label": "NWS surf zone forecast for the county",
@@ -377,10 +473,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 9:26 AM",
+        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 11:26 AM",
         "tag": "Observed",
         "source": "buoy_46254",
-        "text": "waves 3.3 ft, swell 1.6 ft at 10 s WNW, wind waves 3.0 ft at 8 s, water 71.2°F"
+        "text": "waves 3.9 ft, swell 2.0 ft at 10 s WNW, wind waves 3.3 ft at 9 s, water 71.4°F"
        }
       ]
      }
@@ -395,7 +491,7 @@
     "depth_m": 10,
     "days": {
      "today": {
-      "level": "outside",
+      "level": "marginal",
       "exposure": "into",
       "swell_from_deg": 280,
       "factors": [
@@ -412,10 +508,10 @@
        {
         "key": "surf",
         "label": "Surf at the entry",
-        "level": "outside",
-        "value": "county sets to 6 ft from 280°; the entry faces the swell, so about 6 ft here; raised one level for 14-second swell",
-        "rule": "County sets scaled by how the entry faces the swell (1.0 facing, 0.6 at an angle, 0.35 in the lee); under 2.5 ft within, under 4.5 ft marginal, otherwise outside; long-period swell (13 s+) raises it one level where the entry faces the swell.",
-        "source": "srf_sgx",
+        "level": "marginal",
+        "value": "CDIP MOP at this entry's 10 m line: 3.0 ft at 12 s from 274°, so sets about 3.8 ft",
+        "rule": "Set height (1.27 x the modeled significant height, the mean of the highest tenth of waves): under 2.5 ft within, under 4.5 ft marginal, otherwise outside.",
+        "source": "mop_D0324",
         "tag": "Modeled",
         "required": true
        },
@@ -450,11 +546,31 @@
         "required": false
        }
       ],
-      "label": "Outside our thresholds",
-      "why": "Surf at the entry: county sets to 6 ft from 280°; the entry faces the swell, so about 6 ft here; raised one level for 14-second swell.",
+      "label": "Marginal",
+      "why": "Surf at the entry: CDIP MOP at this entry's 10 m line: 3.0 ft at 12 s from 274°, so sets about 3.8 ft.",
       "period": "TODAY",
       "period_fallback": false,
       "evidence": [
+       {
+        "kind": "series",
+        "label": "CDIP MOP waves at this entry's 10 m line (D0324)",
+        "tag": "Modeled",
+        "source": "mop_D0324",
+        "rows": [
+         {
+          "time": "1 PM",
+          "text": "3.0 ft at 12 s from 274°"
+         },
+         {
+          "time": "4 PM",
+          "text": "2.9 ft at 12 s from 275°"
+         },
+         {
+          "time": "7 PM",
+          "text": "2.8 ft at 12 s from 275°"
+         }
+        ]
+       },
        {
         "kind": "text",
         "label": "NWS surf zone forecast for the county",
@@ -464,15 +580,15 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46232 Point Loma South, 9:26 AM",
+        "label": "Buoy 46232 Point Loma South, 11:26 AM",
         "tag": "Observed",
         "source": "buoy_46232",
-        "text": "waves 5.9 ft, swell 4.3 ft at 14 s W, wind waves 3.9 ft at 9 s, water 71.2°F"
+        "text": "waves 6.2 ft, swell 4.6 ft at 11 s WNW, wind waves 4.3 ft at 8 s, water 71.4°F"
        }
       ]
      },
      "tomorrow": {
-      "level": "outside",
+      "level": "marginal",
       "exposure": "into",
       "swell_from_deg": 330,
       "factors": [
@@ -489,10 +605,10 @@
        {
         "key": "surf",
         "label": "Surf at the entry",
-        "level": "outside",
-        "value": "county sets to 5 ft from 330°; the entry faces the swell, so about 5 ft here",
-        "rule": "County sets scaled by how the entry faces the swell (1.0 facing, 0.6 at an angle, 0.35 in the lee); under 2.5 ft within, under 4.5 ft marginal, otherwise outside; long-period swell (13 s+) raises it one level where the entry faces the swell.",
-        "source": "srf_sgx",
+        "level": "marginal",
+        "value": "CDIP MOP at this entry's 10 m line: 2.5 ft at 12 s from 275°, so sets about 3.2 ft",
+        "rule": "Set height (1.27 x the modeled significant height, the mean of the highest tenth of waves): under 2.5 ft within, under 4.5 ft marginal, otherwise outside.",
+        "source": "mop_D0324",
         "tag": "Modeled",
         "required": true
        },
@@ -527,11 +643,39 @@
         "required": false
        }
       ],
-      "label": "Outside our thresholds",
-      "why": "Surf at the entry: county sets to 5 ft from 330°; the entry faces the swell, so about 5 ft here.",
+      "label": "Marginal",
+      "why": "Surf at the entry: CDIP MOP at this entry's 10 m line: 2.5 ft at 12 s from 275°, so sets about 3.2 ft.",
       "period": "SUNDAY",
       "period_fallback": false,
       "evidence": [
+       {
+        "kind": "series",
+        "label": "CDIP MOP waves at this entry's 10 m line (D0324)",
+        "tag": "Modeled",
+        "source": "mop_D0324",
+        "rows": [
+         {
+          "time": "7 AM",
+          "text": "2.5 ft at 12 s from 275°"
+         },
+         {
+          "time": "10 AM",
+          "text": "2.4 ft at 12 s from 276°"
+         },
+         {
+          "time": "1 PM",
+          "text": "2.3 ft at 12 s from 276°"
+         },
+         {
+          "time": "4 PM",
+          "text": "2.1 ft at 12 s from 274°"
+         },
+         {
+          "time": "7 PM",
+          "text": "2.0 ft at 12 s from 274°"
+         }
+        ]
+       },
        {
         "kind": "text",
         "label": "NWS surf zone forecast for the county",
@@ -541,10 +685,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46232 Point Loma South, 9:26 AM",
+        "label": "Buoy 46232 Point Loma South, 11:26 AM",
         "tag": "Observed",
         "source": "buoy_46232",
-        "text": "waves 5.9 ft, swell 4.3 ft at 14 s W, wind waves 3.9 ft at 9 s, water 71.2°F"
+        "text": "waves 6.2 ft, swell 4.6 ft at 11 s WNW, wind waves 4.3 ft at 8 s, water 71.4°F"
        }
       ]
      }
@@ -587,9 +731,9 @@
         "key": "surf",
         "label": "Surf at the entry",
         "level": "within",
-        "value": "county sets to 4 ft from 270°; the entry takes the swell at an angle, so about 2 ft here",
-        "rule": "County sets scaled by how the entry faces the swell (1.0 facing, 0.6 at an angle, 0.35 in the lee); under 2.5 ft within, under 4.5 ft marginal, otherwise outside; long-period swell (13 s+) raises it one level where the entry faces the swell.",
-        "source": "srf_sgx",
+        "value": "CDIP MOP at this entry's 10 m line: 1.5 ft at 13 s from 198°, so sets about 1.9 ft",
+        "rule": "Set height (1.27 x the modeled significant height, the mean of the highest tenth of waves): under 2.5 ft within, under 4.5 ft marginal, otherwise outside.",
+        "source": "mop_OC283",
         "tag": "Modeled",
         "required": true
        },
@@ -630,6 +774,26 @@
       "period_fallback": false,
       "evidence": [
        {
+        "kind": "series",
+        "label": "CDIP MOP waves at this entry's 10 m line (OC283)",
+        "tag": "Modeled",
+        "source": "mop_OC283",
+        "rows": [
+         {
+          "time": "1 PM",
+          "text": "1.5 ft at 13 s from 198°"
+         },
+         {
+          "time": "4 PM",
+          "text": "1.5 ft at 12 s from 199°"
+         },
+         {
+          "time": "7 PM",
+          "text": "1.4 ft at 12 s from 199°"
+         }
+        ]
+       },
+       {
         "kind": "text",
         "label": "NWS surf zone forecast for the county",
         "tag": "Rule",
@@ -638,10 +802,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46253 San Pedro South, 9:56 AM",
+        "label": "Buoy 46253 San Pedro South, 11:26 AM",
         "tag": "Observed",
         "source": "buoy_46253",
-        "text": "waves 3.3 ft, swell 2.6 ft at 13 s WSW, wind waves 2.6 ft at 10 s, water 71.6°F"
+        "text": "waves 3.3 ft, swell 2.0 ft at 11 s WNW, wind waves 3.0 ft at 9 s, water 71.6°F"
        }
       ]
      },
@@ -674,9 +838,9 @@
         "key": "surf",
         "label": "Surf at the entry",
         "level": "within",
-        "value": "county sets to 5 ft from 40°; the entry in the swell's lee, so about 2 ft here",
-        "rule": "County sets scaled by how the entry faces the swell (1.0 facing, 0.6 at an angle, 0.35 in the lee); under 2.5 ft within, under 4.5 ft marginal, otherwise outside; long-period swell (13 s+) raises it one level where the entry faces the swell.",
-        "source": "srf_sgx",
+        "value": "CDIP MOP at this entry's 10 m line: 1.3 ft at 15 s from 204°, so sets about 1.7 ft",
+        "rule": "Set height (1.27 x the modeled significant height, the mean of the highest tenth of waves): under 2.5 ft within, under 4.5 ft marginal, otherwise outside.",
+        "source": "mop_OC283",
         "tag": "Modeled",
         "required": true
        },
@@ -717,6 +881,34 @@
       "period_fallback": false,
       "evidence": [
        {
+        "kind": "series",
+        "label": "CDIP MOP waves at this entry's 10 m line (OC283)",
+        "tag": "Modeled",
+        "source": "mop_OC283",
+        "rows": [
+         {
+          "time": "7 AM",
+          "text": "1.3 ft at 15 s from 204°"
+         },
+         {
+          "time": "10 AM",
+          "text": "1.2 ft at 15 s from 204°"
+         },
+         {
+          "time": "1 PM",
+          "text": "1.2 ft at 15 s from 203°"
+         },
+         {
+          "time": "4 PM",
+          "text": "1.2 ft at 15 s from 203°"
+         },
+         {
+          "time": "7 PM",
+          "text": "1.2 ft at 15 s from 202°"
+         }
+        ]
+       },
+       {
         "kind": "text",
         "label": "NWS surf zone forecast for the county",
         "tag": "Rule",
@@ -725,10 +917,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46253 San Pedro South, 9:56 AM",
+        "label": "Buoy 46253 San Pedro South, 11:26 AM",
         "tag": "Observed",
         "source": "buoy_46253",
-        "text": "waves 3.3 ft, swell 2.6 ft at 13 s WSW, wind waves 2.6 ft at 10 s, water 71.6°F"
+        "text": "waves 3.3 ft, swell 2.0 ft at 11 s WNW, wind waves 3.0 ft at 9 s, water 71.6°F"
        }
       ]
      }
@@ -806,7 +998,7 @@
          {
           "time": "5 AM",
           "level": "within",
-          "text": "wind 8 kt from SSW, waves 2.9 ft at 9 s"
+          "text": "wind 8 kt from SSW, waves 2.9 ft at 8 s"
          },
          {
           "time": "6 AM",
@@ -821,22 +1013,22 @@
          {
           "time": "8 AM",
           "level": "within",
-          "text": "wind 11 kt from SE, waves 2.8 ft at 10 s"
+          "text": "wind 11 kt from SE, waves 2.8 ft at 13 s"
          },
          {
           "time": "9 AM",
           "level": "within",
-          "text": "wind 11 kt from SSE, waves 2.8 ft at 12 s"
+          "text": "wind 11 kt from SSE, waves 2.6 ft at 12 s"
          },
          {
           "time": "10 AM",
           "level": "within",
-          "text": "wind 10 kt from SSE, waves 2.8 ft at 12 s"
+          "text": "wind 10 kt from SSE, waves 2.6 ft at 12 s"
          },
          {
           "time": "11 AM",
           "level": "within",
-          "text": "wind 9 kt from SSE, waves 2.8 ft at 12 s"
+          "text": "wind 9 kt from SSE, waves 2.6 ft at 12 s"
          },
          {
           "time": "12 PM",
@@ -846,12 +1038,12 @@
          {
           "time": "1 PM",
           "level": "within",
-          "text": "wind 5 kt from SSE, waves 2.6 ft at 12 s"
+          "text": "wind 5 kt from SSE, waves 2.5 ft at 12 s"
          },
          {
           "time": "2 PM",
           "level": "within",
-          "text": "wind 6 kt from S, waves 2.6 ft at 12 s"
+          "text": "wind 6 kt from S, waves 2.5 ft at 12 s"
          },
          {
           "time": "3 PM",
@@ -861,17 +1053,17 @@
          {
           "time": "4 PM",
           "level": "within",
-          "text": "wind 4 kt from SSW, waves 2.5 ft at 11 s"
+          "text": "wind 4 kt from SSW, waves 2.5 ft at 12 s"
          },
          {
           "time": "5 PM",
           "level": "within",
-          "text": "wind 3 kt from WSW, waves 2.5 ft at 11 s"
+          "text": "wind 3 kt from WSW, waves 2.3 ft at 12 s"
          },
          {
           "time": "6 PM",
           "level": "within",
-          "text": "wind 3 kt from WSW, waves 2.5 ft at 12 s"
+          "text": "wind 3 kt from WSW, waves 2.3 ft at 12 s"
          },
          {
           "time": "7 PM",
@@ -889,10 +1081,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46232 Point Loma South, 9:26 AM",
+        "label": "Buoy 46232 Point Loma South, 11:26 AM",
         "tag": "Observed",
         "source": "buoy_46232",
-        "text": "waves 5.9 ft, swell 4.3 ft at 14 s W, wind waves 3.9 ft at 9 s, water 71.2°F"
+        "text": "waves 6.2 ft, swell 4.6 ft at 11 s WNW, wind waves 4.3 ft at 8 s, water 71.4°F"
        }
       ]
      },
@@ -968,12 +1160,12 @@
          {
           "time": "5 AM",
           "level": "within",
-          "text": "wind 8 kt from E, waves 2.2 ft at 12 s"
+          "text": "wind 8 kt from E, waves 2.2 ft at 11 s"
          },
          {
           "time": "6 AM",
           "level": "within",
-          "text": "wind 7 kt from ESE, waves 2.2 ft at 12 s"
+          "text": "wind 7 kt from ESE, waves 2.2 ft at 11 s"
          },
          {
           "time": "7 AM",
@@ -983,12 +1175,12 @@
          {
           "time": "8 AM",
           "level": "within",
-          "text": "wind 9 kt from E, waves 2.2 ft at 12 s"
+          "text": "wind 9 kt from E, waves 2.2 ft at 11 s"
          },
          {
           "time": "9 AM",
           "level": "within",
-          "text": "wind 7 kt from E, waves 2.2 ft at 12 s"
+          "text": "wind 7 kt from E, waves 2.0 ft at 11 s"
          },
          {
           "time": "10 AM",
@@ -1003,12 +1195,12 @@
          {
           "time": "12 PM",
           "level": "marginal",
-          "text": "wind 16 kt from NE, waves 2.0 ft at 12 s"
+          "text": "wind 16 kt from NE, waves 1.9 ft at 12 s"
          },
          {
           "time": "1 PM",
           "level": "within",
-          "text": "wind 13 kt from NNE, waves 2.0 ft at 12 s"
+          "text": "wind 13 kt from NNE, waves 1.9 ft at 12 s"
          },
          {
           "time": "2 PM",
@@ -1023,7 +1215,7 @@
          {
           "time": "4 PM",
           "level": "within",
-          "text": "wind 14 kt from N, waves 1.9 ft at 12 s"
+          "text": "wind 14 kt from N, waves 1.7 ft at 12 s"
          },
          {
           "time": "5 PM",
@@ -1051,10 +1243,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46232 Point Loma South, 9:26 AM",
+        "label": "Buoy 46232 Point Loma South, 11:26 AM",
         "tag": "Observed",
         "source": "buoy_46232",
-        "text": "waves 5.9 ft, swell 4.3 ft at 14 s W, wind waves 3.9 ft at 9 s, water 71.2°F"
+        "text": "waves 6.2 ft, swell 4.6 ft at 11 s WNW, wind waves 4.3 ft at 8 s, water 71.4°F"
        }
       ]
      }
@@ -1148,7 +1340,7 @@
          {
           "time": "8 AM",
           "level": "within",
-          "text": "wind 10 kt from S, waves 3.7 ft at 10 s"
+          "text": "wind 10 kt from S, waves 3.6 ft at 10 s"
          },
          {
           "time": "9 AM",
@@ -1158,22 +1350,22 @@
          {
           "time": "10 AM",
           "level": "within",
-          "text": "wind 9 kt from S, waves 3.6 ft at 10 s"
+          "text": "wind 9 kt from S, waves 3.6 ft at 11 s"
          },
          {
           "time": "11 AM",
           "level": "within",
-          "text": "wind 9 kt from S, waves 3.6 ft at 10 s"
+          "text": "wind 9 kt from S, waves 3.6 ft at 11 s"
          },
          {
           "time": "12 PM",
           "level": "within",
-          "text": "wind 8 kt from S, waves 3.6 ft at 11 s"
+          "text": "wind 8 kt from S, waves 3.4 ft at 11 s"
          },
          {
           "time": "1 PM",
           "level": "within",
-          "text": "wind 7 kt from SSE, waves 3.6 ft at 11 s"
+          "text": "wind 7 kt from SSE, waves 3.4 ft at 11 s"
          },
          {
           "time": "2 PM",
@@ -1188,12 +1380,12 @@
          {
           "time": "4 PM",
           "level": "within",
-          "text": "wind 5 kt from SE, waves 3.4 ft at 11 s"
+          "text": "wind 5 kt from SE, waves 3.2 ft at 11 s"
          },
          {
           "time": "5 PM",
           "level": "within",
-          "text": "wind 4 kt from SSE, waves 3.4 ft at 11 s"
+          "text": "wind 4 kt from SSE, waves 3.2 ft at 11 s"
          },
          {
           "time": "6 PM",
@@ -1203,7 +1395,7 @@
          {
           "time": "7 PM",
           "level": "within",
-          "text": "wind 1 kt from SSW, waves 3.2 ft at 11 s"
+          "text": "wind 1 kt from SSW, waves 3.1 ft at 11 s"
          }
         ]
        },
@@ -1216,10 +1408,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46232 Point Loma South, 9:26 AM",
+        "label": "Buoy 46232 Point Loma South, 11:26 AM",
         "tag": "Observed",
         "source": "buoy_46232",
-        "text": "waves 5.9 ft, swell 4.3 ft at 14 s W, wind waves 3.9 ft at 9 s, water 71.2°F"
+        "text": "waves 6.2 ft, swell 4.6 ft at 11 s WNW, wind waves 4.3 ft at 8 s, water 71.4°F"
        }
       ]
      },
@@ -1306,12 +1498,12 @@
          {
           "time": "7 AM",
           "level": "outside",
-          "text": "wind 28 kt from E, waves 3.1 ft at 11 s"
+          "text": "wind 28 kt from E, waves 2.9 ft at 11 s"
          },
          {
           "time": "8 AM",
           "level": "outside",
-          "text": "wind 28 kt from E, waves 3.1 ft at 11 s"
+          "text": "wind 28 kt from E, waves 2.9 ft at 11 s"
          },
          {
           "time": "9 AM",
@@ -1326,27 +1518,27 @@
          {
           "time": "11 AM",
           "level": "within",
-          "text": "wind 13 kt from ENE, waves 2.9 ft at 12 s"
+          "text": "wind 13 kt from ENE, waves 2.8 ft at 11 s"
          },
          {
           "time": "12 PM",
           "level": "within",
-          "text": "wind 7 kt from NNW, waves 2.8 ft at 12 s"
+          "text": "wind 7 kt from NNW, waves 2.6 ft at 11 s"
          },
          {
           "time": "1 PM",
           "level": "within",
-          "text": "wind 3 kt from WNW, waves 2.8 ft at 12 s"
+          "text": "wind 3 kt from WNW, waves 2.6 ft at 12 s"
          },
          {
           "time": "2 PM",
           "level": "within",
-          "text": "wind 2 kt from SW, waves 2.6 ft at 12 s"
+          "text": "wind 2 kt from SW, waves 2.5 ft at 12 s"
          },
          {
           "time": "3 PM",
           "level": "within",
-          "text": "wind 3 kt from WNW, waves 2.6 ft at 12 s"
+          "text": "wind 3 kt from WNW, waves 2.5 ft at 12 s"
          },
          {
           "time": "4 PM",
@@ -1356,12 +1548,12 @@
          {
           "time": "5 PM",
           "level": "within",
-          "text": "wind 12 kt from N, waves 2.5 ft at 12 s"
+          "text": "wind 12 kt from N, waves 2.3 ft at 12 s"
          },
          {
           "time": "6 PM",
           "level": "within",
-          "text": "wind 9 kt from E, waves 2.5 ft at 12 s"
+          "text": "wind 9 kt from E, waves 2.3 ft at 12 s"
          },
          {
           "time": "7 PM",
@@ -1386,10 +1578,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46232 Point Loma South, 9:26 AM",
+        "label": "Buoy 46232 Point Loma South, 11:26 AM",
         "tag": "Observed",
         "source": "buoy_46232",
-        "text": "waves 5.9 ft, swell 4.3 ft at 14 s W, wind waves 3.9 ft at 9 s, water 71.2°F"
+        "text": "waves 6.2 ft, swell 4.6 ft at 11 s WNW, wind waves 4.3 ft at 8 s, water 71.4°F"
        }
       ]
      }
@@ -1483,7 +1675,7 @@
          {
           "time": "8 AM",
           "level": "within",
-          "text": "wind 7 kt from S, waves 3.9 ft at 10 s"
+          "text": "wind 7 kt from S, waves 3.7 ft at 12 s"
          },
          {
           "time": "9 AM",
@@ -1493,32 +1685,32 @@
          {
           "time": "10 AM",
           "level": "within",
-          "text": "wind 8 kt from S, waves 3.7 ft at 12 s"
+          "text": "wind 8 kt from S, waves 3.6 ft at 12 s"
          },
          {
           "time": "11 AM",
           "level": "within",
-          "text": "wind 8 kt from S, waves 3.7 ft at 12 s"
+          "text": "wind 8 kt from S, waves 3.6 ft at 12 s"
          },
          {
           "time": "12 PM",
           "level": "within",
-          "text": "wind 7 kt from S, waves 3.7 ft at 11 s"
+          "text": "wind 7 kt from S, waves 3.6 ft at 12 s"
          },
          {
           "time": "1 PM",
           "level": "within",
-          "text": "wind 5 kt from SSW, waves 3.6 ft at 11 s"
+          "text": "wind 5 kt from SSW, waves 3.6 ft at 12 s"
          },
          {
           "time": "2 PM",
           "level": "within",
-          "text": "wind 5 kt from S, waves 3.6 ft at 11 s"
+          "text": "wind 5 kt from S, waves 3.4 ft at 11 s"
          },
          {
           "time": "3 PM",
           "level": "within",
-          "text": "wind 3 kt from S, waves 3.6 ft at 11 s"
+          "text": "wind 3 kt from S, waves 3.4 ft at 11 s"
          },
          {
           "time": "4 PM",
@@ -1528,12 +1720,12 @@
          {
           "time": "5 PM",
           "level": "within",
-          "text": "wind 1 kt from W, waves 3.4 ft at 11 s"
+          "text": "wind 1 kt from W, waves 3.2 ft at 11 s"
          },
          {
           "time": "6 PM",
           "level": "within",
-          "text": "wind 3 kt from SW, waves 3.4 ft at 11 s"
+          "text": "wind 3 kt from SW, waves 3.2 ft at 11 s"
          },
          {
           "time": "7 PM",
@@ -1551,17 +1743,17 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46258 Mission Bay West, 9:26 AM",
+        "label": "Buoy 46258 Mission Bay West, 11:26 AM",
         "tag": "Observed",
         "source": "buoy_46258",
-        "text": "waves 4.9 ft, swell 3.6 ft at 13 s W, wind waves 3.3 ft at 8 s, water 71.2°F"
+        "text": "waves 4.9 ft, swell 3.3 ft at 12 s W, wind waves 3.6 ft at 9 s, water 71.4°F"
        },
        {
         "kind": "obs",
-        "label": "Buoy 46086 San Clemente Basin, 9:40 AM",
+        "label": "Buoy 46086 San Clemente Basin, 11:30 AM",
         "tag": "Observed",
         "source": "buoy_46086",
-        "text": "waves 8.2 ft, swell 8.2 ft at 10 s WNW, wind waves 1.0 ft at 4 s, wind 4 kt from ENE, gusts 6"
+        "text": "waves 8.2 ft, swell 7.9 ft at 11 s W, wind waves 1.3 ft at 4 s, wind 4 kt from NNW, gusts 6"
        }
       ]
      },
@@ -1653,7 +1845,7 @@
          {
           "time": "8 AM",
           "level": "within",
-          "text": "wind 7 kt from E, waves 3.1 ft at 11 s"
+          "text": "wind 7 kt from E, waves 2.9 ft at 11 s"
          },
          {
           "time": "9 AM",
@@ -1663,12 +1855,12 @@
          {
           "time": "10 AM",
           "level": "within",
-          "text": "wind 13 kt from ENE, waves 2.9 ft at 12 s"
+          "text": "wind 13 kt from ENE, waves 2.9 ft at 11 s"
          },
          {
           "time": "11 AM",
           "level": "within",
-          "text": "wind 11 kt from ENE, waves 2.8 ft at 12 s"
+          "text": "wind 11 kt from ENE, waves 2.8 ft at 11 s"
          },
          {
           "time": "12 PM",
@@ -1678,17 +1870,17 @@
          {
           "time": "1 PM",
           "level": "within",
-          "text": "wind 11 kt from NNE, waves 2.8 ft at 12 s"
+          "text": "wind 11 kt from NNE, waves 2.6 ft at 12 s"
          },
          {
           "time": "2 PM",
           "level": "within",
-          "text": "wind 9 kt from NNW, waves 2.6 ft at 12 s"
+          "text": "wind 9 kt from NNW, waves 2.5 ft at 12 s"
          },
          {
           "time": "3 PM",
           "level": "within",
-          "text": "wind 8 kt from N, waves 2.6 ft at 12 s"
+          "text": "wind 8 kt from N, waves 2.5 ft at 12 s"
          },
          {
           "time": "4 PM",
@@ -1698,12 +1890,12 @@
          {
           "time": "5 PM",
           "level": "within",
-          "text": "wind 9 kt from N, waves 2.5 ft at 15 s"
+          "text": "wind 9 kt from N, waves 2.3 ft at 15 s"
          },
          {
           "time": "6 PM",
           "level": "within",
-          "text": "wind 8 kt from N, waves 2.5 ft at 15 s"
+          "text": "wind 8 kt from N, waves 2.3 ft at 15 s"
          },
          {
           "time": "7 PM",
@@ -1721,17 +1913,17 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46258 Mission Bay West, 9:26 AM",
+        "label": "Buoy 46258 Mission Bay West, 11:26 AM",
         "tag": "Observed",
         "source": "buoy_46258",
-        "text": "waves 4.9 ft, swell 3.6 ft at 13 s W, wind waves 3.3 ft at 8 s, water 71.2°F"
+        "text": "waves 4.9 ft, swell 3.3 ft at 12 s W, wind waves 3.6 ft at 9 s, water 71.4°F"
        },
        {
         "kind": "obs",
-        "label": "Buoy 46086 San Clemente Basin, 9:40 AM",
+        "label": "Buoy 46086 San Clemente Basin, 11:30 AM",
         "tag": "Observed",
         "source": "buoy_46086",
-        "text": "waves 8.2 ft, swell 8.2 ft at 10 s WNW, wind waves 1.0 ft at 4 s, wind 4 kt from ENE, gusts 6"
+        "text": "waves 8.2 ft, swell 7.9 ft at 11 s W, wind waves 1.3 ft at 4 s, wind 4 kt from NNW, gusts 6"
        }
       ]
      }
@@ -1857,12 +2049,12 @@
          {
           "time": "1 PM",
           "level": "within",
-          "text": "wind 5 kt from SE, waves 1.9 ft at 12 s"
+          "text": "wind 5 kt from SE, waves 1.9 ft at 13 s"
          },
          {
           "time": "2 PM",
           "level": "within",
-          "text": "wind 8 kt from ESE, waves 1.9 ft at 12 s"
+          "text": "wind 8 kt from ESE, waves 1.7 ft at 12 s"
          },
          {
           "time": "3 PM",
@@ -1887,7 +2079,7 @@
          {
           "time": "7 PM",
           "level": "within",
-          "text": "wind 1 kt from ENE, waves 1.7 ft at 12 s"
+          "text": "wind 1 kt from ENE, waves 1.5 ft at 12 s"
          }
         ]
        },
@@ -1907,10 +2099,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46253 San Pedro South, 9:56 AM",
+        "label": "Buoy 46253 San Pedro South, 11:26 AM",
         "tag": "Observed",
         "source": "buoy_46253",
-        "text": "waves 3.3 ft, swell 2.6 ft at 13 s WSW, wind waves 2.6 ft at 10 s, water 71.6°F"
+        "text": "waves 3.3 ft, swell 2.0 ft at 11 s WNW, wind waves 3.0 ft at 9 s, water 71.6°F"
        }
       ]
      },
@@ -1986,17 +2178,17 @@
          {
           "time": "5 AM",
           "level": "outside",
-          "text": "wind 32 kt from ENE, waves 3.1 ft at 4 s"
+          "text": "wind 32 kt from ENE, waves 3.6 ft at 5 s"
          },
          {
           "time": "6 AM",
           "level": "outside",
-          "text": "wind 32 kt from ENE, waves 3.1 ft at 4 s"
+          "text": "wind 32 kt from ENE, waves 3.2 ft at 4 s"
          },
          {
           "time": "7 AM",
           "level": "outside",
-          "text": "wind 32 kt from ENE, waves 2.9 ft at 4 s"
+          "text": "wind 32 kt from ENE, waves 3.1 ft at 4 s"
          },
          {
           "time": "8 AM",
@@ -2006,17 +2198,17 @@
          {
           "time": "9 AM",
           "level": "outside",
-          "text": "wind 28 kt from ENE, waves 2.6 ft at 4 s"
+          "text": "wind 28 kt from ENE, waves 2.5 ft at 4 s"
          },
          {
           "time": "10 AM",
           "level": "outside",
-          "text": "wind 26 kt from ENE, waves 2.3 ft at 12 s"
+          "text": "wind 26 kt from ENE, waves 2.2 ft at 12 s"
          },
          {
           "time": "11 AM",
           "level": "outside",
-          "text": "wind 24 kt from ENE, waves 2.2 ft at 12 s"
+          "text": "wind 24 kt from ENE, waves 2.0 ft at 12 s"
          },
          {
           "time": "12 PM",
@@ -2026,12 +2218,12 @@
          {
           "time": "1 PM",
           "level": "within",
-          "text": "wind 8 kt from N, waves 1.7 ft at 12 s"
+          "text": "wind 8 kt from N, waves 1.5 ft at 12 s"
          },
          {
           "time": "2 PM",
           "level": "within",
-          "text": "wind 6 kt from NNW, waves 1.5 ft at 12 s"
+          "text": "wind 6 kt from NNW, waves 1.4 ft at 12 s"
          },
          {
           "time": "3 PM",
@@ -2041,17 +2233,17 @@
          {
           "time": "4 PM",
           "level": "within",
-          "text": "wind 10 kt from W, waves 1.4 ft at 12 s"
+          "text": "wind 10 kt from W, waves 1.2 ft at 12 s"
          },
          {
           "time": "5 PM",
           "level": "within",
-          "text": "wind 8 kt from W, waves 1.4 ft at 12 s"
+          "text": "wind 8 kt from W, waves 1.2 ft at 12 s"
          },
          {
           "time": "6 PM",
           "level": "within",
-          "text": "wind 8 kt from W, waves 1.4 ft at 15 s"
+          "text": "wind 8 kt from W, waves 1.2 ft at 15 s"
          },
          {
           "time": "7 PM",
@@ -2069,10 +2261,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46253 San Pedro South, 9:56 AM",
+        "label": "Buoy 46253 San Pedro South, 11:26 AM",
         "tag": "Observed",
         "source": "buoy_46253",
-        "text": "waves 3.3 ft, swell 2.6 ft at 13 s WSW, wind waves 2.6 ft at 10 s, water 71.6°F"
+        "text": "waves 3.3 ft, swell 2.0 ft at 11 s WNW, wind waves 3.0 ft at 9 s, water 71.6°F"
        }
       ]
      }
@@ -2151,22 +2343,22 @@
          {
           "time": "5 AM",
           "level": "marginal",
-          "text": "wind 4 kt from NNW, waves 5.7 ft at 9 s"
+          "text": "wind 4 kt from NNW, waves 5.7 ft at 13 s"
          },
          {
           "time": "6 AM",
           "level": "marginal",
-          "text": "wind 4 kt from N, waves 5.6 ft at 10 s"
+          "text": "wind 4 kt from N, waves 5.6 ft at 12 s"
          },
          {
           "time": "7 AM",
           "level": "marginal",
-          "text": "wind 4 kt from N, waves 5.6 ft at 10 s"
+          "text": "wind 4 kt from N, waves 5.4 ft at 12 s"
          },
          {
           "time": "8 AM",
           "level": "marginal",
-          "text": "wind 4 kt from N, waves 5.4 ft at 10 s"
+          "text": "wind 4 kt from N, waves 5.4 ft at 12 s"
          },
          {
           "time": "9 AM",
@@ -2176,12 +2368,12 @@
          {
           "time": "10 AM",
           "level": "marginal",
-          "text": "wind 2 kt from W, waves 5.4 ft at 10 s"
+          "text": "wind 2 kt from W, waves 5.2 ft at 10 s"
          },
          {
           "time": "11 AM",
           "level": "marginal",
-          "text": "wind 3 kt from NW, waves 5.4 ft at 10 s"
+          "text": "wind 3 kt from NW, waves 5.2 ft at 10 s"
          },
          {
           "time": "12 PM",
@@ -2191,37 +2383,37 @@
          {
           "time": "1 PM",
           "level": "marginal",
-          "text": "wind 4 kt from NNW, waves 5.2 ft at 10 s"
+          "text": "wind 4 kt from NNW, waves 5.1 ft at 10 s"
          },
          {
           "time": "2 PM",
           "level": "marginal",
-          "text": "wind 9 kt from N, waves 5.2 ft at 11 s"
+          "text": "wind 9 kt from N, waves 5.1 ft at 10 s"
          },
          {
           "time": "3 PM",
           "level": "marginal",
-          "text": "wind 11 kt from N, waves 5.1 ft at 11 s"
+          "text": "wind 11 kt from N, waves 4.9 ft at 11 s"
          },
          {
           "time": "4 PM",
           "level": "marginal",
-          "text": "wind 13 kt from NNW, waves 5.1 ft at 11 s"
+          "text": "wind 13 kt from NNW, waves 4.9 ft at 11 s"
          },
          {
           "time": "5 PM",
           "level": "marginal",
-          "text": "wind 12 kt from NNW, waves 5.1 ft at 11 s"
+          "text": "wind 12 kt from NNW, waves 4.9 ft at 11 s"
          },
          {
           "time": "6 PM",
           "level": "marginal",
-          "text": "wind 11 kt from NNW, waves 5.1 ft at 11 s"
+          "text": "wind 11 kt from NNW, waves 4.9 ft at 11 s"
          },
          {
           "time": "7 PM",
           "level": "marginal",
-          "text": "wind 10 kt from N, waves 5.1 ft at 11 s"
+          "text": "wind 10 kt from N, waves 4.9 ft at 11 s"
          }
         ]
        },
@@ -2248,17 +2440,17 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46086 San Clemente Basin, 9:40 AM",
+        "label": "Buoy 46086 San Clemente Basin, 11:30 AM",
         "tag": "Observed",
         "source": "buoy_46086",
-        "text": "waves 8.2 ft, swell 8.2 ft at 10 s WNW, wind waves 1.0 ft at 4 s, wind 4 kt from ENE, gusts 6"
+        "text": "waves 8.2 ft, swell 7.9 ft at 11 s W, wind waves 1.3 ft at 4 s, wind 4 kt from NNW, gusts 6"
        },
        {
         "kind": "obs",
-        "label": "Buoy 46047 Tanner Bank, 9:40 AM",
+        "label": "Buoy 46047 Tanner Bank, 11:40 AM",
         "tag": "Observed",
         "source": "buoy_46047",
-        "text": "waves 12.5 ft, swell 8.5 ft at 10 s NW, wind waves 9.2 ft at 6 s, wind 25 kt from NW, gusts 31, water 64.2°F"
+        "text": "waves 12.1 ft, swell 8.9 ft at 11 s WNW, wind waves 8.2 ft at 8 s, wind 23 kt from NW, gusts 29, water 64.2°F"
        }
       ]
      },
@@ -2330,7 +2522,7 @@
         "tag": "Modeled",
         "source": "model_frames",
         "label": "Our hourly model at one point in this range (32.90N 118.70W)",
-        "summary": "Wind and seas within our thresholds 2 PM to 8 PM.",
+        "summary": "Wind and seas within our thresholds 1 PM to 8 PM.",
         "rows": [
          {
           "time": "5 AM",
@@ -2340,17 +2532,17 @@
          {
           "time": "6 AM",
           "level": "marginal",
-          "text": "wind 15 kt from ENE, waves 5.1 ft at 11 s"
+          "text": "wind 15 kt from ENE, waves 5.2 ft at 11 s"
          },
          {
           "time": "7 AM",
           "level": "marginal",
-          "text": "wind 14 kt from NE, waves 4.9 ft at 11 s"
+          "text": "wind 14 kt from NE, waves 5.2 ft at 11 s"
          },
          {
           "time": "8 AM",
           "level": "marginal",
-          "text": "wind 12 kt from ENE, waves 4.9 ft at 11 s"
+          "text": "wind 12 kt from ENE, waves 5.1 ft at 11 s"
          },
          {
           "time": "9 AM",
@@ -2360,37 +2552,37 @@
          {
           "time": "10 AM",
           "level": "marginal",
-          "text": "wind 10 kt from NE, waves 4.6 ft at 11 s"
+          "text": "wind 10 kt from NE, waves 4.5 ft at 11 s"
          },
          {
           "time": "11 AM",
           "level": "marginal",
-          "text": "wind 10 kt from ENE, waves 4.5 ft at 12 s"
+          "text": "wind 10 kt from ENE, waves 4.3 ft at 12 s"
          },
          {
           "time": "12 PM",
           "level": "marginal",
-          "text": "wind 8 kt from ENE, waves 4.3 ft at 12 s"
+          "text": "wind 8 kt from ENE, waves 4.2 ft at 12 s"
          },
          {
           "time": "1 PM",
-          "level": "marginal",
-          "text": "wind 7 kt from NNE, waves 4.2 ft at 12 s"
+          "level": "within",
+          "text": "wind 7 kt from NNE, waves 4.0 ft at 12 s"
          },
          {
           "time": "2 PM",
           "level": "within",
-          "text": "wind 6 kt from NE, waves 4.0 ft at 12 s"
+          "text": "wind 6 kt from NE, waves 3.9 ft at 12 s"
          },
          {
           "time": "3 PM",
           "level": "within",
-          "text": "wind 7 kt from NE, waves 3.9 ft at 12 s"
+          "text": "wind 7 kt from NE, waves 3.7 ft at 12 s"
          },
          {
           "time": "4 PM",
           "level": "within",
-          "text": "wind 7 kt from NNE, waves 3.7 ft at 12 s"
+          "text": "wind 7 kt from NNE, waves 3.6 ft at 12 s"
          },
          {
           "time": "5 PM",
@@ -2400,7 +2592,7 @@
          {
           "time": "6 PM",
           "level": "within",
-          "text": "wind 8 kt from NW, waves 3.6 ft at 12 s"
+          "text": "wind 8 kt from NW, waves 3.4 ft at 12 s"
          },
          {
           "time": "7 PM",
@@ -2425,17 +2617,17 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46086 San Clemente Basin, 9:40 AM",
+        "label": "Buoy 46086 San Clemente Basin, 11:30 AM",
         "tag": "Observed",
         "source": "buoy_46086",
-        "text": "waves 8.2 ft, swell 8.2 ft at 10 s WNW, wind waves 1.0 ft at 4 s, wind 4 kt from ENE, gusts 6"
+        "text": "waves 8.2 ft, swell 7.9 ft at 11 s W, wind waves 1.3 ft at 4 s, wind 4 kt from NNW, gusts 6"
        },
        {
         "kind": "obs",
-        "label": "Buoy 46047 Tanner Bank, 9:40 AM",
+        "label": "Buoy 46047 Tanner Bank, 11:40 AM",
         "tag": "Observed",
         "source": "buoy_46047",
-        "text": "waves 12.5 ft, swell 8.5 ft at 10 s NW, wind waves 9.2 ft at 6 s, wind 25 kt from NW, gusts 31, water 64.2°F"
+        "text": "waves 12.1 ft, swell 8.9 ft at 11 s WNW, wind waves 8.2 ft at 8 s, wind 23 kt from NW, gusts 29, water 64.2°F"
        }
       ]
      }
@@ -2460,7 +2652,7 @@
         {
          "time": "5 AM",
          "level": "within",
-         "text": "wind 8 kt from SSW, waves 2.9 ft at 9 s"
+         "text": "wind 8 kt from SSW, waves 2.9 ft at 8 s"
         },
         {
          "time": "6 AM",
@@ -2475,22 +2667,22 @@
         {
          "time": "8 AM",
          "level": "within",
-         "text": "wind 11 kt from SE, waves 2.8 ft at 10 s"
+         "text": "wind 11 kt from SE, waves 2.8 ft at 13 s"
         },
         {
          "time": "9 AM",
          "level": "within",
-         "text": "wind 11 kt from SSE, waves 2.8 ft at 12 s"
+         "text": "wind 11 kt from SSE, waves 2.6 ft at 12 s"
         },
         {
          "time": "10 AM",
          "level": "within",
-         "text": "wind 10 kt from SSE, waves 2.8 ft at 12 s"
+         "text": "wind 10 kt from SSE, waves 2.6 ft at 12 s"
         },
         {
          "time": "11 AM",
          "level": "within",
-         "text": "wind 9 kt from SSE, waves 2.8 ft at 12 s"
+         "text": "wind 9 kt from SSE, waves 2.6 ft at 12 s"
         },
         {
          "time": "12 PM",
@@ -2500,12 +2692,12 @@
         {
          "time": "1 PM",
          "level": "within",
-         "text": "wind 5 kt from SSE, waves 2.6 ft at 12 s"
+         "text": "wind 5 kt from SSE, waves 2.5 ft at 12 s"
         },
         {
          "time": "2 PM",
          "level": "within",
-         "text": "wind 6 kt from S, waves 2.6 ft at 12 s"
+         "text": "wind 6 kt from S, waves 2.5 ft at 12 s"
         },
         {
          "time": "3 PM",
@@ -2515,17 +2707,17 @@
         {
          "time": "4 PM",
          "level": "within",
-         "text": "wind 4 kt from SSW, waves 2.5 ft at 11 s"
+         "text": "wind 4 kt from SSW, waves 2.5 ft at 12 s"
         },
         {
          "time": "5 PM",
          "level": "within",
-         "text": "wind 3 kt from WSW, waves 2.5 ft at 11 s"
+         "text": "wind 3 kt from WSW, waves 2.3 ft at 12 s"
         },
         {
          "time": "6 PM",
          "level": "within",
-         "text": "wind 3 kt from WSW, waves 2.5 ft at 12 s"
+         "text": "wind 3 kt from WSW, waves 2.3 ft at 12 s"
         },
         {
          "time": "7 PM",
@@ -2543,10 +2735,10 @@
       },
       {
        "kind": "obs",
-       "label": "Buoy 46232 Point Loma South, 9:26 AM",
+       "label": "Buoy 46232 Point Loma South, 11:26 AM",
        "tag": "Observed",
        "source": "buoy_46232",
-       "text": "waves 5.9 ft, swell 4.3 ft at 14 s W, wind waves 3.9 ft at 9 s, water 71.2°F"
+       "text": "waves 6.2 ft, swell 4.6 ft at 11 s WNW, wind waves 4.3 ft at 8 s, water 71.4°F"
       }
      ]
     },
@@ -2565,12 +2757,12 @@
         {
          "time": "5 AM",
          "level": "within",
-         "text": "wind 8 kt from E, waves 2.2 ft at 12 s"
+         "text": "wind 8 kt from E, waves 2.2 ft at 11 s"
         },
         {
          "time": "6 AM",
          "level": "within",
-         "text": "wind 7 kt from ESE, waves 2.2 ft at 12 s"
+         "text": "wind 7 kt from ESE, waves 2.2 ft at 11 s"
         },
         {
          "time": "7 AM",
@@ -2580,12 +2772,12 @@
         {
          "time": "8 AM",
          "level": "within",
-         "text": "wind 9 kt from E, waves 2.2 ft at 12 s"
+         "text": "wind 9 kt from E, waves 2.2 ft at 11 s"
         },
         {
          "time": "9 AM",
          "level": "within",
-         "text": "wind 7 kt from E, waves 2.2 ft at 12 s"
+         "text": "wind 7 kt from E, waves 2.0 ft at 11 s"
         },
         {
          "time": "10 AM",
@@ -2600,12 +2792,12 @@
         {
          "time": "12 PM",
          "level": "marginal",
-         "text": "wind 16 kt from NE, waves 2.0 ft at 12 s"
+         "text": "wind 16 kt from NE, waves 1.9 ft at 12 s"
         },
         {
          "time": "1 PM",
          "level": "within",
-         "text": "wind 13 kt from NNE, waves 2.0 ft at 12 s"
+         "text": "wind 13 kt from NNE, waves 1.9 ft at 12 s"
         },
         {
          "time": "2 PM",
@@ -2620,7 +2812,7 @@
         {
          "time": "4 PM",
          "level": "within",
-         "text": "wind 14 kt from N, waves 1.9 ft at 12 s"
+         "text": "wind 14 kt from N, waves 1.7 ft at 12 s"
         },
         {
          "time": "5 PM",
@@ -2648,10 +2840,10 @@
       },
       {
        "kind": "obs",
-       "label": "Buoy 46232 Point Loma South, 9:26 AM",
+       "label": "Buoy 46232 Point Loma South, 11:26 AM",
        "tag": "Observed",
        "source": "buoy_46232",
-       "text": "waves 5.9 ft, swell 4.3 ft at 14 s W, wind waves 3.9 ft at 9 s, water 71.2°F"
+       "text": "waves 6.2 ft, swell 4.6 ft at 11 s WNW, wind waves 4.3 ft at 8 s, water 71.4°F"
       }
      ]
     }
@@ -2688,19 +2880,19 @@
     "id": "46254",
     "name": "Scripps Nearshore (La Jolla)",
     "status": "ok",
-    "observed": "9:26 AM",
-    "age_h": 0.8,
+    "observed": "11:26 AM",
+    "age_h": 0.7,
     "nearshore": true,
-    "wave_ft": 3.3,
-    "temp_f": 71.2,
+    "wave_ft": 3.9,
+    "temp_f": 71.4,
     "swell": {
-     "ft": 1.6,
+     "ft": 2.0,
      "s": 10.5,
      "dir": "WNW"
     },
     "wind_waves": {
-     "ft": 3.0,
-     "s": 7.7,
+     "ft": 3.3,
+     "s": 9.1,
      "dir": "WNW"
     }
    },
@@ -2708,59 +2900,59 @@
     "id": "46232",
     "name": "Point Loma South",
     "status": "ok",
-    "observed": "9:26 AM",
-    "age_h": 0.8,
+    "observed": "11:26 AM",
+    "age_h": 0.7,
     "nearshore": true,
-    "wave_ft": 5.9,
-    "temp_f": 71.2,
+    "wave_ft": 6.2,
+    "temp_f": 71.4,
     "swell": {
-     "ft": 4.3,
-     "s": 14.3,
-     "dir": "W"
+     "ft": 4.6,
+     "s": 11.1,
+     "dir": "WNW"
     },
     "wind_waves": {
-     "ft": 3.9,
-     "s": 9.1,
-     "dir": "WNW"
+     "ft": 4.3,
+     "s": 8.3,
+     "dir": "W"
     }
    },
    {
     "id": "46258",
     "name": "Mission Bay West",
     "status": "ok",
-    "observed": "9:26 AM",
-    "age_h": 0.8,
+    "observed": "11:26 AM",
+    "age_h": 0.7,
     "nearshore": true,
     "wave_ft": 4.9,
-    "temp_f": 71.2,
+    "temp_f": 71.4,
     "swell": {
-     "ft": 3.6,
-     "s": 13.3,
+     "ft": 3.3,
+     "s": 11.8,
      "dir": "W"
     },
     "wind_waves": {
-     "ft": 3.3,
-     "s": 8.3,
-     "dir": "W"
+     "ft": 3.6,
+     "s": 9.1,
+     "dir": "WNW"
     }
    },
    {
     "id": "46225",
     "name": "Torrey Pines Outer",
     "status": "ok",
-    "observed": "9:26 AM",
-    "age_h": 0.8,
+    "observed": "11:26 AM",
+    "age_h": 0.7,
     "nearshore": true,
-    "wave_ft": 3.9,
-    "temp_f": 71.2,
+    "wave_ft": 4.6,
+    "temp_f": 71.4,
     "swell": {
-     "ft": 2.3,
-     "s": 12.5,
+     "ft": 3.0,
+     "s": 11.1,
      "dir": "W"
     },
     "wind_waves": {
      "ft": 3.3,
-     "s": 9.9,
+     "s": 9.1,
      "dir": "WNW"
     }
    },
@@ -2768,19 +2960,19 @@
     "id": "46253",
     "name": "San Pedro South",
     "status": "ok",
-    "observed": "9:56 AM",
-    "age_h": 0.3,
+    "observed": "11:26 AM",
+    "age_h": 0.7,
     "nearshore": true,
     "wave_ft": 3.3,
     "temp_f": 71.6,
     "swell": {
-     "ft": 2.6,
-     "s": 13.3,
-     "dir": "WSW"
+     "ft": 2.0,
+     "s": 11.1,
+     "dir": "WNW"
     },
     "wind_waves": {
-     "ft": 2.6,
-     "s": 9.9,
+     "ft": 3.0,
+     "s": 9.1,
      "dir": "WNW"
     }
    },
@@ -2788,49 +2980,49 @@
     "id": "46086",
     "name": "San Clemente Basin",
     "status": "ok",
-    "observed": "9:40 AM",
-    "age_h": 0.5,
+    "observed": "11:30 AM",
+    "age_h": 0.7,
     "nearshore": false,
     "wave_ft": 8.2,
     "temp_f": null,
     "swell": {
-     "ft": 8.2,
-     "s": 10.0,
-     "dir": "WNW"
+     "ft": 7.9,
+     "s": 11.4,
+     "dir": "W"
     },
     "wind_waves": {
-     "ft": 1.0,
-     "s": 4.0,
+     "ft": 1.3,
+     "s": 3.6,
      "dir": "W"
     },
     "wind": {
      "kt": 4,
      "gust_kt": 6,
-     "from_deg": 60.0
+     "from_deg": 330.0
     }
    },
    {
     "id": "46047",
     "name": "Tanner Bank",
     "status": "ok",
-    "observed": "9:40 AM",
+    "observed": "11:40 AM",
     "age_h": 0.5,
     "nearshore": false,
-    "wave_ft": 12.5,
+    "wave_ft": 12.1,
     "temp_f": 64.2,
     "swell": {
-     "ft": 8.5,
-     "s": 10.0,
-     "dir": "NW"
+     "ft": 8.9,
+     "s": 10.8,
+     "dir": "WNW"
     },
     "wind_waves": {
-     "ft": 9.2,
-     "s": 6.2,
+     "ft": 8.2,
+     "s": 7.7,
      "dir": "NW"
     },
     "wind": {
-     "kt": 25,
-     "gust_kt": 31,
+     "kt": 23,
+     "gust_kt": 29,
      "from_deg": 320.0
     }
    }
@@ -2838,13 +3030,13 @@
   "piers": [
    {
     "name": "Scripps Pier, La Jolla",
-    "temp_f": 70.7,
-    "observed": "10:06 AM"
+    "temp_f": 71.1,
+    "observed": "12:00 PM"
    },
    {
     "name": "San Diego Bay (Broadway Pier)",
-    "temp_f": 66.2,
-    "observed": "10:06 AM"
+    "temp_f": 66.9,
+    "observed": "12:00 PM"
    }
   ],
   "surf": {
@@ -2926,14 +3118,14 @@
    }
   ],
   "sst_field": {
-   "date": "2026-12-09",
-   "date_label": "Dec 9",
-   "age_days": 3,
+   "date": "2026-12-10",
+   "date_label": "Dec 10",
+   "age_days": 2,
    "source": "MUR L4 SST (1 km)"
   },
   "chl": {
-   "date": "2026-12-10",
-   "date_label": "Dec 10",
+   "date": "2026-12-11",
+   "date_label": "Dec 11",
    "coverage_pct": 60
   },
   "thermocline": {
@@ -2952,7 +3144,7 @@
     },
     {
      "name": "Coronados",
-     "cliff_ft": 56,
+     "cliff_ft": 57,
      "no_cliff": false,
      "bottom_ft": 1938
     }
@@ -2961,16 +3153,16 @@
    "method": "ShoudiDive water-column heuristic (seasonal mixed layer shoaled by upwelling); not yet checked against an observed profile.",
    "observed": {
     "glider": "sp207",
-    "lat": 33.318975,
-    "lng": -117.846675,
-    "nm_from_sd": 48,
-    "time": "4:15 AM Dec 12",
+    "lat": 33.315175,
+    "lng": -117.8115,
+    "nm_from_sd": 46,
+    "time": "7:00 AM Dec 12",
     "surface_f": 71.4,
-    "thermocline_ft": 259,
+    "thermocline_ft": 285,
     "t30_f": 71.4,
     "t60_f": 71.4,
     "t100_f": 71.4,
-    "drop_f_per_10ft": 2.4,
+    "drop_f_per_10ft": 1.9,
     "url": "https://gliders.ioos.us/erddap/tabledap/sp207-20261123T1915.html",
     "tag": "Observed",
     "note": "A glider profile offshore, not at the kelp: internal tides move the thermocline 15-65 ft within hours at San Diego kelp moorings."
@@ -2979,16 +3171,6 @@
   "tide": {
    "station": "La Jolla",
    "events": [
-    {
-     "time": "3:34 AM",
-     "type": "Low",
-     "ft": 2.6
-    },
-    {
-     "time": "9:54 AM",
-     "type": "High",
-     "ft": 5.4
-    },
     {
      "time": "5:32 PM",
      "type": "Low",
@@ -3033,16 +3215,16 @@
      "site": "La Jolla Cove",
      "depth_ft": 33,
      "buoy": "46254",
-     "u_m_s": 0.41,
-     "u_ft_s": 1.3,
+     "u_m_s": 0.49,
+     "u_ft_s": 1.6,
      "level": "strong"
     },
     {
      "site": "La Jolla Canyon wall",
      "depth_ft": 66,
      "buoy": "46254",
-     "u_m_s": 0.22,
-     "u_ft_s": 0.7,
+     "u_m_s": 0.28,
+     "u_ft_s": 0.9,
      "level": "strong"
     },
     {
@@ -3057,7 +3239,7 @@
      "site": "Wreck Alley",
      "depth_ft": 66,
      "buoy": "46258",
-     "u_m_s": 0.39,
+     "u_m_s": 0.38,
      "u_ft_s": 1.3,
      "level": "strong"
     },
@@ -3065,8 +3247,8 @@
      "site": "Laguna Beach coves",
      "depth_ft": 33,
      "buoy": "46253",
-     "u_m_s": 0.5,
-     "u_ft_s": 1.6,
+     "u_m_s": 0.46,
+     "u_ft_s": 1.5,
      "level": "strong"
     }
    ],
@@ -3110,7 +3292,7 @@
   "best_bet": {
    "site": "Laguna Beach",
    "level": "marginal",
-   "text": "Best bet from shore: Laguna Beach (marginal)."
+   "text": "Best bet from shore: Laguna Beach (marginal, with sets around 2 ft at the entry in the CDIP model)."
   },
   "hunting_vis": {
    "level": "within",
@@ -3131,7 +3313,7 @@
    "id": "alerts",
    "label": "NWS active alerts",
    "url": "https://api.weather.gov/alerts/active?zone=CAZ043,CAZ552,PZZ655,PZZ676,PZZ740,PZZ745",
-   "time_utc": "2026-12-12T18:12Z",
+   "time_utc": "2026-12-12T20:09Z",
    "age_h": 0.0,
    "error": null,
    "status": "ok"
@@ -3141,7 +3323,7 @@
    "label": "NWS Coastal Waters Forecast (SGX)",
    "url": "https://api.weather.gov/products/abecfce5-935f-48e2-b814-a9e4d9ad4a54",
    "time_utc": "2026-12-12T08:36Z",
-   "age_h": 9.6,
+   "age_h": 11.6,
    "error": null,
    "status": "ok"
   },
@@ -3150,7 +3332,7 @@
    "label": "NWS Coastal Waters Forecast (LOX)",
    "url": "https://api.weather.gov/products/853f2e6e-806d-4a43-8321-d4674ee4515c",
    "time_utc": "2026-12-12T17:01Z",
-   "age_h": 1.2,
+   "age_h": 3.1,
    "error": null,
    "status": "ok"
   },
@@ -3159,7 +3341,7 @@
    "label": "NWS Surf Zone Forecast (SGX)",
    "url": "https://api.weather.gov/products/4daff8db-52b8-47a7-9fa9-9af4a367b536",
    "time_utc": "2026-12-12T08:43Z",
-   "age_h": 9.5,
+   "age_h": 11.4,
    "error": null,
    "status": "ok"
   },
@@ -3168,7 +3350,7 @@
    "label": "NHC Offshore Waters Forecast (Mexico, OFFPZ7)",
    "url": "https://www.nhc.noaa.gov/text/MIAOFFPZ7.shtml",
    "time_utc": "2026-12-12T14:28Z",
-   "age_h": 3.7,
+   "age_h": 5.7,
    "error": null,
    "status": "ok"
   },
@@ -3176,8 +3358,8 @@
    "id": "buoy_46254",
    "label": "Buoy 46254 Scripps Nearshore (La Jolla)",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46254",
-   "time_utc": "2026-12-12T17:26Z",
-   "age_h": 0.8,
+   "time_utc": "2026-12-12T19:26Z",
+   "age_h": 0.7,
    "error": null,
    "status": "ok"
   },
@@ -3185,8 +3367,8 @@
    "id": "buoy_46232",
    "label": "Buoy 46232 Point Loma South",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46232",
-   "time_utc": "2026-12-12T17:26Z",
-   "age_h": 0.8,
+   "time_utc": "2026-12-12T19:26Z",
+   "age_h": 0.7,
    "error": null,
    "status": "ok"
   },
@@ -3194,8 +3376,8 @@
    "id": "buoy_46258",
    "label": "Buoy 46258 Mission Bay West",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46258",
-   "time_utc": "2026-12-12T17:26Z",
-   "age_h": 0.8,
+   "time_utc": "2026-12-12T19:26Z",
+   "age_h": 0.7,
    "error": null,
    "status": "ok"
   },
@@ -3203,8 +3385,8 @@
    "id": "buoy_46225",
    "label": "Buoy 46225 Torrey Pines Outer",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46225",
-   "time_utc": "2026-12-12T17:26Z",
-   "age_h": 0.8,
+   "time_utc": "2026-12-12T19:26Z",
+   "age_h": 0.7,
    "error": null,
    "status": "ok"
   },
@@ -3212,8 +3394,8 @@
    "id": "buoy_46253",
    "label": "Buoy 46253 San Pedro South",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46253",
-   "time_utc": "2026-12-12T17:56Z",
-   "age_h": 0.3,
+   "time_utc": "2026-12-12T19:26Z",
+   "age_h": 0.7,
    "error": null,
    "status": "ok"
   },
@@ -3221,8 +3403,8 @@
    "id": "buoy_46086",
    "label": "Buoy 46086 San Clemente Basin",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46086",
-   "time_utc": "2026-12-12T17:40Z",
-   "age_h": 0.5,
+   "time_utc": "2026-12-12T19:30Z",
+   "age_h": 0.7,
    "error": null,
    "status": "ok"
   },
@@ -3230,7 +3412,7 @@
    "id": "buoy_46047",
    "label": "Buoy 46047 Tanner Bank",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46047",
-   "time_utc": "2026-12-12T17:40Z",
+   "time_utc": "2026-12-12T19:40Z",
    "age_h": 0.5,
    "error": null,
    "status": "ok"
@@ -3239,8 +3421,8 @@
    "id": "coops_9410230",
    "label": "NOAA CO-OPS Scripps Pier, La Jolla",
    "url": "https://tidesandcurrents.noaa.gov/stationhome.html?id=9410230",
-   "time_utc": "2026-12-12T18:06Z",
-   "age_h": 0.1,
+   "time_utc": "2026-12-12T20:00Z",
+   "age_h": 0.2,
    "error": null,
    "status": "ok"
   },
@@ -3248,8 +3430,8 @@
    "id": "coops_9410170",
    "label": "NOAA CO-OPS San Diego Bay (Broadway Pier)",
    "url": "https://tidesandcurrents.noaa.gov/stationhome.html?id=9410170",
-   "time_utc": "2026-12-12T18:06Z",
-   "age_h": 0.1,
+   "time_utc": "2026-12-12T20:00Z",
+   "age_h": 0.2,
    "error": null,
    "status": "ok"
   },
@@ -3257,7 +3439,7 @@
    "id": "rain",
    "label": "Rain gauge, San Diego airport (KSAN) (IEM daily climate)",
    "url": "https://mesonet.agron.iastate.edu/sites/site.php?station=SAN&network=CA_ASOS",
-   "time_utc": "2026-12-12T18:12Z",
+   "time_utc": "2026-12-12T20:09Z",
    "age_h": 0.0,
    "error": null,
    "status": "ok"
@@ -3267,7 +3449,7 @@
    "label": "NOAA CPC ENSO diagnostic discussion",
    "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml",
    "time_utc": "2026-12-10T00:00Z",
-   "age_h": 66.2,
+   "age_h": 68.2,
    "error": null,
    "status": "ok"
   },
@@ -3275,8 +3457,8 @@
    "id": "manifest",
    "label": "ShoudiDive layer manifest",
    "url": "/data/manifest.json",
-   "time_utc": "2026-12-12T06:16Z",
-   "age_h": 11.9,
+   "time_utc": "2026-12-12T18:09Z",
+   "age_h": 2.0,
    "error": null,
    "status": "ok"
   },
@@ -3284,8 +3466,8 @@
    "id": "tides",
    "label": "NOAA CO-OPS tide predictions (ShoudiDive tides.json)",
    "url": "/data/tides.json",
-   "time_utc": "2026-12-12T06:17Z",
-   "age_h": 11.9,
+   "time_utc": "2026-12-12T18:10Z",
+   "age_h": 2.0,
    "error": null,
    "status": "ok"
   },
@@ -3293,8 +3475,8 @@
    "id": "viz_column",
    "label": "ShoudiDive water-column heuristic",
    "url": "/data/viz_column_spots.json",
-   "time_utc": "2026-12-12T06:19Z",
-   "age_h": 11.9,
+   "time_utc": "2026-12-12T18:12Z",
+   "age_h": 2.0,
    "error": null,
    "status": "ok"
   },
@@ -3303,52 +3485,52 @@
    "label": "Dive-shop condition posts (ShoudiDive ground-truth ingest)",
    "url": "/pipeline/validation/data/observations.jsonl",
    "time_utc": "2026-12-12T00:48Z",
-   "age_h": 17.4,
+   "age_h": 19.4,
    "error": null,
    "status": "ok"
   },
   {
    "id": "mop_D0482",
    "label": "CDIP MOP nearshore wave model, point D0482",
-   "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/model/MOP_alongshore/D0482_forecast.nc",
-   "time_utc": null,
-   "age_h": null,
-   "error": "RuntimeError: HTTP no response",
-   "status": "missing"
+   "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/model/MOP_alongshore/D0482_forecast.nc.html",
+   "time_utc": "2026-12-12T19:04Z",
+   "age_h": 1.1,
+   "error": null,
+   "status": "ok"
   },
   {
    "id": "mop_D0500",
    "label": "CDIP MOP nearshore wave model, point D0500",
-   "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/model/MOP_alongshore/D0500_forecast.nc",
-   "time_utc": null,
-   "age_h": null,
-   "error": "RuntimeError: HTTP no response",
-   "status": "missing"
+   "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/model/MOP_alongshore/D0500_forecast.nc.html",
+   "time_utc": "2026-12-12T19:05Z",
+   "age_h": 1.1,
+   "error": null,
+   "status": "ok"
   },
   {
    "id": "mop_D0324",
    "label": "CDIP MOP nearshore wave model, point D0324",
-   "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/model/MOP_alongshore/D0324_forecast.nc",
-   "time_utc": null,
-   "age_h": null,
-   "error": "RuntimeError: HTTP no response",
-   "status": "missing"
+   "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/model/MOP_alongshore/D0324_forecast.nc.html",
+   "time_utc": "2026-12-12T19:04Z",
+   "age_h": 1.1,
+   "error": null,
+   "status": "ok"
   },
   {
    "id": "mop_OC283",
    "label": "CDIP MOP nearshore wave model, point OC283",
-   "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/model/MOP_alongshore/OC283_forecast.nc",
-   "time_utc": null,
-   "age_h": null,
-   "error": "RuntimeError: HTTP no response",
-   "status": "missing"
+   "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/model/MOP_alongshore/OC283_forecast.nc.html",
+   "time_utc": "2026-12-12T19:09Z",
+   "age_h": 1.0,
+   "error": null,
+   "status": "ok"
   },
   {
    "id": "glider",
    "label": "Spray glider temperature profile (Scripps CUGN via IOOS Glider DAC)",
    "url": "https://gliders.ioos.us/erddap/tabledap/sp207-20261123T1915.html",
-   "time_utc": "2026-12-12T12:15Z",
-   "age_h": 6.0,
+   "time_utc": "2026-12-12T15:00Z",
+   "age_h": 5.1,
    "error": null,
    "status": "ok"
   },
@@ -3356,8 +3538,8 @@
    "id": "fleet_now",
    "label": "Fleet Tracks live AIS positions (fleet-live branch)",
    "url": "https://shouldidive.com/fleet/#view=live",
-   "time_utc": "2026-12-12T17:54Z",
-   "age_h": 0.3,
+   "time_utc": "2026-12-12T20:07Z",
+   "age_h": 0.0,
    "error": null,
    "status": "ok"
   },
@@ -3366,7 +3548,7 @@
    "label": "Buoy 46254 Scripps Nearshore (La Jolla), last 45 days",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46254",
    "time_utc": "2026-12-12T00:00Z",
-   "age_h": 18.2,
+   "age_h": 20.2,
    "error": null,
    "status": "ok"
   },
@@ -3375,7 +3557,7 @@
    "label": "Buoy 46232 Point Loma South, last 45 days",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46232",
    "time_utc": "2026-12-12T00:00Z",
-   "age_h": 18.2,
+   "age_h": 20.2,
    "error": null,
    "status": "ok"
   },
@@ -3384,7 +3566,7 @@
    "label": "Buoy 46086 San Clemente Basin, last 45 days",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46086",
    "time_utc": "2026-12-12T00:00Z",
-   "age_h": 18.2,
+   "age_h": 20.2,
    "error": null,
    "status": "ok"
   },
@@ -3393,7 +3575,7 @@
    "label": "Buoy 46047 Tanner Bank, last 45 days",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46047",
    "time_utc": "2026-12-12T00:00Z",
-   "age_h": 18.2,
+   "age_h": 20.2,
    "error": null,
    "status": "ok"
   },
@@ -3402,7 +3584,7 @@
    "label": "Buoy 46253 San Pedro South, last 45 days",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46253",
    "time_utc": "2026-12-12T00:00Z",
-   "age_h": 18.2,
+   "age_h": 20.2,
    "error": null,
    "status": "ok"
   },
@@ -3411,7 +3593,7 @@
    "label": "Spray glider profiles, one a day for 10 days",
    "url": "https://gliders.ioos.us/erddap/",
    "time_utc": "2026-12-12T00:00Z",
-   "age_h": 18.2,
+   "age_h": 20.2,
    "error": null,
    "status": "ok"
   },
@@ -3420,7 +3602,7 @@
    "label": "NOAA CPC weekly Nino-3.4 anomaly (OISST, 1991-2020 base)",
    "url": "https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for",
    "time_utc": "2026-12-02T00:00Z",
-   "age_h": 258.2,
+   "age_h": 260.2,
    "error": null,
    "status": "ok"
   },
@@ -3428,7 +3610,7 @@
    "id": "season_curves",
    "label": "NDBC buoy history: this year, last year and the 10 years before",
    "url": "https://www.ndbc.noaa.gov/historical_data.shtml",
-   "time_utc": "2026-12-12T18:12Z",
+   "time_utc": "2026-12-12T20:09Z",
    "age_h": 0.0,
    "error": null,
    "status": "ok"
@@ -3437,7 +3619,7 @@
    "id": "field_reports",
    "label": "Field reports sent in from the water (approved)",
    "url": null,
-   "time_utc": "2026-12-12T18:12Z",
+   "time_utc": "2026-12-12T20:09Z",
    "age_h": 0.0,
    "error": null,
    "status": "ok"
@@ -3447,7 +3629,7 @@
    "label": "Dana Wharf fish counts",
    "url": "https://danawharf.com/fish-counts/",
    "time_utc": "2026-12-11T23:00Z",
-   "age_h": 19.2,
+   "age_h": 21.2,
    "error": null,
    "status": "ok"
   },
@@ -3456,7 +3638,7 @@
    "label": "Davey's Locker fish counts",
    "url": "https://daveyslocker.com/fish-count/",
    "time_utc": "2026-12-11T23:00Z",
-   "age_h": 19.2,
+   "age_h": 21.2,
    "error": null,
    "status": "ok"
   },
@@ -3465,7 +3647,7 @@
    "label": "Everingham Bros bait report (San Diego Bay, Mission Bay, Dana Point)",
    "url": "https://baitbarge.com/bait-report",
    "time_utc": "2026-12-12T16:45Z",
-   "age_h": 1.5,
+   "age_h": 3.4,
    "error": null,
    "status": "ok"
   },
@@ -3473,8 +3655,8 @@
    "id": "model_frames",
    "label": "ShoudiDive hourly wind frames (HRRR/GFS/ECMWF blend)",
    "url": "/",
-   "time_utc": "2026-12-12T17:20Z",
-   "age_h": 0.9,
+   "time_utc": "2026-12-12T19:20Z",
+   "age_h": 0.8,
    "error": null,
    "status": "ok"
   },
@@ -3482,8 +3664,8 @@
    "id": "model_frames_waves",
    "label": "ShoudiDive hourly wave frames (NOAA WaveWatch III)",
    "url": "/",
-   "time_utc": "2026-12-12T06:20Z",
-   "age_h": 11.9,
+   "time_utc": "2026-12-12T18:13Z",
+   "age_h": 1.9,
    "error": null,
    "status": "ok"
   }
@@ -3505,8 +3687,8 @@
     "lat": 32.854,
     "lng": -117.275,
     "nm_from_sd": 8,
-    "sst_f": 71.2,
-    "chl": 0.79,
+    "sst_f": 70.3,
+    "chl": 0.41,
     "paddy": null,
     "break": null
    },
@@ -3516,10 +3698,20 @@
     "lat": 32.685,
     "lng": -117.27,
     "nm_from_sd": 3,
-    "sst_f": 71.2,
-    "chl": 3.93,
+    "sst_f": 70.2,
+    "chl": 0.77,
     "paddy": 0.8,
-    "break": null
+    "break": {
+     "km": 16.9,
+     "nm": 9.1,
+     "direction": "SE",
+     "step_f": 1.4,
+     "over_nm": 4.3,
+     "warm_side": "W",
+     "grad_c_per_km": 0.114,
+     "lat": 32.5485,
+     "lng": -117.1893
+    }
    },
    {
     "name": "Coronado Islands",
@@ -3527,19 +3719,19 @@
     "lat": 32.401,
     "lng": -117.26,
     "nm_from_sd": 19,
-    "sst_f": 71.2,
-    "chl": 2.23,
+    "sst_f": 70.0,
+    "chl": 0.61,
     "paddy": null,
     "break": {
-     "km": 14.6,
-     "nm": 7.9,
-     "direction": "SE",
-     "step_f": 0.9,
+     "km": 11.8,
+     "nm": 6.4,
+     "direction": "NE",
+     "step_f": 1.4,
      "over_nm": 4.3,
-     "warm_side": "SW",
-     "grad_c_per_km": 0.083,
-     "lat": 32.309,
-     "lng": -117.1494
+     "warm_side": "W",
+     "grad_c_per_km": 0.122,
+     "lat": 32.4886,
+     "lng": -117.1893
     }
    },
    {
@@ -3548,10 +3740,20 @@
     "lat": 32.5333,
     "lng": -117.35,
     "nm_from_sd": 13,
-    "sst_f": 71.6,
-    "chl": 0.48,
+    "sst_f": 70.5,
+    "chl": 0.35,
     "paddy": 0.8,
-    "break": null
+    "break": {
+     "km": 15.8,
+     "nm": 8.5,
+     "direction": "E",
+     "step_f": 1.4,
+     "over_nm": 4.3,
+     "warm_side": "W",
+     "grad_c_per_km": 0.122,
+     "lat": 32.4886,
+     "lng": -117.1893
+    }
    },
    {
     "name": "North 9 Mile Bank",
@@ -3559,8 +3761,8 @@
     "lat": 32.6333,
     "lng": -117.4333,
     "nm_from_sd": 11,
-    "sst_f": 71.4,
-    "chl": 0.54,
+    "sst_f": 70.1,
+    "chl": 0.37,
     "paddy": null,
     "break": null
    },
@@ -3570,8 +3772,8 @@
     "lat": 32.7,
     "lng": -117.4886,
     "nm_from_sd": 13,
-    "sst_f": 71.6,
-    "chl": 0.35,
+    "sst_f": 70.2,
+    "chl": 0.24,
     "paddy": null,
     "break": null
    },
@@ -3581,10 +3783,20 @@
     "lat": 32.4972,
     "lng": -117.4,
     "nm_from_sd": 16,
-    "sst_f": 71.7,
-    "chl": 0.47,
+    "sst_f": 70.4,
+    "chl": 0.35,
     "paddy": null,
-    "break": null
+    "break": {
+     "km": 17.9,
+     "nm": 9.7,
+     "direction": "E",
+     "step_f": 1.4,
+     "over_nm": 4.3,
+     "warm_side": "W",
+     "grad_c_per_km": 0.109,
+     "lat": 32.5086,
+     "lng": -117.2093
+    }
    },
    {
     "name": "425",
@@ -3592,19 +3804,19 @@
     "lat": 32.25,
     "lng": -117.3867,
     "nm_from_sd": 29,
-    "sst_f": 71.2,
-    "chl": 0.19,
+    "sst_f": 70.2,
+    "chl": 0.25,
     "paddy": null,
     "break": {
-     "km": 17.4,
-     "nm": 9.4,
-     "direction": "SW",
+     "km": 17.1,
+     "nm": 9.2,
+     "direction": "W",
      "step_f": 1.2,
      "over_nm": 4.3,
      "warm_side": "N",
-     "grad_c_per_km": 0.084,
-     "lat": 32.1094,
-     "lng": -117.4689
+     "grad_c_per_km": 0.09,
+     "lat": 32.2491,
+     "lng": -117.5687
     }
    },
    {
@@ -3613,8 +3825,8 @@
     "lat": 32.4472,
     "lng": -117.5833,
     "nm_from_sd": 24,
-    "sst_f": 71.4,
-    "chl": 0.18,
+    "sst_f": 70.0,
+    "chl": 0.22,
     "paddy": 0.8,
     "break": null
    },
@@ -3624,19 +3836,19 @@
     "lat": 32.27,
     "lng": -117.5467,
     "nm_from_sd": 31,
-    "sst_f": 70.8,
-    "chl": 0.18,
+    "sst_f": 70.1,
+    "chl": 0.2,
     "paddy": null,
     "break": {
-     "km": 17.9,
-     "nm": 9.7,
-     "direction": "S",
-     "step_f": 1.5,
+     "km": 14.1,
+     "nm": 7.6,
+     "direction": "W",
+     "step_f": 1.6,
      "over_nm": 4.3,
-     "warm_side": "NE",
-     "grad_c_per_km": 0.088,
-     "lat": 32.1094,
-     "lng": -117.5288
+     "warm_side": "N",
+     "grad_c_per_km": 0.117,
+     "lat": 32.2292,
+     "lng": -117.6885
     }
    },
    {
@@ -3645,8 +3857,8 @@
     "lat": 32.5055,
     "lng": -117.6333,
     "nm_from_sd": 24,
-    "sst_f": 71.6,
-    "chl": 0.34,
+    "sst_f": 70.3,
+    "chl": 0.2,
     "paddy": null,
     "break": null
    },
@@ -3656,19 +3868,19 @@
     "lat": 32.3569,
     "lng": -117.707,
     "nm_from_sd": 32,
-    "sst_f": 71.3,
-    "chl": 0.19,
+    "sst_f": 70.4,
+    "chl": 0.17,
     "paddy": null,
     "break": {
-     "km": 14.2,
+     "km": 14.3,
      "nm": 7.7,
      "direction": "S",
-     "step_f": 0.9,
+     "step_f": 1.6,
      "over_nm": 4.3,
-     "warm_side": "NW",
-     "grad_c_per_km": 0.07,
+     "warm_side": "N",
+     "grad_c_per_km": 0.117,
      "lat": 32.2292,
-     "lng": -117.7084
+     "lng": -117.6885
     }
    },
    {
@@ -3677,8 +3889,8 @@
     "lat": 32.6972,
     "lng": -117.7139,
     "nm_from_sd": 24,
-    "sst_f": 72.0,
-    "chl": 0.37,
+    "sst_f": 70.7,
+    "chl": 0.23,
     "paddy": null,
     "break": null
    },
@@ -3688,8 +3900,8 @@
     "lat": 32.6267,
     "lng": -117.8233,
     "nm_from_sd": 30,
-    "sst_f": 71.8,
-    "chl": 0.31,
+    "sst_f": 70.7,
+    "chl": 0.21,
     "paddy": null,
     "break": null
    },
@@ -3699,8 +3911,8 @@
     "lat": 32.6555,
     "lng": -117.9736,
     "nm_from_sd": 38,
-    "sst_f": 71.3,
-    "chl": 0.19,
+    "sst_f": 71.1,
+    "chl": 0.17,
     "paddy": null,
     "break": null
    },
@@ -3710,19 +3922,19 @@
     "lat": 32.3167,
     "lng": -117.9,
     "nm_from_sd": 42,
-    "sst_f": 70.7,
-    "chl": 0.17,
+    "sst_f": 69.9,
+    "chl": 0.16,
     "paddy": null,
     "break": {
-     "km": 14.3,
-     "nm": 7.7,
-     "direction": "W",
-     "step_f": 0.9,
+     "km": 15.9,
+     "nm": 8.6,
+     "direction": "SE",
+     "step_f": 1.1,
      "over_nm": 4.3,
      "warm_side": "NE",
-     "grad_c_per_km": 0.091,
-     "lat": 32.3489,
-     "lng": -118.0479
+     "grad_c_per_km": 0.082,
+     "lat": 32.2092,
+     "lng": -117.7883
     }
    },
    {
@@ -3731,19 +3943,19 @@
     "lat": 32.9139,
     "lng": -117.8833,
     "nm_from_sd": 35,
-    "sst_f": 71.3,
-    "chl": 0.37,
+    "sst_f": 71.0,
+    "chl": 0.2,
     "paddy": null,
     "break": {
-     "km": 6.4,
-     "nm": 3.4,
-     "direction": "NE",
-     "step_f": 0.8,
+     "km": 5.6,
+     "nm": 3.0,
+     "direction": "NW",
+     "step_f": 1.0,
      "over_nm": 4.3,
-     "warm_side": "SE",
-     "grad_c_per_km": 0.063,
+     "warm_side": "S",
+     "grad_c_per_km": 0.067,
      "lat": 32.9477,
-     "lng": -117.8282
+     "lng": -117.9281
     }
    },
    {
@@ -3752,19 +3964,19 @@
     "lat": 33.0236,
     "lng": -117.8083,
     "nm_from_sd": 34,
-    "sst_f": 70.9,
-    "chl": 0.18,
+    "sst_f": 70.3,
+    "chl": 0.17,
     "paddy": null,
     "break": {
-     "km": 8.6,
-     "nm": 4.7,
-     "direction": "S",
+     "km": 16.9,
+     "nm": 9.1,
+     "direction": "N",
      "step_f": 0.8,
      "over_nm": 4.3,
-     "warm_side": "SE",
-     "grad_c_per_km": 0.063,
-     "lat": 32.9477,
-     "lng": -117.8282
+     "warm_side": "NW",
+     "grad_c_per_km": 0.077,
+     "lat": 33.1673,
+     "lng": -117.7484
     }
    },
    {
@@ -3773,19 +3985,19 @@
     "lat": 33.1056,
     "lng": -117.8722,
     "nm_from_sd": 40,
-    "sst_f": 70.9,
-    "chl": 0.17,
+    "sst_f": 70.0,
+    "chl": 0.15,
     "paddy": null,
     "break": {
-     "km": 18.0,
-     "nm": 9.7,
-     "direction": "S",
-     "step_f": 0.8,
+     "km": 14.7,
+     "nm": 7.9,
+     "direction": "NE",
+     "step_f": 1.2,
      "over_nm": 4.3,
-     "warm_side": "SE",
-     "grad_c_per_km": 0.063,
-     "lat": 32.9477,
-     "lng": -117.8282
+     "warm_side": "NW",
+     "grad_c_per_km": 0.083,
+     "lat": 33.1873,
+     "lng": -117.7484
     }
    },
    {
@@ -3794,10 +4006,20 @@
     "lat": 33.2967,
     "lng": -117.8192,
     "nm_from_sd": 46,
-    "sst_f": 71.9,
-    "chl": 0.3,
+    "sst_f": 70.8,
+    "chl": 0.19,
     "paddy": null,
-    "break": null
+    "break": {
+     "km": 13.8,
+     "nm": 7.5,
+     "direction": "SE",
+     "step_f": 1.2,
+     "over_nm": 4.3,
+     "warm_side": "NW",
+     "grad_c_per_km": 0.083,
+     "lat": 33.1873,
+     "lng": -117.7484
+    }
    },
    {
     "name": "289",
@@ -3805,10 +4027,20 @@
     "lat": 32.9333,
     "lng": -118.0972,
     "nm_from_sd": 46,
-    "sst_f": 70.7,
-    "chl": 0.17,
+    "sst_f": 70.2,
+    "chl": 0.18,
     "paddy": null,
-    "break": null
+    "break": {
+     "km": 16.9,
+     "nm": 9.1,
+     "direction": "SW",
+     "step_f": 0.8,
+     "over_nm": 4.3,
+     "warm_side": "SE",
+     "grad_c_per_km": 0.07,
+     "lat": 32.8479,
+     "lng": -118.2475
+    }
    },
    {
     "name": "14 Mile Bank",
@@ -3816,10 +4048,20 @@
     "lat": 33.4,
     "lng": -117.9972,
     "nm_from_sd": 56,
-    "sst_f": 72.2,
-    "chl": 0.28,
+    "sst_f": 71.0,
+    "chl": 0.19,
     "paddy": null,
-    "break": null
+    "break": {
+     "km": 14.5,
+     "nm": 7.9,
+     "direction": "SW",
+     "step_f": 0.8,
+     "over_nm": 4.3,
+     "warm_side": "NE",
+     "grad_c_per_km": 0.068,
+     "lat": 33.307,
+     "lng": -118.1078
+    }
    },
    {
     "name": "60 Mile Bank",
@@ -3827,8 +4069,8 @@
     "lat": 32.0667,
     "lng": -118.2472,
     "nm_from_sd": 65,
-    "sst_f": 69.2,
-    "chl": 0.19,
+    "sst_f": 68.9,
+    "chl": 0.14,
     "paddy": null,
     "break": null
    },
@@ -3838,19 +4080,19 @@
     "lat": 33.0367,
     "lng": -118.3933,
     "nm_from_sd": 62,
-    "sst_f": 70.8,
-    "chl": 0.27,
+    "sst_f": 70.0,
+    "chl": 0.19,
     "paddy": null,
     "break": {
-     "km": 10.2,
-     "nm": 5.5,
-     "direction": "S",
+     "km": 16.5,
+     "nm": 8.9,
+     "direction": "W",
      "step_f": 0.9,
      "over_nm": 4.3,
-     "warm_side": "NE",
-     "grad_c_per_km": 0.068,
-     "lat": 32.9477,
-     "lng": -118.3673
+     "warm_side": "SW",
+     "grad_c_per_km": 0.065,
+     "lat": 33.0076,
+     "lng": -118.567
     }
    },
    {
@@ -3859,18 +4101,18 @@
     "lat": 32.92,
     "lng": -118.483,
     "nm_from_sd": 64,
-    "sst_f": 70.3,
-    "chl": 0.21,
+    "sst_f": 69.5,
+    "chl": 0.19,
     "paddy": null,
     "break": {
-     "km": 17.5,
-     "nm": 9.4,
+     "km": 17.1,
+     "nm": 9.3,
      "direction": "W",
-     "step_f": 1.4,
+     "step_f": 0.8,
      "over_nm": 4.3,
-     "warm_side": "N",
-     "grad_c_per_km": 0.074,
-     "lat": 32.8879,
+     "warm_side": "NE",
+     "grad_c_per_km": 0.076,
+     "lat": 32.9278,
      "lng": -118.6668
     }
    },
@@ -3880,19 +4122,19 @@
     "lat": 33.389,
     "lng": -118.45,
     "nm_from_sd": 73,
-    "sst_f": 71.0,
+    "sst_f": 70.3,
     "chl": 0.23,
     "paddy": null,
     "break": {
-     "km": 14.8,
+     "km": 14.7,
      "nm": 8.0,
-     "direction": "SE",
-     "step_f": 0.7,
+     "direction": "W",
+     "step_f": 1.1,
      "over_nm": 4.3,
      "warm_side": "SE",
-     "grad_c_per_km": 0.068,
-     "lat": 33.2871,
-     "lng": -118.3474
+     "grad_c_per_km": 0.095,
+     "lat": 33.3669,
+     "lng": -118.6069
     }
    },
    {
@@ -3901,19 +4143,19 @@
     "lat": 33.4117,
     "lng": -118.225,
     "nm_from_sd": 65,
-    "sst_f": 72.0,
-    "chl": 0.29,
+    "sst_f": 70.8,
+    "chl": 0.19,
     "paddy": null,
     "break": {
-     "km": 17.9,
-     "nm": 9.7,
+     "km": 6.4,
+     "nm": 3.5,
      "direction": "SW",
-     "step_f": 0.7,
+     "step_f": 0.9,
      "over_nm": 4.3,
-     "warm_side": "SE",
-     "grad_c_per_km": 0.068,
-     "lat": 33.2871,
-     "lng": -118.3474
+     "warm_side": "NE",
+     "grad_c_per_km": 0.072,
+     "lat": 33.3869,
+     "lng": -118.2875
     }
    },
    {
@@ -3922,19 +4164,19 @@
     "lat": 32.7,
     "lng": -119.1333,
     "nm_from_sd": 96,
-    "sst_f": 68.4,
-    "chl": 0.17,
+    "sst_f": 68.2,
+    "chl": 0.16,
     "paddy": 0.8,
     "break": {
-     "km": 17.2,
-     "nm": 9.3,
-     "direction": "NW",
-     "step_f": 1.7,
+     "km": 16.9,
+     "nm": 9.1,
+     "direction": "S",
+     "step_f": 1.9,
      "over_nm": 4.3,
      "warm_side": "NE",
-     "grad_c_per_km": 0.111,
-     "lat": 32.808,
-     "lng": -119.2658
+     "grad_c_per_km": 0.139,
+     "lat": 32.5485,
+     "lng": -119.146
     }
    },
    {
@@ -3943,19 +4185,19 @@
     "lat": 32.4403,
     "lng": -119.1305,
     "nm_from_sd": 97,
-    "sst_f": 66.3,
-    "chl": 0.16,
+    "sst_f": 66.1,
+    "chl": 0.13,
     "paddy": 0.5,
     "break": {
-     "km": 10.4,
-     "nm": 5.6,
-     "direction": "E",
-     "step_f": 1.1,
+     "km": 9.8,
+     "nm": 5.3,
+     "direction": "N",
+     "step_f": 2.2,
      "over_nm": 4.3,
      "warm_side": "NE",
-     "grad_c_per_km": 0.084,
-     "lat": 32.4088,
-     "lng": -119.0262
+     "grad_c_per_km": 0.162,
+     "lat": 32.5286,
+     "lng": -119.126
     }
    },
    {
@@ -3964,19 +4206,19 @@
     "lat": 31.9,
     "lng": -117.5,
     "nm_from_sd": 51,
-    "sst_f": 69.4,
-    "chl": 0.17,
+    "sst_f": 69.6,
+    "chl": 0.16,
     "paddy": null,
     "break": {
-     "km": 17.9,
-     "nm": 9.7,
-     "direction": "N",
-     "step_f": 1.4,
+     "km": 4.7,
+     "nm": 2.6,
+     "direction": "W",
+     "step_f": 1.2,
      "over_nm": 4.3,
-     "warm_side": "NE",
-     "grad_c_per_km": 0.091,
-     "lat": 32.0495,
-     "lng": -117.4289
+     "warm_side": "SE",
+     "grad_c_per_km": 0.097,
+     "lat": 31.8898,
+     "lng": -117.5487
     }
    },
    {
@@ -3985,10 +4227,20 @@
     "lat": 31.7667,
     "lng": -117.5,
     "nm_from_sd": 59,
-    "sst_f": 68.8,
-    "chl": 0.17,
+    "sst_f": 69.3,
+    "chl": 0.16,
     "paddy": null,
-    "break": null
+    "break": {
+     "km": 14.4,
+     "nm": 7.8,
+     "direction": "N",
+     "step_f": 1.2,
+     "over_nm": 4.3,
+     "warm_side": "SE",
+     "grad_c_per_km": 0.097,
+     "lat": 31.8898,
+     "lng": -117.5487
+    }
    }
   ],
   "species": [
@@ -4006,53 +4258,44 @@
      59,
      77
     ],
-    "spots_in_band": 28,
-    "spots_tolerated": 1,
+    "spots_in_band": 29,
+    "spots_tolerated": 0,
     "spots_checked": 29,
     "ambient": [
+     "break",
      "bank",
      "blue"
     ],
     "best": [
      {
+      "name": "North 9 Mile Bank",
+      "sst_f": 70.1,
+      "nm_from_sd": 11,
+      "cues": []
+     },
+     {
+      "name": "South 9 Mile Bank",
+      "sst_f": 70.5,
+      "nm_from_sd": 13,
+      "cues": []
+     },
+     {
+      "name": "178",
+      "sst_f": 70.2,
+      "nm_from_sd": 13,
+      "cues": []
+     },
+     {
+      "name": "439",
+      "sst_f": 70.4,
+      "nm_from_sd": 16,
+      "cues": []
+     },
+     {
       "name": "Coronado Islands",
-      "sst_f": 71.2,
+      "sst_f": 70.0,
       "nm_from_sd": 19,
-      "cues": [
-       "break"
-      ]
-     },
-     {
-      "name": "425",
-      "sst_f": 71.2,
-      "nm_from_sd": 29,
-      "cues": [
-       "break"
-      ]
-     },
-     {
-      "name": "371",
-      "sst_f": 70.8,
-      "nm_from_sd": 31,
-      "cues": [
-       "break"
-      ]
-     },
-     {
-      "name": "230",
-      "sst_f": 71.3,
-      "nm_from_sd": 32,
-      "cues": [
-       "break"
-      ]
-     },
-     {
-      "name": "312",
-      "sst_f": 70.9,
-      "nm_from_sd": 34,
-      "cues": [
-       "break"
-      ]
+      "cues": []
      }
     ],
     "status": "profile met"
@@ -4075,50 +4318,46 @@
     "spots_tolerated": 1,
     "spots_checked": 29,
     "ambient": [
+     "break",
      "blue",
      "bank"
     ],
     "best": [
      {
-      "name": "Tanner Bank",
-      "sst_f": 68.4,
-      "nm_from_sd": 96,
-      "cues": [
-       "break",
-       "paddy"
-      ]
-     },
-     {
       "name": "South 9 Mile Bank",
-      "sst_f": 71.6,
+      "sst_f": 70.5,
       "nm_from_sd": 13,
       "cues": [
        "paddy"
       ]
      },
      {
-      "name": "Coronado Islands",
-      "sst_f": 71.2,
-      "nm_from_sd": 19,
-      "cues": [
-       "break"
-      ]
-     },
-     {
       "name": "302",
-      "sst_f": 71.4,
+      "sst_f": 70.0,
       "nm_from_sd": 24,
       "cues": [
        "paddy"
       ]
      },
      {
-      "name": "425",
-      "sst_f": 71.2,
-      "nm_from_sd": 29,
+      "name": "Tanner Bank",
+      "sst_f": 68.2,
+      "nm_from_sd": 96,
       "cues": [
-       "break"
+       "paddy"
       ]
+     },
+     {
+      "name": "North 9 Mile Bank",
+      "sst_f": 70.1,
+      "nm_from_sd": 11,
+      "cues": []
+     },
+     {
+      "name": "178",
+      "sst_f": 70.2,
+      "nm_from_sd": 13,
+      "cues": []
      }
     ],
     "status": "water right, season wrong"
@@ -4137,55 +4376,47 @@
      66,
      86
     ],
-    "spots_in_band": 24,
-    "spots_tolerated": 5,
+    "spots_in_band": 22,
+    "spots_tolerated": 7,
     "spots_checked": 29,
-    "ambient": [],
+    "ambient": [
+     "blue",
+     "break"
+    ],
     "best": [
      {
-      "name": "302",
-      "sst_f": 71.4,
-      "nm_from_sd": 24,
+      "name": "South 9 Mile Bank",
+      "sst_f": 70.5,
+      "nm_from_sd": 13,
       "cues": [
-       "blue",
        "paddy"
       ]
      },
      {
-      "name": "425",
-      "sst_f": 71.2,
-      "nm_from_sd": 29,
+      "name": "302",
+      "sst_f": 70.0,
+      "nm_from_sd": 24,
       "cues": [
-       "break",
-       "blue"
+       "paddy"
       ]
      },
      {
-      "name": "371",
-      "sst_f": 70.8,
-      "nm_from_sd": 31,
-      "cues": [
-       "break",
-       "blue"
-      ]
+      "name": "North 9 Mile Bank",
+      "sst_f": 70.1,
+      "nm_from_sd": 11,
+      "cues": []
      },
      {
-      "name": "230",
-      "sst_f": 71.3,
-      "nm_from_sd": 32,
-      "cues": [
-       "break",
-       "blue"
-      ]
+      "name": "178",
+      "sst_f": 70.2,
+      "nm_from_sd": 13,
+      "cues": []
      },
      {
-      "name": "312",
-      "sst_f": 70.9,
-      "nm_from_sd": 34,
-      "cues": [
-       "break",
-       "blue"
-      ]
+      "name": "439",
+      "sst_f": 70.4,
+      "nm_from_sd": 16,
+      "cues": []
      }
     ],
     "status": "water right, season wrong"
@@ -4204,8 +4435,8 @@
      60,
      75
     ],
-    "spots_in_band": 5,
-    "spots_tolerated": 24,
+    "spots_in_band": 11,
+    "spots_tolerated": 18,
     "spots_checked": 29,
     "ambient": [
      "bank",
@@ -4213,8 +4444,16 @@
     ],
     "best": [
      {
+      "name": "302",
+      "sst_f": 70.0,
+      "nm_from_sd": 24,
+      "cues": [
+       "paddy"
+      ]
+     },
+     {
       "name": "Tanner Bank",
-      "sst_f": 68.4,
+      "sst_f": 68.2,
       "nm_from_sd": 96,
       "cues": [
        "paddy"
@@ -4222,28 +4461,22 @@
      },
      {
       "name": "Cortes Bank",
-      "sst_f": 66.3,
+      "sst_f": 66.1,
       "nm_from_sd": 97,
       "cues": [
        "paddy"
       ]
      },
      {
-      "name": "Hidden Bank",
-      "sst_f": 69.4,
-      "nm_from_sd": 51,
+      "name": "Coronado Islands",
+      "sst_f": 70.0,
+      "nm_from_sd": 19,
       "cues": []
      },
      {
-      "name": "Upper 500",
-      "sst_f": 68.8,
-      "nm_from_sd": 59,
-      "cues": []
-     },
-     {
-      "name": "60 Mile Bank",
-      "sst_f": 69.2,
-      "nm_from_sd": 65,
+      "name": "209",
+      "sst_f": 70.0,
+      "nm_from_sd": 40,
       "cues": []
      }
     ],
@@ -4267,49 +4500,40 @@
     "spots_tolerated": 1,
     "spots_checked": 29,
     "ambient": [
+     "break",
      "blue",
      "bank"
     ],
     "best": [
      {
+      "name": "North 9 Mile Bank",
+      "sst_f": 70.1,
+      "nm_from_sd": 11,
+      "cues": []
+     },
+     {
+      "name": "South 9 Mile Bank",
+      "sst_f": 70.5,
+      "nm_from_sd": 13,
+      "cues": []
+     },
+     {
+      "name": "178",
+      "sst_f": 70.2,
+      "nm_from_sd": 13,
+      "cues": []
+     },
+     {
+      "name": "439",
+      "sst_f": 70.4,
+      "nm_from_sd": 16,
+      "cues": []
+     },
+     {
       "name": "Coronado Islands",
-      "sst_f": 71.2,
+      "sst_f": 70.0,
       "nm_from_sd": 19,
-      "cues": [
-       "break"
-      ]
-     },
-     {
-      "name": "425",
-      "sst_f": 71.2,
-      "nm_from_sd": 29,
-      "cues": [
-       "break"
-      ]
-     },
-     {
-      "name": "371",
-      "sst_f": 70.8,
-      "nm_from_sd": 31,
-      "cues": [
-       "break"
-      ]
-     },
-     {
-      "name": "230",
-      "sst_f": 71.3,
-      "nm_from_sd": 32,
-      "cues": [
-       "break"
-      ]
-     },
-     {
-      "name": "312",
-      "sst_f": 70.9,
-      "nm_from_sd": 34,
-      "cues": [
-       "break"
-      ]
+      "cues": []
      }
     ],
     "status": "water right, season wrong"
@@ -4328,39 +4552,12 @@
      69,
      86
     ],
-    "spots_in_band": 3,
-    "spots_tolerated": 23,
+    "spots_in_band": 0,
+    "spots_tolerated": 26,
     "spots_checked": 29,
     "ambient": [],
-    "best": [
-     {
-      "name": "14 Mile Bank",
-      "sst_f": 72.2,
-      "nm_from_sd": 56,
-      "cues": [
-       "bank",
-       "blue"
-      ]
-     },
-     {
-      "name": "Avalon Bank",
-      "sst_f": 72.0,
-      "nm_from_sd": 65,
-      "cues": [
-       "bank",
-       "blue"
-      ]
-     },
-     {
-      "name": "182",
-      "sst_f": 72.0,
-      "nm_from_sd": 24,
-      "cues": [
-       "bank"
-      ]
-     }
-    ],
-    "status": "water right, season wrong"
+    "best": [],
+    "status": "water marginal"
    }
   ],
   "fleet_recent": {
@@ -4405,14 +4602,24 @@
   "fleet_now": {
    "at_sea": [
     {
+     "name": "Legacy",
+     "sog": 1.1,
+     "stopped": true,
+     "lat": 32.755,
+     "lng": -117.366,
+     "spot": "Point Loma kelp",
+     "nm_from_sd": 7,
+     "t": "2026-12-12T20:01:07Z"
+    },
+    {
      "name": "Victory",
-     "sog": 8.6,
-     "stopped": false,
-     "lat": 33.599,
-     "lng": -118.169,
+     "sog": 0.9,
+     "stopped": true,
+     "lat": 33.641,
+     "lng": -118.225,
      "spot": "Avalon Bank",
-     "nm_from_sd": 71,
-     "t": "2026-12-12T17:43:42Z"
+     "nm_from_sd": 75,
+     "t": "2026-12-12T20:05:13Z"
     },
     {
      "name": "Freelance",
@@ -4425,7 +4632,7 @@
      "t": "2026-12-12T17:34:53Z"
     }
    ],
-   "fresh": "2026-12-12T17:54:42Z",
+   "fresh": "2026-12-12T20:07:23Z",
    "max_age_h": 3.0
   },
   "inshore": [
@@ -4447,7 +4654,7 @@
     "drivers": "Spawning Mar-Jul (peak May); tagged fish spent half their time at 55-61°F, tracking the thermocline.",
     "look": "Kelp near squid grounds, at dusk; near the surface Apr-Oct, deeper Dec-Feb.",
     "evidence": "Thermal niche from one tagging study (Aalbers & Sepulveda 2015).",
-    "today": "Surface water is 71°F, above the 55-61°F the tagged fish used; offshore, the nearest glider puts the thermocline about 259 ft down, and the cooler water they favored sits below it."
+    "today": "Surface water is 71°F, above the 55-61°F the tagged fish used; offshore, the nearest glider puts the thermocline about 285 ft down, and the cooler water they favored sits below it."
    },
    {
     "key": "calico",
@@ -4487,40 +4694,40 @@
    }
   ],
   "sst_field": {
-   "date": "2026-12-09",
-   "date_label": "Dec 9",
-   "age_days": 3,
+   "date": "2026-12-10",
+   "date_label": "Dec 10",
+   "age_days": 2,
    "source": "MUR L4 SST (1 km)"
   },
   "chl": {
-   "date": "2026-12-10",
-   "date_label": "Dec 10",
+   "date": "2026-12-11",
+   "date_label": "Dec 11",
    "coverage_pct": 60
   },
   "method": "Profiles say where the water matches what each species needs, not how many fish are there. Water temperature is the satellite map's; breaks are the strongest gradient within 10 nm of a spot, read as the temperature change across 4.3 nm. A cue met at most in-range spots that day is 'everywhere' and singles nothing out.",
   "counts_note": "No dock counts: the network that publishes SoCal landing counts now forbids automated collection and republishing without a license."
  },
  "bottom_line": [
-  "Shore diving today: outside our thresholds at La Jolla Cove, La Jolla Shores, and Point Loma and Sunset Cliffs; marginal at Laguna Beach. The San Diego County surf forecast is 3 to 6 feet from 280°, with a high rip current risk.",
+  "Shore diving today: outside our thresholds at La Jolla Cove; marginal at La Jolla Shores, Point Loma and Sunset Cliffs, and Laguna Beach. The San Diego County surf forecast is 3 to 6 feet from 280°, with a high rip current risk.",
   "By boat today: outside our thresholds for the Coronados, Catalina and the San Pedro Channel, and the outer islands; marginal for San Diego inshore and the offshore banks. Sunday gets worse for the offshore banks (seas and Santa Ana-pattern offshore wind).",
-  "Nearshore buoys read 71-72°F as of 9:56 AM; the latest satellite temperature map is from Dec 9."
+  "Nearshore buoys read 71-72°F as of 11:26 AM; the latest satellite temperature map is from Dec 10."
  ],
  "views": {
   "fishing": [
    "By boat today: outside our thresholds for the Coronados, Catalina and the San Pedro Channel, and the outer islands; marginal for San Diego inshore and the offshore banks. Sunday gets worse for the offshore banks (seas and Santa Ana-pattern offshore wind).",
-   "Water at the named spots runs 66-72°F on the Dec 9 satellite map; the strongest break is near Tanner Bank, 1.7°F over 4.3 nm, warm side to the NE.",
+   "Water at the named spots runs 66-71°F on the Dec 10 satellite map; the strongest break is near Cortes Bank, 2.2°F over 4.3 nm, warm side to the NE.",
    "Season and water both match today for bluefin tuna. That says the water is right, not that fish are there.",
-   "AIS shows 2 boats at sea in the last 3 hours. Over the last three days the fleet stopped longest at 33.73N 118.14W."
+   "AIS shows 3 boats at sea in the last 3 hours, 2 of them stopped. Over the last three days the fleet stopped longest at 33.73N 118.14W."
   ],
   "diving": [
-   "Shore diving today: outside our thresholds at La Jolla Cove, La Jolla Shores, and Point Loma and Sunset Cliffs; marginal at Laguna Beach. The San Diego County surf forecast is 3 to 6 feet from 280°, with a high rip current risk.",
-   "Best bet from shore: Laguna Beach (marginal). Just Get Wet (La Jolla dive shop) reported 5-15 ft at Coronado Islands on Dec 10.",
-   "Suit: 3-5 mm for most divers, sized for 71°F at 60 ft in the nearest glider profile. Kelp-bed bottoms can run colder when internal tides push cold water in. A glider 48 nm from San Diego measured 71°F at the surface and 71°F at 100 ft, with the sharpest drop near 259 ft (4:15 AM Dec 12)."
+   "Shore diving today: outside our thresholds at La Jolla Cove; marginal at La Jolla Shores, Point Loma and Sunset Cliffs, and Laguna Beach. The San Diego County surf forecast is 3 to 6 feet from 280°, with a high rip current risk.",
+   "Best bet from shore: Laguna Beach (marginal, with sets around 2 ft at the entry in the CDIP model). Just Get Wet (La Jolla dive shop) reported 5-15 ft at Coronado Islands on Dec 10.",
+   "Suit: 3-5 mm for most divers, sized for 71°F at 60 ft in the nearest glider profile. Kelp-bed bottoms can run colder when internal tides push cold water in. A glider 46 nm from San Diego measured 71°F at the surface and 71°F at 100 ft, with the sharpest drop near 285 ft (7:00 AM Dec 12)."
   ],
   "spearfishing": [
-   "Entries today: outside our thresholds at La Jolla Cove, La Jolla Shores, and Point Loma and Sunset Cliffs; marginal at Laguna Beach. The San Diego County surf forecast is 3 to 6 feet from 280°, with a high rip current risk.",
+   "Entries today: outside our thresholds at La Jolla Cove; marginal at La Jolla Shores, Point Loma and Sunset Cliffs, and Laguna Beach. The San Diego County surf forecast is 3 to 6 feet from 280°, with a high rip current risk.",
    "Just Get Wet (La Jolla dive shop) reported 5-15 ft at Coronado Islands on Dec 10: enough to hunt pelagics (15 ft or more).",
-   "A glider 48 nm from San Diego measured 71°F at the surface and 71°F at 100 ft, with the sharpest drop near 259 ft (4:15 AM Dec 12). White seabass: Surface water is 71°F, above the 55-61°F the tagged fish used; offshore, the nearest glider puts the thermocline about 259 ft down, and the cooler water they favored sits below it. Open now: spiny lobster (by hand only)."
+   "A glider 46 nm from San Diego measured 71°F at the surface and 71°F at 100 ft, with the sharpest drop near 285 ft (7:00 AM Dec 12). White seabass: Surface water is 71°F, above the 55-61°F the tagged fish used; offshore, the nearest glider puts the thermocline about 285 ft down, and the cooler water they favored sits below it. Open now: spiny lobster (by hand only)."
   ]
  },
  "season_curves": {
@@ -8609,28 +8816,23 @@
    "notice": null,
    "temp_series": [
     {
-     "date": "2026-12-03",
-     "temp_f": 71.6,
-     "coverage": 0.67
-    },
-    {
      "date": "2026-12-04",
-     "temp_f": 71.6,
+     "temp_f": 71.4,
      "coverage": 0.67
     },
     {
      "date": "2026-12-05",
-     "temp_f": 71.6,
+     "temp_f": 71.4,
      "coverage": 0.67
     },
     {
      "date": "2026-12-06",
-     "temp_f": 71.3,
+     "temp_f": 71.1,
      "coverage": 0.67
     },
     {
      "date": "2026-12-07",
-     "temp_f": 70.5,
+     "temp_f": 70.3,
      "coverage": 0.67
     },
     {
@@ -8640,26 +8842,38 @@
     },
     {
      "date": "2026-12-09",
-     "temp_f": 71.3,
+     "temp_f": 70.9,
+     "coverage": 0.67
+    },
+    {
+     "date": "2026-12-10",
+     "temp_f": 70.3,
      "coverage": 0.67
     }
    ],
-   "temp_f": 71.3,
-   "temp_change_f": -0.3,
+   "temp_f": 70.3,
+   "temp_change_f": -1.1,
    "temp_days": 6,
-   "break": null,
+   "break": {
+    "km": 2.9,
+    "nm": 1.6,
+    "direction": "SE",
+    "step_f": 1.0,
+    "over_nm": 4.3,
+    "warm_side": "W",
+    "grad_c_per_km": 0.093,
+    "lat": 32.5885,
+    "lng": -117.1893,
+    "gps": "32 35 x 117 11"
+   },
    "break_series": [
     {
-     "date": "2026-12-03",
-     "c_per_km": 0.064
-    },
-    {
      "date": "2026-12-04",
-     "c_per_km": 0.122
+     "c_per_km": 0.128
     },
     {
      "date": "2026-12-05",
-     "c_per_km": 0.087
+     "c_per_km": 0.086
     },
     {
      "date": "2026-12-06",
@@ -8667,18 +8881,22 @@
     },
     {
      "date": "2026-12-07",
-     "c_per_km": 0.081
+     "c_per_km": 0.074
     },
     {
      "date": "2026-12-08",
-     "c_per_km": 0.108
+     "c_per_km": 0.064
     },
     {
      "date": "2026-12-09",
-     "c_per_km": 0.047
+     "c_per_km": 0.075
+    },
+    {
+     "date": "2026-12-10",
+     "c_per_km": 0.083
     }
    ],
-   "chl": 1.75,
+   "chl": 0.52,
    "chl_seen": 0.75,
    "paddy": {
     "level": 0.8,
@@ -8815,7 +9033,7 @@
      "wind_max_kt": 11,
      "wind_dir": "NE",
      "hs_max_ft": 1.5,
-     "tp_s": 12
+     "tp_s": 11
     },
     {
      "date": "2026-12-14",
@@ -8826,14 +9044,14 @@
      "tp_s": 14
     }
    ],
-   "vs_normal_f": 10.5,
+   "vs_normal_f": 9.5,
    "normal_f": 60.8,
    "normal_label": "Dec average, 1991-2020",
    "vis_pred": {
-    "ft": 12,
-    "lo_ft": 7,
-    "hi_ft": 20,
-    "raw_p50": 21.867265973772323,
+    "ft": 15,
+    "lo_ft": 9,
+    "hi_ft": 26,
+    "raw_p50": 28.30146108354841,
     "adjusted": true
    }
   },
@@ -8852,76 +9070,87 @@
    "notice": null,
    "temp_series": [
     {
-     "date": "2026-12-03",
-     "temp_f": 72.3,
-     "coverage": 0.54
-    },
-    {
      "date": "2026-12-04",
-     "temp_f": 72.4,
-     "coverage": 0.54
-    },
-    {
-     "date": "2026-12-05",
      "temp_f": 72.1,
      "coverage": 0.54
     },
     {
+     "date": "2026-12-05",
+     "temp_f": 71.7,
+     "coverage": 0.54
+    },
+    {
      "date": "2026-12-06",
-     "temp_f": 71.6,
+     "temp_f": 71.3,
      "coverage": 0.54
     },
     {
      "date": "2026-12-07",
-     "temp_f": 70.9,
+     "temp_f": 70.6,
      "coverage": 0.54
     },
     {
      "date": "2026-12-08",
-     "temp_f": 71.2,
+     "temp_f": 71.1,
      "coverage": 0.54
     },
     {
      "date": "2026-12-09",
-     "temp_f": 71.7,
+     "temp_f": 71.1,
+     "coverage": 0.54
+    },
+    {
+     "date": "2026-12-10",
+     "temp_f": 70.4,
      "coverage": 0.54
     }
    ],
-   "temp_f": 71.7,
-   "temp_change_f": -0.6,
+   "temp_f": 70.4,
+   "temp_change_f": -1.7,
    "temp_days": 6,
-   "break": null,
+   "break": {
+    "km": 2.9,
+    "nm": 1.6,
+    "direction": "NW",
+    "step_f": 1.0,
+    "over_nm": 4.3,
+    "warm_side": "SW",
+    "grad_c_per_km": 0.079,
+    "lat": 33.2072,
+    "lng": -117.4689,
+    "gps": "33 12 x 117 28"
+   },
    "break_series": [
-    {
-     "date": "2026-12-03",
-     "c_per_km": 0.049
-    },
     {
      "date": "2026-12-04",
      "c_per_km": 0.072
     },
     {
      "date": "2026-12-05",
-     "c_per_km": 0.056
+     "c_per_km": 0.053
     },
     {
      "date": "2026-12-06",
-     "c_per_km": 0.047
+     "c_per_km": 0.045
     },
     {
      "date": "2026-12-07",
-     "c_per_km": 0.058
+     "c_per_km": 0.056
     },
     {
      "date": "2026-12-08",
-     "c_per_km": 0.069
+     "c_per_km": 0.053
     },
     {
      "date": "2026-12-09",
-     "c_per_km": 0.049
+     "c_per_km": 0.057
+    },
+    {
+     "date": "2026-12-10",
+     "c_per_km": 0.078
     }
    ],
-   "chl": 0.53,
+   "chl": 0.41,
    "chl_seen": 0.43,
    "paddy": null,
    "paddy_series": [
@@ -9061,14 +9290,14 @@
      "tp_s": 14
     }
    ],
-   "vs_normal_f": 10.9,
+   "vs_normal_f": 9.6,
    "normal_f": 60.8,
    "normal_label": "Dec average, 1991-2020",
    "vis_pred": {
-    "ft": 16,
-    "lo_ft": 10,
-    "hi_ft": 28,
-    "raw_p50": 30.551180521647137,
+    "ft": 19,
+    "lo_ft": 11,
+    "hi_ft": 32,
+    "raw_p50": 35.0306207868788,
     "adjusted": true
    }
   },
@@ -9087,76 +9316,87 @@
    "notice": null,
    "temp_series": [
     {
-     "date": "2026-12-03",
-     "temp_f": 72.1,
-     "coverage": 0.62
-    },
-    {
      "date": "2026-12-04",
-     "temp_f": 72.5,
+     "temp_f": 72.2,
      "coverage": 0.62
     },
     {
      "date": "2026-12-05",
-     "temp_f": 72.1,
+     "temp_f": 71.8,
      "coverage": 0.62
     },
     {
      "date": "2026-12-06",
-     "temp_f": 71.7,
-     "coverage": 0.62
-    },
-    {
-     "date": "2026-12-07",
-     "temp_f": 71.1,
-     "coverage": 0.62
-    },
-    {
-     "date": "2026-12-08",
      "temp_f": 71.4,
      "coverage": 0.62
     },
     {
-     "date": "2026-12-09",
-     "temp_f": 71.8,
-     "coverage": 0.62
-    }
-   ],
-   "temp_f": 71.8,
-   "temp_change_f": -0.3,
-   "temp_days": 6,
-   "break": null,
-   "break_series": [
-    {
-     "date": "2026-12-03",
-     "c_per_km": 0.071
-    },
-    {
-     "date": "2026-12-04",
-     "c_per_km": 0.035
-    },
-    {
-     "date": "2026-12-05",
-     "c_per_km": 0.037
-    },
-    {
-     "date": "2026-12-06",
-     "c_per_km": 0.047
-    },
-    {
      "date": "2026-12-07",
-     "c_per_km": 0.059
+     "temp_f": 70.8,
+     "coverage": 0.62
     },
     {
      "date": "2026-12-08",
-     "c_per_km": 0.066
+     "temp_f": 71.2,
+     "coverage": 0.62
     },
     {
      "date": "2026-12-09",
-     "c_per_km": 0.044
+     "temp_f": 71.2,
+     "coverage": 0.62
+    },
+    {
+     "date": "2026-12-10",
+     "temp_f": 70.5,
+     "coverage": 0.62
     }
    ],
-   "chl": 0.46,
+   "temp_f": 70.5,
+   "temp_change_f": -1.7,
+   "temp_days": 6,
+   "break": {
+    "km": 0.0,
+    "nm": 0.0,
+    "direction": "",
+    "step_f": 1.4,
+    "over_nm": 4.3,
+    "warm_side": "SW",
+    "grad_c_per_km": 0.107,
+    "lat": 33.327,
+    "lng": -117.5887,
+    "gps": "33 20 x 117 35"
+   },
+   "break_series": [
+    {
+     "date": "2026-12-04",
+     "c_per_km": 0.032
+    },
+    {
+     "date": "2026-12-05",
+     "c_per_km": 0.038
+    },
+    {
+     "date": "2026-12-06",
+     "c_per_km": 0.043
+    },
+    {
+     "date": "2026-12-07",
+     "c_per_km": 0.057
+    },
+    {
+     "date": "2026-12-08",
+     "c_per_km": 0.053
+    },
+    {
+     "date": "2026-12-09",
+     "c_per_km": 0.073
+    },
+    {
+     "date": "2026-12-10",
+     "c_per_km": 0.107
+    }
+   ],
+   "chl": 0.35,
    "chl_seen": 0.33,
    "paddy": null,
    "paddy_series": [
@@ -9276,7 +9516,7 @@
      "label": "Sat",
      "wind_max_kt": 12,
      "wind_dir": "SE",
-     "hs_max_ft": 1.4,
+     "hs_max_ft": 1.2,
      "tp_s": 13
     },
     {
@@ -9284,7 +9524,7 @@
      "label": "Sun",
      "wind_max_kt": 15,
      "wind_dir": "ENE",
-     "hs_max_ft": 1.2,
+     "hs_max_ft": 1.4,
      "tp_s": 12
     },
     {
@@ -9296,14 +9536,14 @@
      "tp_s": 15
     }
    ],
-   "vs_normal_f": 11.0,
+   "vs_normal_f": 9.7,
    "normal_f": 60.8,
    "normal_label": "Dec average, 1991-2020",
    "vis_pred": {
-    "ft": 15,
-    "lo_ft": 8,
-    "hi_ft": 27,
-    "raw_p50": 29.85826721191406,
+    "ft": 18,
+    "lo_ft": 9,
+    "hi_ft": 32,
+    "raw_p50": 36.094486999511716,
     "adjusted": true
    }
   },
@@ -9325,87 +9565,87 @@
    },
    "temp_series": [
     {
-     "date": "2026-12-03",
-     "temp_f": 71.2,
-     "coverage": 1.0
-    },
-    {
      "date": "2026-12-04",
-     "temp_f": 71.2,
+     "temp_f": 71.3,
      "coverage": 1.0
     },
     {
      "date": "2026-12-05",
+     "temp_f": 70.9,
+     "coverage": 1.0
+    },
+    {
+     "date": "2026-12-06",
+     "temp_f": 70.7,
+     "coverage": 1.0
+    },
+    {
+     "date": "2026-12-07",
+     "temp_f": 70.3,
+     "coverage": 1.0
+    },
+    {
+     "date": "2026-12-08",
      "temp_f": 70.8,
      "coverage": 1.0
     },
     {
-     "date": "2026-12-06",
-     "temp_f": 70.6,
-     "coverage": 1.0
-    },
-    {
-     "date": "2026-12-07",
-     "temp_f": 70.2,
-     "coverage": 1.0
-    },
-    {
-     "date": "2026-12-08",
-     "temp_f": 70.6,
-     "coverage": 1.0
-    },
-    {
      "date": "2026-12-09",
-     "temp_f": 71.2,
+     "temp_f": 71.0,
+     "coverage": 1.0
+    },
+    {
+     "date": "2026-12-10",
+     "temp_f": 70.0,
      "coverage": 1.0
     }
    ],
-   "temp_f": 71.2,
-   "temp_change_f": 0.0,
+   "temp_f": 70.0,
+   "temp_change_f": -1.3,
    "temp_days": 6,
    "break": {
-    "km": 2.2,
-    "nm": 1.2,
-    "direction": "S",
-    "step_f": 1.0,
+    "km": 0.0,
+    "nm": 0.0,
+    "direction": "",
+    "step_f": 1.4,
     "over_nm": 4.3,
-    "warm_side": "SW",
-    "grad_c_per_km": 0.079,
-    "lat": 32.329,
-    "lng": -117.1694,
-    "gps": "32 20 x 117 10"
+    "warm_side": "W",
+    "grad_c_per_km": 0.122,
+    "lat": 32.4886,
+    "lng": -117.1893,
+    "gps": "32 29 x 117 11"
    },
    "break_series": [
     {
-     "date": "2026-12-03",
-     "c_per_km": 0.057
-    },
-    {
      "date": "2026-12-04",
-     "c_per_km": 0.08
+     "c_per_km": 0.084
     },
     {
      "date": "2026-12-05",
-     "c_per_km": 0.072
+     "c_per_km": 0.071
     },
     {
      "date": "2026-12-06",
-     "c_per_km": 0.055
+     "c_per_km": 0.057
     },
     {
      "date": "2026-12-07",
-     "c_per_km": 0.073
+     "c_per_km": 0.079
     },
     {
      "date": "2026-12-08",
-     "c_per_km": 0.075
+     "c_per_km": 0.057
     },
     {
      "date": "2026-12-09",
-     "c_per_km": 0.071
+     "c_per_km": 0.074
+    },
+    {
+     "date": "2026-12-10",
+     "c_per_km": 0.122
     }
    ],
-   "chl": 1.55,
+   "chl": 0.51,
    "chl_seen": 1.0,
    "paddy": {
     "level": 0.8,
@@ -9554,14 +9794,14 @@
    "water_fits": [
     "Bluefin tuna"
    ],
-   "vs_normal_f": 10.3,
+   "vs_normal_f": 9.1,
    "normal_f": 60.9,
    "normal_label": "Dec average, 1991-2020",
    "vis_pred": {
-    "ft": 12,
-    "lo_ft": 7,
-    "hi_ft": 20,
-    "raw_p50": 21.837270100911457,
+    "ft": 15,
+    "lo_ft": 9,
+    "hi_ft": 26,
+    "raw_p50": 28.661417643229168,
     "adjusted": true
    }
   },
@@ -9580,87 +9820,87 @@
    "notice": null,
    "temp_series": [
     {
-     "date": "2026-12-03",
-     "temp_f": 72.2,
-     "coverage": 1.0
-    },
-    {
      "date": "2026-12-04",
-     "temp_f": 71.7,
+     "temp_f": 71.4,
      "coverage": 1.0
     },
     {
      "date": "2026-12-05",
-     "temp_f": 70.8,
+     "temp_f": 70.5,
      "coverage": 1.0
     },
     {
      "date": "2026-12-06",
-     "temp_f": 70.4,
+     "temp_f": 70.1,
      "coverage": 1.0
     },
     {
      "date": "2026-12-07",
-     "temp_f": 70.0,
+     "temp_f": 69.7,
      "coverage": 1.0
     },
     {
      "date": "2026-12-08",
-     "temp_f": 70.4,
+     "temp_f": 70.2,
      "coverage": 1.0
     },
     {
      "date": "2026-12-09",
-     "temp_f": 71.3,
+     "temp_f": 70.8,
+     "coverage": 1.0
+    },
+    {
+     "date": "2026-12-10",
+     "temp_f": 70.3,
      "coverage": 1.0
     }
    ],
-   "temp_f": 71.3,
-   "temp_change_f": -0.9,
+   "temp_f": 70.3,
+   "temp_change_f": -1.1,
    "temp_days": 6,
    "break": {
     "km": 0.0,
     "nm": 0.0,
     "direction": "",
-    "step_f": 0.7,
+    "step_f": 1.1,
     "over_nm": 4.3,
     "warm_side": "SE",
-    "grad_c_per_km": 0.068,
-    "lat": 33.2871,
-    "lng": -118.3474,
-    "gps": "33 17 x 118 21"
+    "grad_c_per_km": 0.095,
+    "lat": 33.3669,
+    "lng": -118.6069,
+    "gps": "33 22 x 118 36"
    },
    "break_series": [
     {
-     "date": "2026-12-03",
-     "c_per_km": 0.035
-    },
-    {
      "date": "2026-12-04",
-     "c_per_km": 0.068
+     "c_per_km": 0.064
     },
     {
      "date": "2026-12-05",
-     "c_per_km": 0.096
+     "c_per_km": 0.095
     },
     {
      "date": "2026-12-06",
-     "c_per_km": 0.067
+     "c_per_km": 0.065
     },
     {
      "date": "2026-12-07",
-     "c_per_km": 0.11
+     "c_per_km": 0.109
     },
     {
      "date": "2026-12-08",
-     "c_per_km": 0.085
+     "c_per_km": 0.075
     },
     {
      "date": "2026-12-09",
-     "c_per_km": 0.068
+     "c_per_km": 0.058
+    },
+    {
+     "date": "2026-12-10",
+     "c_per_km": 0.095
     }
    ],
-   "chl": 0.24,
+   "chl": 0.21,
    "chl_seen": 0.83,
    "paddy": {
     "level": 0.8,
@@ -9786,7 +10026,7 @@
      "label": "Sat",
      "wind_max_kt": 7,
      "wind_dir": "NW",
-     "hs_max_ft": 2.6,
+     "hs_max_ft": 2.5,
      "tp_s": 10
     },
     {
@@ -9794,7 +10034,7 @@
      "label": "Sun",
      "wind_max_kt": 14,
      "wind_dir": "E",
-     "hs_max_ft": 3.6,
+     "hs_max_ft": 3.9,
      "tp_s": 5
     },
     {
@@ -9802,18 +10042,18 @@
      "label": "Mon",
      "wind_max_kt": 6,
      "wind_dir": "WNW",
-     "hs_max_ft": 1.4,
+     "hs_max_ft": 1.2,
      "tp_s": 15
     }
    ],
-   "vs_normal_f": 10.7,
+   "vs_normal_f": 9.7,
    "normal_f": 60.6,
    "normal_label": "Dec average, 1991-2020",
    "vis_pred": {
-    "ft": 22,
-    "lo_ft": 11,
-    "hi_ft": 40,
-    "raw_p50": 44.35039305686951,
+    "ft": 23,
+    "lo_ft": 12,
+    "hi_ft": 42,
+    "raw_p50": 45.72834634780884,
     "adjusted": true
    }
   },
@@ -9835,28 +10075,23 @@
    },
    "temp_series": [
     {
-     "date": "2026-12-03",
-     "temp_f": 71.2,
-     "coverage": 1.0
-    },
-    {
      "date": "2026-12-04",
      "temp_f": 71.2,
      "coverage": 1.0
     },
     {
      "date": "2026-12-05",
-     "temp_f": 70.6,
+     "temp_f": 70.5,
      "coverage": 1.0
     },
     {
      "date": "2026-12-06",
-     "temp_f": 70.1,
+     "temp_f": 70.0,
      "coverage": 1.0
     },
     {
      "date": "2026-12-07",
-     "temp_f": 70.0,
+     "temp_f": 69.9,
      "coverage": 1.0
     },
     {
@@ -9866,37 +10101,38 @@
     },
     {
      "date": "2026-12-09",
-     "temp_f": 70.5,
+     "temp_f": 70.2,
+     "coverage": 1.0
+    },
+    {
+     "date": "2026-12-10",
+     "temp_f": 69.7,
      "coverage": 1.0
     }
    ],
-   "temp_f": 70.5,
-   "temp_change_f": -0.7,
+   "temp_f": 69.7,
+   "temp_change_f": -1.5,
    "temp_days": 6,
    "break": {
     "km": 0.0,
     "nm": 0.0,
     "direction": "",
-    "step_f": 1.2,
+    "step_f": 1.5,
     "over_nm": 4.3,
     "warm_side": "NE",
-    "grad_c_per_km": 0.086,
-    "lat": 32.8679,
-    "lng": -118.6868,
-    "gps": "32 52 x 118 41"
+    "grad_c_per_km": 0.122,
+    "lat": 32.7481,
+    "lng": -118.6468,
+    "gps": "32 45 x 118 39"
    },
    "break_series": [
     {
-     "date": "2026-12-03",
-     "c_per_km": 0.142
-    },
-    {
      "date": "2026-12-04",
-     "c_per_km": 0.135
+     "c_per_km": 0.136
     },
     {
      "date": "2026-12-05",
-     "c_per_km": 0.105
+     "c_per_km": 0.108
     },
     {
      "date": "2026-12-06",
@@ -9904,18 +10140,22 @@
     },
     {
      "date": "2026-12-07",
-     "c_per_km": 0.118
+     "c_per_km": 0.12
     },
     {
      "date": "2026-12-08",
-     "c_per_km": 0.103
+     "c_per_km": 0.099
     },
     {
      "date": "2026-12-09",
-     "c_per_km": 0.086
+     "c_per_km": 0.066
+    },
+    {
+     "date": "2026-12-10",
+     "c_per_km": 0.122
     }
    ],
-   "chl": 0.24,
+   "chl": 0.17,
    "chl_seen": 0.9,
    "paddy": {
     "level": 0.8,
@@ -10042,14 +10282,14 @@
      "wind_max_kt": 10,
      "wind_dir": "NNW",
      "hs_max_ft": 4.5,
-     "tp_s": 10
+     "tp_s": 13
     },
     {
      "date": "2026-12-13",
      "label": "Sun",
      "wind_max_kt": 11,
      "wind_dir": "ENE",
-     "hs_max_ft": 4.2,
+     "hs_max_ft": 4.5,
      "tp_s": 11
     },
     {
@@ -10057,18 +10297,18 @@
      "label": "Mon",
      "wind_max_kt": 6,
      "wind_dir": "NW",
-     "hs_max_ft": 2.5,
+     "hs_max_ft": 2.3,
      "tp_s": 11
     }
    ],
-   "vs_normal_f": 10.0,
+   "vs_normal_f": 9.2,
    "normal_f": 60.5,
    "normal_label": "Dec average, 1991-2020",
    "vis_pred": {
-    "ft": 24,
-    "lo_ft": 12,
-    "hi_ft": 43,
-    "raw_p50": 46.3676812545113,
+    "ft": 26,
+    "lo_ft": 13,
+    "hi_ft": 47,
+    "raw_p50": 50.40739424332328,
     "adjusted": true
    }
   },
@@ -10087,11 +10327,6 @@
    "notice": null,
    "temp_series": [
     {
-     "date": "2026-12-03",
-     "temp_f": 71.5,
-     "coverage": 1.0
-    },
-    {
      "date": "2026-12-04",
      "temp_f": 70.6,
      "coverage": 1.0
@@ -10103,7 +10338,7 @@
     },
     {
      "date": "2026-12-06",
-     "temp_f": 70.4,
+     "temp_f": 70.3,
      "coverage": 1.0
     },
     {
@@ -10118,45 +10353,50 @@
     },
     {
      "date": "2026-12-09",
-     "temp_f": 71.7,
+     "temp_f": 71.4,
+     "coverage": 1.0
+    },
+    {
+     "date": "2026-12-10",
+     "temp_f": 70.7,
      "coverage": 1.0
     }
    ],
-   "temp_f": 71.7,
-   "temp_change_f": 0.2,
+   "temp_f": 70.7,
+   "temp_change_f": 0.1,
    "temp_days": 6,
    "break": null,
    "break_series": [
     {
-     "date": "2026-12-03",
-     "c_per_km": 0.072
-    },
-    {
      "date": "2026-12-04",
-     "c_per_km": 0.142
+     "c_per_km": 0.131
     },
     {
      "date": "2026-12-05",
-     "c_per_km": 0.13
+     "c_per_km": 0.128
     },
     {
      "date": "2026-12-06",
-     "c_per_km": 0.064
+     "c_per_km": 0.06
     },
     {
      "date": "2026-12-07",
-     "c_per_km": 0.077
+     "c_per_km": 0.08
     },
     {
      "date": "2026-12-08",
-     "c_per_km": 0.047
+     "c_per_km": 0.044
     },
     {
      "date": "2026-12-09",
-     "c_per_km": 0.052
+     "c_per_km": 0.035
+    },
+    {
+     "date": "2026-12-10",
+     "c_per_km": 0.047
     }
    ],
-   "chl": 0.34,
+   "chl": 0.21,
    "chl_seen": 1.0,
    "paddy": {
     "level": 0.8,
@@ -10283,7 +10523,7 @@
      "wind_max_kt": 6,
      "wind_dir": "SSE",
      "hs_max_ft": 4.2,
-     "tp_s": 9
+     "tp_s": 10
     },
     {
      "date": "2026-12-13",
@@ -10305,7 +10545,7 @@
    "water_fits": [
     "Bluefin tuna"
    ],
-   "vs_normal_f": 10.6,
+   "vs_normal_f": 9.6,
    "normal_f": 61.1,
    "normal_label": "Dec average, 1991-2020"
   },
@@ -10324,87 +10564,87 @@
    "notice": null,
    "temp_series": [
     {
-     "date": "2026-12-03",
-     "temp_f": 72.4,
-     "coverage": 1.0
-    },
-    {
      "date": "2026-12-04",
-     "temp_f": 72.8,
+     "temp_f": 72.5,
      "coverage": 1.0
     },
     {
      "date": "2026-12-05",
-     "temp_f": 72.2,
+     "temp_f": 71.9,
      "coverage": 1.0
     },
     {
      "date": "2026-12-06",
-     "temp_f": 71.3,
-     "coverage": 1.0
-    },
-    {
-     "date": "2026-12-07",
-     "temp_f": 70.7,
-     "coverage": 1.0
-    },
-    {
-     "date": "2026-12-08",
      "temp_f": 71.0,
      "coverage": 1.0
     },
     {
+     "date": "2026-12-07",
+     "temp_f": 70.4,
+     "coverage": 1.0
+    },
+    {
+     "date": "2026-12-08",
+     "temp_f": 70.8,
+     "coverage": 1.0
+    },
+    {
      "date": "2026-12-09",
-     "temp_f": 71.4,
+     "temp_f": 70.9,
+     "coverage": 1.0
+    },
+    {
+     "date": "2026-12-10",
+     "temp_f": 70.3,
      "coverage": 1.0
     }
    ],
-   "temp_f": 71.4,
-   "temp_change_f": -1.0,
+   "temp_f": 70.3,
+   "temp_change_f": -2.2,
    "temp_days": 6,
    "break": {
     "km": 0.0,
     "nm": 0.0,
     "direction": "",
-    "step_f": 0.8,
+    "step_f": 1.2,
     "over_nm": 4.3,
-    "warm_side": "SE",
-    "grad_c_per_km": 0.063,
-    "lat": 32.9477,
-    "lng": -117.8282,
-    "gps": "32 57 x 117 50"
+    "warm_side": "NW",
+    "grad_c_per_km": 0.083,
+    "lat": 33.1873,
+    "lng": -117.7484,
+    "gps": "33 11 x 117 45"
    },
    "break_series": [
     {
-     "date": "2026-12-03",
-     "c_per_km": 0.071
-    },
-    {
      "date": "2026-12-04",
-     "c_per_km": 0.091
-    },
-    {
-     "date": "2026-12-05",
-     "c_per_km": 0.113
-    },
-    {
-     "date": "2026-12-06",
      "c_per_km": 0.086
     },
     {
+     "date": "2026-12-05",
+     "c_per_km": 0.108
+    },
+    {
+     "date": "2026-12-06",
+     "c_per_km": 0.085
+    },
+    {
      "date": "2026-12-07",
-     "c_per_km": 0.083
+     "c_per_km": 0.08
     },
     {
      "date": "2026-12-08",
-     "c_per_km": 0.073
+     "c_per_km": 0.066
     },
     {
      "date": "2026-12-09",
-     "c_per_km": 0.063
+     "c_per_km": 0.057
+    },
+    {
+     "date": "2026-12-10",
+     "c_per_km": 0.083
     }
    ],
-   "chl": 0.25,
+   "chl": 0.18,
    "chl_seen": 1.0,
    "paddy": null,
    "paddy_series": [
@@ -10524,7 +10764,7 @@
      "label": "Sat",
      "wind_max_kt": 6,
      "wind_dir": "SSE",
-     "hs_max_ft": 2.6,
+     "hs_max_ft": 2.5,
      "tp_s": 13
     },
     {
@@ -10532,7 +10772,7 @@
      "label": "Sun",
      "wind_max_kt": 17,
      "wind_dir": "NNE",
-     "hs_max_ft": 2.3,
+     "hs_max_ft": 2.6,
      "tp_s": 12
     },
     {
@@ -10541,13 +10781,13 @@
      "wind_max_kt": 6,
      "wind_dir": "N",
      "hs_max_ft": 1.4,
-     "tp_s": 14
+     "tp_s": 15
     }
    ],
    "water_fits": [
     "Bluefin tuna"
    ],
-   "vs_normal_f": 10.6,
+   "vs_normal_f": 9.5,
    "normal_f": 60.8,
    "normal_label": "Dec average, 1991-2020"
   },
@@ -10566,87 +10806,87 @@
    "notice": null,
    "temp_series": [
     {
-     "date": "2026-12-03",
-     "temp_f": 72.2,
-     "coverage": 1.0
-    },
-    {
      "date": "2026-12-04",
-     "temp_f": 72.2,
+     "temp_f": 71.9,
      "coverage": 1.0
     },
     {
      "date": "2026-12-05",
-     "temp_f": 71.5,
-     "coverage": 1.0
-    },
-    {
-     "date": "2026-12-06",
-     "temp_f": 71.3,
-     "coverage": 1.0
-    },
-    {
-     "date": "2026-12-07",
      "temp_f": 71.1,
      "coverage": 1.0
     },
     {
+     "date": "2026-12-06",
+     "temp_f": 70.9,
+     "coverage": 1.0
+    },
+    {
+     "date": "2026-12-07",
+     "temp_f": 70.8,
+     "coverage": 1.0
+    },
+    {
      "date": "2026-12-08",
-     "temp_f": 71.5,
+     "temp_f": 71.3,
      "coverage": 1.0
     },
     {
      "date": "2026-12-09",
-     "temp_f": 72.0,
+     "temp_f": 71.4,
+     "coverage": 1.0
+    },
+    {
+     "date": "2026-12-10",
+     "temp_f": 70.7,
      "coverage": 1.0
     }
    ],
-   "temp_f": 72.0,
-   "temp_change_f": -0.2,
+   "temp_f": 70.7,
+   "temp_change_f": -1.2,
    "temp_days": 6,
    "break": {
     "km": 2.9,
     "nm": 1.6,
-    "direction": "NW",
+    "direction": "NE",
     "step_f": 1.2,
     "over_nm": 4.3,
-    "warm_side": "SW",
-    "grad_c_per_km": 0.08,
+    "warm_side": "S",
+    "grad_c_per_km": 0.088,
     "lat": 33.5865,
     "lng": -118.0479,
     "gps": "33 35 x 118 03"
    },
    "break_series": [
     {
-     "date": "2026-12-03",
-     "c_per_km": 0.058
-    },
-    {
      "date": "2026-12-04",
-     "c_per_km": 0.072
+     "c_per_km": 0.068
     },
     {
      "date": "2026-12-05",
-     "c_per_km": 0.101
+     "c_per_km": 0.096
     },
     {
      "date": "2026-12-06",
-     "c_per_km": 0.065
+     "c_per_km": 0.064
     },
     {
      "date": "2026-12-07",
-     "c_per_km": 0.104
+     "c_per_km": 0.109
     },
     {
      "date": "2026-12-08",
-     "c_per_km": 0.065
+     "c_per_km": 0.06
     },
     {
      "date": "2026-12-09",
-     "c_per_km": 0.071
+     "c_per_km": 0.068
+    },
+    {
+     "date": "2026-12-10",
+     "c_per_km": 0.08
     }
    ],
-   "chl": 0.25,
+   "chl": 0.18,
    "chl_seen": 1.0,
    "paddy": null,
    "paddy_series": [
@@ -10774,8 +11014,8 @@
      "label": "Sun",
      "wind_max_kt": 20,
      "wind_dir": "NE",
-     "hs_max_ft": 2.8,
-     "tp_s": 12
+     "hs_max_ft": 3.4,
+     "tp_s": 4
     },
     {
      "date": "2026-12-14",
@@ -10789,7 +11029,7 @@
    "water_fits": [
     "Bluefin tuna"
    ],
-   "vs_normal_f": 11.4,
+   "vs_normal_f": 10.1,
    "normal_f": 60.6,
    "normal_label": "Dec average, 1991-2020"
   },
@@ -10808,72 +11048,68 @@
    "notice": null,
    "temp_series": [
     {
-     "date": "2026-12-03",
-     "temp_f": 68.2,
-     "coverage": 1.0
-    },
-    {
      "date": "2026-12-04",
-     "temp_f": 68.2,
+     "temp_f": 68.4,
      "coverage": 1.0
     },
     {
      "date": "2026-12-05",
-     "temp_f": 67.7,
+     "temp_f": 67.9,
      "coverage": 1.0
     },
     {
      "date": "2026-12-06",
-     "temp_f": 67.2,
+     "temp_f": 67.3,
      "coverage": 1.0
     },
     {
      "date": "2026-12-07",
-     "temp_f": 67.0,
-     "coverage": 1.0
-    },
-    {
-     "date": "2026-12-08",
      "temp_f": 67.2,
      "coverage": 1.0
     },
     {
-     "date": "2026-12-09",
+     "date": "2026-12-08",
      "temp_f": 67.4,
+     "coverage": 1.0
+    },
+    {
+     "date": "2026-12-09",
+     "temp_f": 67.5,
+     "coverage": 1.0
+    },
+    {
+     "date": "2026-12-10",
+     "temp_f": 67.2,
      "coverage": 1.0
     }
    ],
-   "temp_f": 67.4,
-   "temp_change_f": -0.8,
+   "temp_f": 67.2,
+   "temp_change_f": -1.2,
    "temp_days": 6,
    "break": {
     "km": 0.0,
     "nm": 0.0,
     "direction": "",
-    "step_f": 2.2,
+    "step_f": 2.4,
     "over_nm": 4.3,
     "warm_side": "NE",
-    "grad_c_per_km": 0.141,
-    "lat": 32.8479,
-    "lng": -119.3456,
-    "gps": "32 51 x 119 21"
+    "grad_c_per_km": 0.187,
+    "lat": 32.1094,
+    "lng": -119.2458,
+    "gps": "32 07 x 119 15"
    },
    "break_series": [
-    {
-     "date": "2026-12-03",
-     "c_per_km": 0.141
-    },
     {
      "date": "2026-12-04",
      "c_per_km": 0.165
     },
     {
      "date": "2026-12-05",
-     "c_per_km": 0.166
+     "c_per_km": 0.161
     },
     {
      "date": "2026-12-06",
-     "c_per_km": 0.117
+     "c_per_km": 0.115
     },
     {
      "date": "2026-12-07",
@@ -10881,14 +11117,18 @@
     },
     {
      "date": "2026-12-08",
-     "c_per_km": 0.17
+     "c_per_km": 0.167
     },
     {
      "date": "2026-12-09",
-     "c_per_km": 0.141
+     "c_per_km": 0.126
+    },
+    {
+     "date": "2026-12-10",
+     "c_per_km": 0.187
     }
    ],
-   "chl": 0.17,
+   "chl": 0.14,
    "chl_seen": 1.0,
    "paddy": {
     "level": 0.3,
@@ -11014,8 +11254,8 @@
      "label": "Sat",
      "wind_max_kt": 17,
      "wind_dir": "NNW",
-     "hs_max_ft": 9.4,
-     "tp_s": 9
+     "hs_max_ft": 9.3,
+     "tp_s": 10
     },
     {
      "date": "2026-12-13",
@@ -11030,14 +11270,14 @@
      "label": "Mon",
      "wind_max_kt": 9,
      "wind_dir": "WNW",
-     "hs_max_ft": 4.6,
+     "hs_max_ft": 4.5,
      "tp_s": 11
     }
    ],
    "water_fits": [
     "Bluefin tuna"
    ],
-   "vs_normal_f": 7.4,
+   "vs_normal_f": 7.2,
    "normal_f": 60.0,
    "normal_label": "Dec average, 1991-2020"
   },
@@ -11059,87 +11299,87 @@
    },
    "temp_series": [
     {
-     "date": "2026-12-03",
-     "temp_f": 70.6,
-     "coverage": 1.0
-    },
-    {
      "date": "2026-12-04",
-     "temp_f": 70.5,
+     "temp_f": 70.7,
      "coverage": 1.0
     },
     {
      "date": "2026-12-05",
-     "temp_f": 70.4,
-     "coverage": 1.0
-    },
-    {
-     "date": "2026-12-06",
-     "temp_f": 70.4,
-     "coverage": 1.0
-    },
-    {
-     "date": "2026-12-07",
-     "temp_f": 70.2,
-     "coverage": 1.0
-    },
-    {
-     "date": "2026-12-08",
      "temp_f": 70.6,
      "coverage": 1.0
     },
     {
+     "date": "2026-12-06",
+     "temp_f": 70.5,
+     "coverage": 1.0
+    },
+    {
+     "date": "2026-12-07",
+     "temp_f": 70.4,
+     "coverage": 1.0
+    },
+    {
+     "date": "2026-12-08",
+     "temp_f": 70.9,
+     "coverage": 1.0
+    },
+    {
      "date": "2026-12-09",
-     "temp_f": 71.1,
+     "temp_f": 71.0,
+     "coverage": 1.0
+    },
+    {
+     "date": "2026-12-10",
+     "temp_f": 70.0,
      "coverage": 1.0
     }
    ],
-   "temp_f": 71.1,
-   "temp_change_f": 0.5,
+   "temp_f": 70.0,
+   "temp_change_f": -0.7,
    "temp_days": 6,
    "break": {
-    "km": 2.9,
-    "nm": 1.6,
-    "direction": "SE",
-    "step_f": 1.5,
+    "km": 0.0,
+    "nm": 0.0,
+    "direction": "",
+    "step_f": 1.6,
     "over_nm": 4.3,
-    "warm_side": "NE",
-    "grad_c_per_km": 0.088,
-    "lat": 32.1094,
-    "lng": -117.5288,
-    "gps": "32 07 x 117 32"
+    "warm_side": "N",
+    "grad_c_per_km": 0.117,
+    "lat": 32.2292,
+    "lng": -117.6885,
+    "gps": "32 14 x 117 41"
    },
    "break_series": [
-    {
-     "date": "2026-12-03",
-     "c_per_km": 0.117
-    },
     {
      "date": "2026-12-04",
      "c_per_km": 0.109
     },
     {
      "date": "2026-12-05",
-     "c_per_km": 0.081
+     "c_per_km": 0.083
     },
     {
      "date": "2026-12-06",
-     "c_per_km": 0.069
+     "c_per_km": 0.072
     },
     {
      "date": "2026-12-07",
-     "c_per_km": 0.127
+     "c_per_km": 0.128
     },
     {
      "date": "2026-12-08",
-     "c_per_km": 0.086
+     "c_per_km": 0.078
     },
     {
      "date": "2026-12-09",
-     "c_per_km": 0.086
+     "c_per_km": 0.069
+    },
+    {
+     "date": "2026-12-10",
+     "c_per_km": 0.117
     }
    ],
-   "chl": 0.25,
+   "chl": 0.21,
    "chl_seen": 1.0,
    "paddy": {
     "level": 0.8,
@@ -11273,7 +11513,7 @@
      "label": "Sun",
      "wind_max_kt": 21,
      "wind_dir": "E",
-     "hs_max_ft": 4.6,
+     "hs_max_ft": 4.5,
      "tp_s": 11
     },
     {
@@ -11288,7 +11528,7 @@
    "water_fits": [
     "Bluefin tuna"
    ],
-   "vs_normal_f": 9.7,
+   "vs_normal_f": 8.6,
    "normal_f": 61.4,
    "normal_label": "Dec average, 1991-2020"
   },
@@ -11310,64 +11550,60 @@
    },
    "temp_series": [
     {
-     "date": "2026-12-03",
-     "temp_f": 70.2,
-     "coverage": 1.0
-    },
-    {
      "date": "2026-12-04",
-     "temp_f": 70.2,
+     "temp_f": 70.5,
      "coverage": 1.0
     },
     {
      "date": "2026-12-05",
-     "temp_f": 70.1,
+     "temp_f": 70.4,
      "coverage": 1.0
     },
     {
      "date": "2026-12-06",
-     "temp_f": 69.6,
+     "temp_f": 69.9,
      "coverage": 1.0
     },
     {
      "date": "2026-12-07",
-     "temp_f": 69.4,
+     "temp_f": 69.7,
      "coverage": 1.0
     },
     {
      "date": "2026-12-08",
-     "temp_f": 69.7,
+     "temp_f": 70.0,
      "coverage": 1.0
     },
     {
      "date": "2026-12-09",
      "temp_f": 70.1,
      "coverage": 1.0
+    },
+    {
+     "date": "2026-12-10",
+     "temp_f": 69.6,
+     "coverage": 1.0
     }
    ],
-   "temp_f": 70.1,
-   "temp_change_f": -0.1,
+   "temp_f": 69.6,
+   "temp_change_f": -0.9,
    "temp_days": 6,
    "break": {
     "km": 0.0,
     "nm": 0.0,
     "direction": "",
-    "step_f": 1.6,
+    "step_f": 1.2,
     "over_nm": 4.3,
-    "warm_side": "NE",
-    "grad_c_per_km": 0.098,
-    "lat": 32.0695,
-    "lng": -117.4289,
-    "gps": "32 04 x 117 26"
+    "warm_side": "SE",
+    "grad_c_per_km": 0.097,
+    "lat": 31.8898,
+    "lng": -117.5487,
+    "gps": "31 53 x 117 33"
    },
    "break_series": [
     {
-     "date": "2026-12-03",
-     "c_per_km": 0.11
-    },
-    {
      "date": "2026-12-04",
-     "c_per_km": 0.111
+     "c_per_km": 0.112
     },
     {
      "date": "2026-12-05",
@@ -11375,22 +11611,26 @@
     },
     {
      "date": "2026-12-06",
-     "c_per_km": 0.08
+     "c_per_km": 0.078
     },
     {
      "date": "2026-12-07",
-     "c_per_km": 0.132
+     "c_per_km": 0.126
     },
     {
      "date": "2026-12-08",
-     "c_per_km": 0.092
+     "c_per_km": 0.08
     },
     {
      "date": "2026-12-09",
-     "c_per_km": 0.098
+     "c_per_km": 0.084
+    },
+    {
+     "date": "2026-12-10",
+     "c_per_km": 0.097
     }
    ],
-   "chl": 0.2,
+   "chl": 0.19,
    "chl_seen": 1.0,
    "paddy": null,
    "paddy_series": [
@@ -11510,7 +11750,7 @@
      "label": "Sat",
      "wind_max_kt": 8,
      "wind_dir": "W",
-     "hs_max_ft": 6.9,
+     "hs_max_ft": 6.8,
      "tp_s": 14
     },
     {
@@ -11533,7 +11773,7 @@
    "water_fits": [
     "Bluefin tuna"
    ],
-   "vs_normal_f": 8.4,
+   "vs_normal_f": 7.9,
    "normal_f": 61.7,
    "normal_label": "Dec average, 1991-2020"
   }
@@ -11871,7 +12111,7 @@
       "temp_f": 71.3,
       "wave_ft": 4.0,
       "wave_max_ft": 5.2,
-      "period_s": 8
+      "period_s": 9
      }
     ]
    },
@@ -12190,7 +12430,7 @@
      {
       "date": "2026-12-12",
       "temp_f": 71.1,
-      "wave_ft": 7.1,
+      "wave_ft": 7.0,
       "wave_max_ft": 8.2,
       "period_s": 13
      }
@@ -12506,7 +12746,7 @@
       "wave_max_ft": 9.2,
       "period_s": 11,
       "wind_max_kt": 17,
-      "wind_mean_kt": 8
+      "wind_mean_kt": 7
      }
     ]
    },
@@ -12913,7 +13153,7 @@
      {
       "date": "2026-12-12",
       "temp_f": 64.4,
-      "wave_ft": 13.2,
+      "wave_ft": 13.1,
       "wave_max_ft": 15.1,
       "period_s": 11,
       "wind_max_kt": 25,
@@ -13245,6 +13485,16 @@
   ],
   "glider": [
    {
+    "date": "2026-12-02",
+    "glider": "stenella",
+    "km": 49,
+    "thermocline_ft": 240,
+    "mixed_layer_ft": 259,
+    "surface_f": 72.9,
+    "t60_f": 72.9,
+    "t100_f": 72.9
+   },
+   {
     "date": "2026-12-04",
     "glider": "stenella",
     "km": 42,
@@ -13267,9 +13517,9 @@
    {
     "date": "2026-12-12",
     "glider": "sp207",
-    "km": 88,
-    "thermocline_ft": 259,
-    "mixed_layer_ft": 266,
+    "km": 85,
+    "thermocline_ft": 285,
+    "mixed_layer_ft": 292,
     "surface_f": 71.4,
     "t60_f": 71.4,
     "t100_f": 71.4
@@ -14172,39 +14422,39 @@
   "field_reports_used": 0,
   "sites": {
    "la-jolla-cove": {
-    "ft": 9,
-    "lo_ft": 6,
-    "hi_ft": 16,
-    "raw_p50": 17.3,
+    "ft": 12,
+    "lo_ft": 7,
+    "hi_ft": 20,
+    "raw_p50": 21.7,
     "adjusted": true,
     "area": "la-jolla"
    },
    "la-jolla-shores": {
-    "ft": 9,
-    "lo_ft": 6,
-    "hi_ft": 16,
-    "raw_p50": 17.3,
+    "ft": 12,
+    "lo_ft": 7,
+    "hi_ft": 20,
+    "raw_p50": 21.7,
     "adjusted": true,
     "area": "la-jolla"
    },
    "point-loma-shore": {
-    "ft": 9,
-    "lo_ft": 5,
-    "hi_ft": 15,
-    "raw_p50": 16.4,
+    "ft": 12,
+    "lo_ft": 7,
+    "hi_ft": 20,
+    "raw_p50": 22.0,
     "adjusted": true,
     "area": "la-jolla"
    },
    "laguna": {
-    "ft": 15,
+    "ft": 16,
     "lo_ft": 8,
-    "hi_ft": 28,
-    "raw_p50": 31.5,
+    "hi_ft": 29,
+    "raw_p50": 32.8,
     "adjusted": true,
     "area": "laguna"
    }
   },
-  "valid_at": "2026-12-12T06:19:31Z",
+  "valid_at": "2026-12-12T18:12:08Z",
   "url": "/data/viz_p50_ft.png",
   "range_ft": [
    0.0,
@@ -14256,7 +14506,7 @@
       "wind_max_kt": 11,
       "wind_dir": "NE",
       "hs_max_ft": 1.5,
-      "tp_s": 12
+      "tp_s": 11
      },
      {
       "date": "2026-12-14",
@@ -14306,7 +14556,7 @@
       "wind_max_kt": 6,
       "wind_dir": "SSE",
       "hs_max_ft": 4.2,
-      "tp_s": 9
+      "tp_s": 10
      },
      {
       "date": "2026-12-13",
@@ -14342,7 +14592,7 @@
       "label": "Sun",
       "wind_max_kt": 21,
       "wind_dir": "E",
-      "hs_max_ft": 4.6,
+      "hs_max_ft": 4.5,
       "tp_s": 11
      },
      {
@@ -14371,8 +14621,8 @@
       "label": "Sun",
       "wind_max_kt": 20,
       "wind_dir": "NE",
-      "hs_max_ft": 2.8,
-      "tp_s": 12
+      "hs_max_ft": 3.4,
+      "tp_s": 4
      },
      {
       "date": "2026-12-14",
@@ -14393,14 +14643,14 @@
       "wind_max_kt": 10,
       "wind_dir": "NNW",
       "hs_max_ft": 4.5,
-      "tp_s": 10
+      "tp_s": 13
      },
      {
       "date": "2026-12-13",
       "label": "Sun",
       "wind_max_kt": 11,
       "wind_dir": "ENE",
-      "hs_max_ft": 4.2,
+      "hs_max_ft": 4.5,
       "tp_s": 11
      },
      {
@@ -14408,7 +14658,7 @@
       "label": "Mon",
       "wind_max_kt": 6,
       "wind_dir": "NW",
-      "hs_max_ft": 2.5,
+      "hs_max_ft": 2.3,
       "tp_s": 11
      }
     ]
@@ -14421,8 +14671,8 @@
       "label": "Sat",
       "wind_max_kt": 17,
       "wind_dir": "NNW",
-      "hs_max_ft": 9.4,
-      "tp_s": 9
+      "hs_max_ft": 9.3,
+      "tp_s": 10
      },
      {
       "date": "2026-12-13",
@@ -14437,7 +14687,7 @@
       "label": "Mon",
       "wind_max_kt": 9,
       "wind_dir": "WNW",
-      "hs_max_ft": 4.6,
+      "hs_max_ft": 4.5,
       "tp_s": 11
      }
     ]
@@ -14448,13 +14698,13 @@
     "name": "San Clemente Basin",
     "kt": 4,
     "gust_kt": 6,
-    "observed": "9:40 AM"
+    "observed": "11:30 AM"
    },
    {
     "name": "Tanner Bank",
-    "kt": 25,
-    "gust_kt": 31,
-    "observed": "9:40 AM"
+    "kt": 23,
+    "gust_kt": 29,
+    "observed": "11:40 AM"
    }
   ]
  },
@@ -14466,7 +14716,40 @@
    "buoy": "46254",
    "lat": 32.8505,
    "lng": -117.2726,
-   "surf": [],
+   "surf": [
+    {
+     "date": "2026-12-12",
+     "label": "Sat",
+     "hs_ft": 2.4,
+     "sets_ft": 3.0,
+     "tp_s": 12,
+     "dp_deg": 326
+    },
+    {
+     "date": "2026-12-13",
+     "label": "Sun",
+     "hs_ft": 2.0,
+     "sets_ft": 2.5,
+     "tp_s": 12,
+     "dp_deg": 327
+    },
+    {
+     "date": "2026-12-14",
+     "label": "Mon",
+     "hs_ft": 1.4,
+     "sets_ft": 1.8,
+     "tp_s": 20,
+     "dp_deg": 334
+    },
+    {
+     "date": "2026-12-15",
+     "label": "Tue",
+     "hs_ft": 1.4,
+     "sets_ft": 1.8,
+     "tp_s": 17,
+     "dp_deg": 334
+    }
+   ],
    "vis": [
     {
      "source": "dive-shop-justgetwet",
@@ -14658,15 +14941,15 @@
     "site": "La Jolla Cove",
     "depth_ft": 33,
     "buoy": "46254",
-    "u_m_s": 0.41,
-    "u_ft_s": 1.3,
+    "u_m_s": 0.49,
+    "u_ft_s": 1.6,
     "level": "strong"
    },
    "vis_pred": {
-    "ft": 9,
-    "lo_ft": 6,
-    "hi_ft": 16,
-    "raw_p50": 17.3,
+    "ft": 12,
+    "lo_ft": 7,
+    "hi_ft": 20,
+    "raw_p50": 21.7,
     "adjusted": true,
     "area": "la-jolla"
    }
@@ -14678,7 +14961,40 @@
    "buoy": "46254",
    "lat": 32.8575,
    "lng": -117.257,
-   "surf": [],
+   "surf": [
+    {
+     "date": "2026-12-12",
+     "label": "Sat",
+     "hs_ft": 1.9,
+     "sets_ft": 2.4,
+     "tp_s": 8,
+     "dp_deg": 274
+    },
+    {
+     "date": "2026-12-13",
+     "label": "Sun",
+     "hs_ft": 1.3,
+     "sets_ft": 1.7,
+     "tp_s": 11,
+     "dp_deg": 272
+    },
+    {
+     "date": "2026-12-14",
+     "label": "Mon",
+     "hs_ft": 0.6,
+     "sets_ft": 0.8,
+     "tp_s": 11,
+     "dp_deg": 271
+    },
+    {
+     "date": "2026-12-15",
+     "label": "Tue",
+     "hs_ft": 0.6,
+     "sets_ft": 0.8,
+     "tp_s": 8,
+     "dp_deg": 273
+    }
+   ],
    "vis": [
     {
      "source": "dive-shop-justgetwet",
@@ -14870,15 +15186,15 @@
     "site": "La Jolla Cove",
     "depth_ft": 33,
     "buoy": "46254",
-    "u_m_s": 0.41,
-    "u_ft_s": 1.3,
+    "u_m_s": 0.49,
+    "u_ft_s": 1.6,
     "level": "strong"
    },
    "vis_pred": {
-    "ft": 9,
-    "lo_ft": 6,
-    "hi_ft": 16,
-    "raw_p50": 17.3,
+    "ft": 12,
+    "lo_ft": 7,
+    "hi_ft": 20,
+    "raw_p50": 21.7,
     "adjusted": true,
     "area": "la-jolla"
    }
@@ -14890,7 +15206,40 @@
    "buoy": "46232",
    "lat": 32.725,
    "lng": -117.256,
-   "surf": [],
+   "surf": [
+    {
+     "date": "2026-12-12",
+     "label": "Sat",
+     "hs_ft": 3.3,
+     "sets_ft": 4.2,
+     "tp_s": 14,
+     "dp_deg": 270
+    },
+    {
+     "date": "2026-12-13",
+     "label": "Sun",
+     "hs_ft": 2.5,
+     "sets_ft": 3.2,
+     "tp_s": 12,
+     "dp_deg": 275
+    },
+    {
+     "date": "2026-12-14",
+     "label": "Mon",
+     "hs_ft": 1.6,
+     "sets_ft": 2.0,
+     "tp_s": 14,
+     "dp_deg": 254
+    },
+    {
+     "date": "2026-12-15",
+     "label": "Tue",
+     "hs_ft": 1.6,
+     "sets_ft": 2.0,
+     "tp_s": 17,
+     "dp_deg": 260
+    }
+   ],
    "vis": [],
    "vis_source": null,
    "temp_series": [
@@ -14988,10 +15337,10 @@
     "level": "strong"
    },
    "vis_pred": {
-    "ft": 9,
-    "lo_ft": 5,
-    "hi_ft": 15,
-    "raw_p50": 16.4,
+    "ft": 12,
+    "lo_ft": 7,
+    "hi_ft": 20,
+    "raw_p50": 22.0,
     "adjusted": true,
     "area": "la-jolla"
    }
@@ -15003,7 +15352,40 @@
    "buoy": "46253",
    "lat": 33.5445,
    "lng": -117.7993,
-   "surf": [],
+   "surf": [
+    {
+     "date": "2026-12-12",
+     "label": "Sat",
+     "hs_ft": 1.7,
+     "sets_ft": 2.2,
+     "tp_s": 13,
+     "dp_deg": 198
+    },
+    {
+     "date": "2026-12-13",
+     "label": "Sun",
+     "hs_ft": 1.3,
+     "sets_ft": 1.7,
+     "tp_s": 15,
+     "dp_deg": 204
+    },
+    {
+     "date": "2026-12-14",
+     "label": "Mon",
+     "hs_ft": 1.2,
+     "sets_ft": 1.6,
+     "tp_s": 14,
+     "dp_deg": 202
+    },
+    {
+     "date": "2026-12-15",
+     "label": "Tue",
+     "hs_ft": 1.3,
+     "sets_ft": 1.6,
+     "tp_s": 18,
+     "dp_deg": 206
+    }
+   ],
    "vis": [],
    "vis_source": null,
    "temp_series": [
@@ -15096,15 +15478,15 @@
     "site": "Laguna Beach coves",
     "depth_ft": 33,
     "buoy": "46253",
-    "u_m_s": 0.5,
-    "u_ft_s": 1.6,
+    "u_m_s": 0.46,
+    "u_ft_s": 1.5,
     "level": "strong"
    },
    "vis_pred": {
-    "ft": 15,
+    "ft": 16,
     "lo_ft": 8,
-    "hi_ft": 28,
-    "raw_p50": 31.5,
+    "hi_ft": 29,
+    "raw_p50": 32.8,
     "adjusted": true,
     "area": "laguna"
    }
@@ -19129,8 +19511,8 @@
  },
  "highlights": {
   "fishing": [
-   "Since Dec 3, water warmed in 1 zones and cooled in 5; the biggest move was 267 / 209-312 (-1.0°F). Warmest: 14 Mile / Avalon Bank at 72.0°F; coolest: Tanner / Cortes at 67.4°F.",
-   "Strongest offshore break: Tanner / Cortes, 2.2°F over 4.3 nm at 32 51 x 119 21, warm side NE. It has softened over the last three map days.",
+   "Since Dec 4, water warmed in 0 zones and cooled in 11; the biggest move was 267 / 209-312 (-2.2°F). Warmest: 9 Mile / 43 at 70.7°F; coolest: Tanner / Cortes at 67.2°F.",
+   "Strongest offshore break: Tanner / Cortes, 2.4°F over 4.3 nm at 32 07 x 119 15, warm side NE. It has held steady over the last three map days.",
    "The paddy drift model's core regions sit in Tanner / Cortes.",
    "AIS-tracked boats stopped longest in La Jolla to IB over the last three days (0.3 h). The same weeks last year, the fleet's stops concentrated at 14 Mile / Avalon Bank (26 h), Tanner / Cortes (22 h) and San Clemente Is. (19 h).",
    "NWS: Gale Warning (western Santa Barbara Channel and outer waters to San Clemente Island) until 3:00 PM Dec 12.",
@@ -19138,11 +19520,12 @@
    "El Niño: weekly Niño-3.4 anomaly +3.5°C, from +3.3°C four weeks earlier."
   ],
   "diving": [
-   "Predicted visibility today: La Jolla Cove about 9 ft (6-16); La Jolla Shores about 9 ft (6-16); Point Loma and Sunset Cliffs about 9 ft (5-15); Laguna Beach about 15 ft (8-28). Our model's number, scaled to where recent shop reports landed: La Jolla x0.54 from 32 reports; Laguna Beach x0.48 from 3 reports (too few, all-area ratio).",
+   "Predicted visibility today: La Jolla Cove about 12 ft (7-20); La Jolla Shores about 12 ft (7-20); Point Loma and Sunset Cliffs about 12 ft (7-20); Laguna Beach about 16 ft (8-29). Our model's number, scaled to where recent shop reports landed: La Jolla x0.54 from 32 reports; Laguna Beach x0.48 from 3 reports (too few, all-area ratio).",
    "Just Get Wet (La Jolla) visibility posts: 5-15 ft on Dec 10, against 0-10 ft on Dec 4.",
    "Water at the La Jolla nearshore buoy: 71.3°F, -0.4°F over a week and -2.5°F since Oct 29.",
-   "Offshore water column (Spray gliders, nearest each day): the warm top layer reached 266 ft on Dec 12, against 253 ft on Dec 4; 71.4°F at 60 ft.",
-   "White seabass: Surface water is 71°F, above the 55-61°F the tagged fish used; offshore, the nearest glider puts the thermocline about 259 ft down, and the cooler water they favored sits below it.",
+   "Set height at the entries (CDIP model): La Jolla Cove Sat 3 ft, Sun 2 ft, Mon 2 ft; La Jolla Shores Sat 2 ft, Sun 2 ft, Mon under 1 ft; Point Loma and Sunset Cliffs Sat 4 ft, Sun 3 ft, Mon 2 ft.",
+   "Offshore water column (Spray gliders, nearest each day): the warm top layer reached 292 ft on Dec 12, against 259 ft on Dec 2; 71.4°F at 60 ft.",
+   "White seabass: Surface water is 71°F, above the 55-61°F the tagged fish used; offshore, the nearest glider puts the thermocline about 285 ft down, and the cooler water they favored sits below it.",
    "Yellowtail (islands and kelp): Surface water is 71°F; San Diego catch rates have fallen above 69°F in fleet data.",
    "NWS: Gale Warning (western Santa Barbara Channel and outer waters to San Clemente Island) until 3:00 PM Dec 12."
   ]
