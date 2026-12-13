@@ -2,8 +2,8 @@
  "schema": "shoudidive.report/v2",
  "date": "2026-12-13",
  "date_label": "Sunday, December 13, 2026",
- "generated_utc": "2026-12-13T12:12Z",
- "generated_local": "4:12 AM PST",
+ "generated_utc": "2026-12-13T14:10Z",
+ "generated_local": "6:10 AM PST",
  "days": [
   {
    "key": "today",
@@ -55,9 +55,9 @@
         "key": "surf",
         "label": "Surf at the entry",
         "level": "marginal",
-        "value": "county sets to 5 ft from 290°; the entry takes the swell at an angle, so about 3 ft here",
-        "rule": "County sets scaled by how the entry faces the swell (1.0 facing, 0.6 at an angle, 0.35 in the lee); under 2.5 ft within, under 4.5 ft marginal, otherwise outside; long-period swell (13 s+) raises it one level where the entry faces the swell.",
-        "source": "srf_sgx",
+        "value": "CDIP MOP at this entry's 10 m line: 2.1 ft at 12 s from 327°, so sets about 2.7 ft",
+        "rule": "Set height (1.27 x the modeled significant height, the mean of the highest tenth of waves): under 2.5 ft within, under 4.5 ft marginal, otherwise outside.",
+        "source": "mop_D0482",
         "tag": "Modeled",
         "required": true
        },
@@ -93,10 +93,38 @@
        }
       ],
       "label": "Outside our thresholds",
-      "why": "Rip current risk: High (county forecast). Surf at the entry: county sets to 5 ft from 290°; the entry takes the swell at an angle, so about 3 ft here. Wind into the entry: NE up to 15 kt (onshore here).",
+      "why": "Rip current risk: High (county forecast). Surf at the entry: CDIP MOP at this entry's 10 m line: 2.1 ft at 12 s from 327°, so sets about 2.7 ft. Wind into the entry: NE up to 15 kt (onshore here).",
       "period": "TODAY",
       "period_fallback": false,
       "evidence": [
+       {
+        "kind": "series",
+        "label": "CDIP MOP waves at this entry's 10 m line (D0482)",
+        "tag": "Modeled",
+        "source": "mop_D0482",
+        "rows": [
+         {
+          "time": "7 AM",
+          "text": "2.1 ft at 12 s from 327°"
+         },
+         {
+          "time": "10 AM",
+          "text": "2.0 ft at 12 s from 327°"
+         },
+         {
+          "time": "1 PM",
+          "text": "1.9 ft at 12 s from 327°"
+         },
+         {
+          "time": "4 PM",
+          "text": "1.8 ft at 12 s from 327°"
+         },
+         {
+          "time": "7 PM",
+          "text": "1.7 ft at 12 s from 327°"
+         }
+        ]
+       },
        {
         "kind": "text",
         "label": "NWS surf zone forecast for the county",
@@ -106,10 +134,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 3:26 AM",
+        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 5:26 AM",
         "tag": "Observed",
         "source": "buoy_46254",
-        "text": "waves 2.6 ft, swell 1.3 ft at 11 s WNW, wind waves 2.3 ft at 10 s, water 71.1°F"
+        "text": "waves 2.6 ft, swell 1.3 ft at 10 s WNW, wind waves 2.0 ft at 10 s, water 71.1°F"
        }
       ]
      },
@@ -142,9 +170,9 @@
         "key": "surf",
         "label": "Surf at the entry",
         "level": "within",
-        "value": "county sets to 4 ft from 290°; the entry takes the swell at an angle, so about 2 ft here",
-        "rule": "County sets scaled by how the entry faces the swell (1.0 facing, 0.6 at an angle, 0.35 in the lee); under 2.5 ft within, under 4.5 ft marginal, otherwise outside; long-period swell (13 s+) raises it one level where the entry faces the swell.",
-        "source": "srf_sgx",
+        "value": "CDIP MOP at this entry's 10 m line: 1.5 ft at 20 s from 334°, so sets about 1.9 ft",
+        "rule": "Set height (1.27 x the modeled significant height, the mean of the highest tenth of waves): under 2.5 ft within, under 4.5 ft marginal, otherwise outside.",
+        "source": "mop_D0482",
         "tag": "Modeled",
         "required": true
        },
@@ -185,6 +213,34 @@
       "period_fallback": false,
       "evidence": [
        {
+        "kind": "series",
+        "label": "CDIP MOP waves at this entry's 10 m line (D0482)",
+        "tag": "Modeled",
+        "source": "mop_D0482",
+        "rows": [
+         {
+          "time": "7 AM",
+          "text": "1.5 ft at 20 s from 334°"
+         },
+         {
+          "time": "10 AM",
+          "text": "1.4 ft at 14 s from 338°"
+         },
+         {
+          "time": "1 PM",
+          "text": "1.4 ft at 14 s from 338°"
+         },
+         {
+          "time": "4 PM",
+          "text": "1.4 ft at 18 s from 334°"
+         },
+         {
+          "time": "7 PM",
+          "text": "1.4 ft at 18 s from 334°"
+         }
+        ]
+       },
+       {
         "kind": "text",
         "label": "NWS surf zone forecast for the county",
         "tag": "Rule",
@@ -193,10 +249,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 3:26 AM",
+        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 5:26 AM",
         "tag": "Observed",
         "source": "buoy_46254",
-        "text": "waves 2.6 ft, swell 1.3 ft at 11 s WNW, wind waves 2.3 ft at 10 s, water 71.1°F"
+        "text": "waves 2.6 ft, swell 1.3 ft at 10 s WNW, wind waves 2.0 ft at 10 s, water 71.1°F"
        }
       ]
      }
@@ -211,8 +267,8 @@
     "depth_m": 12,
     "days": {
      "today": {
-      "level": "outside",
-      "exposure": "into",
+      "level": "marginal",
+      "exposure": "lee",
       "swell_from_deg": 290,
       "factors": [
        {
@@ -228,8 +284,8 @@
        {
         "key": "rip",
         "label": "Rip current risk",
-        "level": "outside",
-        "value": "High (county forecast)",
+        "level": "marginal",
+        "value": "High (county forecast); lowered one level because the entry is in the swell's lee",
         "rule": "Low is within, moderate marginal, high outside (NWS Surf Zone Forecast).",
         "source": "srf_sgx",
         "tag": "Rule",
@@ -238,10 +294,10 @@
        {
         "key": "surf",
         "label": "Surf at the entry",
-        "level": "outside",
-        "value": "county sets to 5 ft from 290°; the entry faces the swell, so about 5 ft here",
-        "rule": "County sets scaled by how the entry faces the swell (1.0 facing, 0.6 at an angle, 0.35 in the lee); under 2.5 ft within, under 4.5 ft marginal, otherwise outside; long-period swell (13 s+) raises it one level where the entry faces the swell.",
-        "source": "srf_sgx",
+        "level": "within",
+        "value": "CDIP MOP at this entry's 10 m line: 1.4 ft at 11 s from 272°, so sets about 1.8 ft",
+        "rule": "Set height (1.27 x the modeled significant height, the mean of the highest tenth of waves): under 2.5 ft within, under 4.5 ft marginal, otherwise outside.",
+        "source": "mop_D0500",
         "tag": "Modeled",
         "required": true
        },
@@ -276,11 +332,39 @@
         "required": false
        }
       ],
-      "label": "Outside our thresholds",
-      "why": "Rip current risk: High (county forecast). Surf at the entry: county sets to 5 ft from 290°; the entry faces the swell, so about 5 ft here.",
+      "label": "Marginal",
+      "why": "Rip current risk: High (county forecast); lowered one level because the entry is in the swell's lee.",
       "period": "TODAY",
       "period_fallback": false,
       "evidence": [
+       {
+        "kind": "series",
+        "label": "CDIP MOP waves at this entry's 10 m line (D0500)",
+        "tag": "Modeled",
+        "source": "mop_D0500",
+        "rows": [
+         {
+          "time": "7 AM",
+          "text": "1.4 ft at 11 s from 272°"
+         },
+         {
+          "time": "10 AM",
+          "text": "1.3 ft at 11 s from 272°"
+         },
+         {
+          "time": "1 PM",
+          "text": "1.1 ft at 11 s from 272°"
+         },
+         {
+          "time": "4 PM",
+          "text": "1.0 ft at 11 s from 271°"
+         },
+         {
+          "time": "7 PM",
+          "text": "0.9 ft at 11 s from 271°"
+         }
+        ]
+       },
        {
         "kind": "text",
         "label": "NWS surf zone forecast for the county",
@@ -290,16 +374,16 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 3:26 AM",
+        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 5:26 AM",
         "tag": "Observed",
         "source": "buoy_46254",
-        "text": "waves 2.6 ft, swell 1.3 ft at 11 s WNW, wind waves 2.3 ft at 10 s, water 71.1°F"
+        "text": "waves 2.6 ft, swell 1.3 ft at 10 s WNW, wind waves 2.0 ft at 10 s, water 71.1°F"
        }
       ]
      },
      "tomorrow": {
-      "level": "marginal",
-      "exposure": "into",
+      "level": "within",
+      "exposure": "lee",
       "swell_from_deg": 290,
       "factors": [
        {
@@ -315,8 +399,8 @@
        {
         "key": "rip",
         "label": "Rip current risk",
-        "level": "marginal",
-        "value": "Moderate (county forecast)",
+        "level": "within",
+        "value": "Moderate (county forecast); lowered one level because the entry is in the swell's lee",
         "rule": "Low is within, moderate marginal, high outside (NWS Surf Zone Forecast).",
         "source": "srf_sgx",
         "tag": "Rule",
@@ -325,10 +409,10 @@
        {
         "key": "surf",
         "label": "Surf at the entry",
-        "level": "marginal",
-        "value": "county sets to 4 ft from 290°; the entry faces the swell, so about 4 ft here",
-        "rule": "County sets scaled by how the entry faces the swell (1.0 facing, 0.6 at an angle, 0.35 in the lee); under 2.5 ft within, under 4.5 ft marginal, otherwise outside; long-period swell (13 s+) raises it one level where the entry faces the swell.",
-        "source": "srf_sgx",
+        "level": "within",
+        "value": "CDIP MOP at this entry's 10 m line: 0.7 ft at 11 s from 271°, so sets about 0.8 ft",
+        "rule": "Set height (1.27 x the modeled significant height, the mean of the highest tenth of waves): under 2.5 ft within, under 4.5 ft marginal, otherwise outside.",
+        "source": "mop_D0500",
         "tag": "Modeled",
         "required": true
        },
@@ -363,24 +447,38 @@
         "required": false
        }
       ],
-      "label": "Marginal",
-      "why": "Rip current risk: Moderate (county forecast). Surf at the entry: county sets to 4 ft from 290°; the entry faces the swell, so about 4 ft here.",
+      "label": "Within our thresholds",
+      "why": "Every factor we rate is within our thresholds.",
       "period": "MONDAY",
       "period_fallback": false,
       "evidence": [
        {
-        "kind": "text",
-        "label": "NWS surf zone forecast for the county",
-        "tag": "Rule",
-        "source": "srf_sgx",
-        "text": "Surf 2 to 4 feet; rip current risk Moderate; swell from 290°."
-       },
-       {
-        "kind": "obs",
-        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 3:26 AM",
-        "tag": "Observed",
-        "source": "buoy_46254",
-        "text": "waves 2.6 ft, swell 1.3 ft at 11 s WNW, wind waves 2.3 ft at 10 s, water 71.1°F"
+        "kind": "series",
+        "label": "CDIP MOP waves at this entry's 10 m line (D0500)",
+        "tag": "Modeled",
+        "source": "mop_D0500",
+        "rows": [
+         {
+          "time": "7 AM",
+          "text": "0.7 ft at 11 s from 271°"
+         },
+         {
+          "time": "10 AM",
+          "text": "0.6 ft at 11 s from 271°"
+         },
+         {
+          "time": "1 PM",
+          "text": "0.6 ft at 11 s from 271°"
+         },
+         {
+          "time": "4 PM",
+          "text": "0.6 ft at 11 s from 271°"
+         },
+         {
+          "time": "7 PM",
+          "text": "0.5 ft at 11 s from 271°"
+         }
+        ]
        }
       ]
      }
@@ -395,7 +493,7 @@
     "depth_m": 10,
     "days": {
      "today": {
-      "level": "outside",
+      "level": "marginal",
       "exposure": "into",
       "swell_from_deg": 290,
       "factors": [
@@ -412,10 +510,10 @@
        {
         "key": "surf",
         "label": "Surf at the entry",
-        "level": "outside",
-        "value": "county sets to 5 ft from 290°; the entry faces the swell, so about 5 ft here",
-        "rule": "County sets scaled by how the entry faces the swell (1.0 facing, 0.6 at an angle, 0.35 in the lee); under 2.5 ft within, under 4.5 ft marginal, otherwise outside; long-period swell (13 s+) raises it one level where the entry faces the swell.",
-        "source": "srf_sgx",
+        "level": "marginal",
+        "value": "CDIP MOP at this entry's 10 m line: 2.6 ft at 12 s from 275°, so sets about 3.3 ft",
+        "rule": "Set height (1.27 x the modeled significant height, the mean of the highest tenth of waves): under 2.5 ft within, under 4.5 ft marginal, otherwise outside.",
+        "source": "mop_D0324",
         "tag": "Modeled",
         "required": true
        },
@@ -450,11 +548,39 @@
         "required": false
        }
       ],
-      "label": "Outside our thresholds",
-      "why": "Surf at the entry: county sets to 5 ft from 290°; the entry faces the swell, so about 5 ft here.",
+      "label": "Marginal",
+      "why": "Surf at the entry: CDIP MOP at this entry's 10 m line: 2.6 ft at 12 s from 275°, so sets about 3.3 ft.",
       "period": "TODAY",
       "period_fallback": false,
       "evidence": [
+       {
+        "kind": "series",
+        "label": "CDIP MOP waves at this entry's 10 m line (D0324)",
+        "tag": "Modeled",
+        "source": "mop_D0324",
+        "rows": [
+         {
+          "time": "7 AM",
+          "text": "2.6 ft at 12 s from 275°"
+         },
+         {
+          "time": "10 AM",
+          "text": "2.5 ft at 12 s from 276°"
+         },
+         {
+          "time": "1 PM",
+          "text": "2.3 ft at 12 s from 276°"
+         },
+         {
+          "time": "4 PM",
+          "text": "2.2 ft at 12 s from 276°"
+         },
+         {
+          "time": "7 PM",
+          "text": "2.0 ft at 12 s from 274°"
+         }
+        ]
+       },
        {
         "kind": "text",
         "label": "NWS surf zone forecast for the county",
@@ -464,15 +590,15 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46232 Point Loma South, 3:26 AM",
+        "label": "Buoy 46232 Point Loma South, 5:26 AM",
         "tag": "Observed",
         "source": "buoy_46232",
-        "text": "waves 5.6 ft, swell 3.0 ft at 12 s W, wind waves 4.9 ft at 10 s, water 71.2°F"
+        "text": "waves 5.9 ft, swell 3.6 ft at 11 s W, wind waves 4.6 ft at 9 s, water 71.1°F"
        }
       ]
      },
      "tomorrow": {
-      "level": "marginal",
+      "level": "within",
       "exposure": "into",
       "swell_from_deg": 290,
       "factors": [
@@ -489,10 +615,10 @@
        {
         "key": "surf",
         "label": "Surf at the entry",
-        "level": "marginal",
-        "value": "county sets to 4 ft from 290°; the entry faces the swell, so about 4 ft here",
-        "rule": "County sets scaled by how the entry faces the swell (1.0 facing, 0.6 at an angle, 0.35 in the lee); under 2.5 ft within, under 4.5 ft marginal, otherwise outside; long-period swell (13 s+) raises it one level where the entry faces the swell.",
-        "source": "srf_sgx",
+        "level": "within",
+        "value": "CDIP MOP at this entry's 10 m line: 1.6 ft at 14 s from 253°, so sets about 2.0 ft",
+        "rule": "Set height (1.27 x the modeled significant height, the mean of the highest tenth of waves): under 2.5 ft within, under 4.5 ft marginal, otherwise outside.",
+        "source": "mop_D0324",
         "tag": "Modeled",
         "required": true
        },
@@ -527,24 +653,38 @@
         "required": false
        }
       ],
-      "label": "Marginal",
-      "why": "Surf at the entry: county sets to 4 ft from 290°; the entry faces the swell, so about 4 ft here.",
+      "label": "Within our thresholds",
+      "why": "Every factor we rate is within our thresholds.",
       "period": "MONDAY",
       "period_fallback": false,
       "evidence": [
        {
-        "kind": "text",
-        "label": "NWS surf zone forecast for the county",
-        "tag": "Rule",
-        "source": "srf_sgx",
-        "text": "Surf 2 to 4 feet; rip current risk Moderate; swell from 290°."
-       },
-       {
-        "kind": "obs",
-        "label": "Buoy 46232 Point Loma South, 3:26 AM",
-        "tag": "Observed",
-        "source": "buoy_46232",
-        "text": "waves 5.6 ft, swell 3.0 ft at 12 s W, wind waves 4.9 ft at 10 s, water 71.2°F"
+        "kind": "series",
+        "label": "CDIP MOP waves at this entry's 10 m line (D0324)",
+        "tag": "Modeled",
+        "source": "mop_D0324",
+        "rows": [
+         {
+          "time": "7 AM",
+          "text": "1.6 ft at 14 s from 253°"
+         },
+         {
+          "time": "10 AM",
+          "text": "1.5 ft at 14 s from 252°"
+         },
+         {
+          "time": "1 PM",
+          "text": "1.5 ft at 14 s from 252°"
+         },
+         {
+          "time": "4 PM",
+          "text": "1.5 ft at 17 s from 268°"
+         },
+         {
+          "time": "7 PM",
+          "text": "1.4 ft at 17 s from 267°"
+         }
+        ]
        }
       ]
      }
@@ -587,9 +727,9 @@
         "key": "surf",
         "label": "Surf at the entry",
         "level": "within",
-        "value": "county sets to 4 ft from 20°; the entry in the swell's lee, so about 1 ft here",
-        "rule": "County sets scaled by how the entry faces the swell (1.0 facing, 0.6 at an angle, 0.35 in the lee); under 2.5 ft within, under 4.5 ft marginal, otherwise outside; long-period swell (13 s+) raises it one level where the entry faces the swell.",
-        "source": "srf_sgx",
+        "value": "CDIP MOP at this entry's 10 m line: 1.3 ft at 15 s from 204°, so sets about 1.7 ft",
+        "rule": "Set height (1.27 x the modeled significant height, the mean of the highest tenth of waves): under 2.5 ft within, under 4.5 ft marginal, otherwise outside.",
+        "source": "mop_OC283",
         "tag": "Modeled",
         "required": true
        },
@@ -628,11 +768,40 @@
       "why": "Every factor we rate is within our thresholds.",
       "period": "TODAY",
       "period_fallback": false,
-      "evidence": []
+      "evidence": [
+       {
+        "kind": "series",
+        "label": "CDIP MOP waves at this entry's 10 m line (OC283)",
+        "tag": "Modeled",
+        "source": "mop_OC283",
+        "rows": [
+         {
+          "time": "7 AM",
+          "text": "1.3 ft at 15 s from 204°"
+         },
+         {
+          "time": "10 AM",
+          "text": "1.2 ft at 15 s from 203°"
+         },
+         {
+          "time": "1 PM",
+          "text": "1.2 ft at 15 s from 203°"
+         },
+         {
+          "time": "4 PM",
+          "text": "1.2 ft at 15 s from 203°"
+         },
+         {
+          "time": "7 PM",
+          "text": "1.2 ft at 15 s from 202°"
+         }
+        ]
+       }
+      ]
      },
      "tomorrow": {
       "level": "within",
-      "exposure": "oblique",
+      "exposure": "into",
       "swell_from_deg": 270.0,
       "factors": [
        {
@@ -659,9 +828,9 @@
         "key": "surf",
         "label": "Surf at the entry",
         "level": "within",
-        "value": "county sets to 2 ft from 270°; the entry takes the swell at an angle, so about 1 ft here",
-        "rule": "County sets scaled by how the entry faces the swell (1.0 facing, 0.6 at an angle, 0.35 in the lee); under 2.5 ft within, under 4.5 ft marginal, otherwise outside; long-period swell (13 s+) raises it one level where the entry faces the swell.",
-        "source": "srf_sgx",
+        "value": "CDIP MOP at this entry's 10 m line: 1.2 ft at 14 s from 202°, so sets about 1.6 ft",
+        "rule": "Set height (1.27 x the modeled significant height, the mean of the highest tenth of waves): under 2.5 ft within, under 4.5 ft marginal, otherwise outside.",
+        "source": "mop_OC283",
         "tag": "Modeled",
         "required": true
        },
@@ -700,7 +869,36 @@
       "why": "Every factor we rate is within our thresholds.",
       "period": "MONDAY",
       "period_fallback": false,
-      "evidence": []
+      "evidence": [
+       {
+        "kind": "series",
+        "label": "CDIP MOP waves at this entry's 10 m line (OC283)",
+        "tag": "Modeled",
+        "source": "mop_OC283",
+        "rows": [
+         {
+          "time": "7 AM",
+          "text": "1.2 ft at 14 s from 202°"
+         },
+         {
+          "time": "10 AM",
+          "text": "1.2 ft at 14 s from 202°"
+         },
+         {
+          "time": "1 PM",
+          "text": "1.2 ft at 14 s from 202°"
+         },
+         {
+          "time": "4 PM",
+          "text": "1.2 ft at 14 s from 202°"
+         },
+         {
+          "time": "7 PM",
+          "text": "1.2 ft at 14 s from 202°"
+         }
+        ]
+       }
+      ]
      }
     }
    }
@@ -869,10 +1067,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46232 Point Loma South, 3:26 AM",
+        "label": "Buoy 46232 Point Loma South, 5:26 AM",
         "tag": "Observed",
         "source": "buoy_46232",
-        "text": "waves 5.6 ft, swell 3.0 ft at 12 s W, wind waves 4.9 ft at 10 s, water 71.2°F"
+        "text": "waves 5.9 ft, swell 3.6 ft at 11 s W, wind waves 4.6 ft at 9 s, water 71.1°F"
        }
       ]
      },
@@ -1014,10 +1212,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46232 Point Loma South, 3:26 AM",
+        "label": "Buoy 46232 Point Loma South, 5:26 AM",
         "tag": "Observed",
         "source": "buoy_46232",
-        "text": "waves 5.6 ft, swell 3.0 ft at 12 s W, wind waves 4.9 ft at 10 s, water 71.2°F"
+        "text": "waves 5.9 ft, swell 3.6 ft at 11 s W, wind waves 4.6 ft at 9 s, water 71.1°F"
        }
       ]
      }
@@ -1196,10 +1394,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46232 Point Loma South, 3:26 AM",
+        "label": "Buoy 46232 Point Loma South, 5:26 AM",
         "tag": "Observed",
         "source": "buoy_46232",
-        "text": "waves 5.6 ft, swell 3.0 ft at 12 s W, wind waves 4.9 ft at 10 s, water 71.2°F"
+        "text": "waves 5.9 ft, swell 3.6 ft at 11 s W, wind waves 4.6 ft at 9 s, water 71.1°F"
        }
       ]
      },
@@ -1349,10 +1547,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46232 Point Loma South, 3:26 AM",
+        "label": "Buoy 46232 Point Loma South, 5:26 AM",
         "tag": "Observed",
         "source": "buoy_46232",
-        "text": "waves 5.6 ft, swell 3.0 ft at 12 s W, wind waves 4.9 ft at 10 s, water 71.2°F"
+        "text": "waves 5.9 ft, swell 3.6 ft at 11 s W, wind waves 4.6 ft at 9 s, water 71.1°F"
        }
       ]
      }
@@ -1524,17 +1722,17 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46258 Mission Bay West, 3:26 AM",
+        "label": "Buoy 46258 Mission Bay West, 5:26 AM",
         "tag": "Observed",
         "source": "buoy_46258",
-        "text": "waves 4.3 ft, swell 2.6 ft at 10 s WNW, wind waves 3.6 ft at 10 s, water 70.7°F"
+        "text": "waves 4.6 ft, swell 2.3 ft at 13 s W, wind waves 3.6 ft at 10 s, water 70.7°F"
        },
        {
         "kind": "obs",
-        "label": "Buoy 46086 San Clemente Basin, 3:30 AM",
+        "label": "Buoy 46086 San Clemente Basin, 5:40 AM",
         "tag": "Observed",
         "source": "buoy_46086",
-        "text": "waves 8.2 ft, swell 7.5 ft at 10 s WNW, wind waves 2.6 ft at 5 s, wind 12 kt from NE, gusts 16"
+        "text": "waves 8.2 ft, swell 7.9 ft at 11 s WNW, wind waves 2.6 ft at 5 s, wind 14 kt from NE, gusts 17"
        }
       ]
      },
@@ -1677,17 +1875,17 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46258 Mission Bay West, 3:26 AM",
+        "label": "Buoy 46258 Mission Bay West, 5:26 AM",
         "tag": "Observed",
         "source": "buoy_46258",
-        "text": "waves 4.3 ft, swell 2.6 ft at 10 s WNW, wind waves 3.6 ft at 10 s, water 70.7°F"
+        "text": "waves 4.6 ft, swell 2.3 ft at 13 s W, wind waves 3.6 ft at 10 s, water 70.7°F"
        },
        {
         "kind": "obs",
-        "label": "Buoy 46086 San Clemente Basin, 3:30 AM",
+        "label": "Buoy 46086 San Clemente Basin, 5:40 AM",
         "tag": "Observed",
         "source": "buoy_46086",
-        "text": "waves 8.2 ft, swell 7.5 ft at 10 s WNW, wind waves 2.6 ft at 5 s, wind 12 kt from NE, gusts 16"
+        "text": "waves 8.2 ft, swell 7.9 ft at 11 s WNW, wind waves 2.6 ft at 5 s, wind 14 kt from NE, gusts 17"
        }
       ]
      }
@@ -1870,10 +2068,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46253 San Pedro South, 3:26 AM",
+        "label": "Buoy 46253 San Pedro South, 5:26 AM",
         "tag": "Observed",
         "source": "buoy_46253",
-        "text": "waves 4.9 ft, swell 2.0 ft at 12 s WSW, wind waves 4.6 ft at 4 s, water 71.4°F"
+        "text": "waves 4.3 ft, swell 2.0 ft at 13 s W, wind waves 3.9 ft at 4 s, water 71.2°F"
        }
       ]
      },
@@ -2015,10 +2213,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46253 San Pedro South, 3:26 AM",
+        "label": "Buoy 46253 San Pedro South, 5:26 AM",
         "tag": "Observed",
         "source": "buoy_46253",
-        "text": "waves 4.9 ft, swell 2.0 ft at 12 s WSW, wind waves 4.6 ft at 4 s, water 71.4°F"
+        "text": "waves 4.3 ft, swell 2.0 ft at 13 s W, wind waves 3.9 ft at 4 s, water 71.2°F"
        }
       ]
      }
@@ -2204,17 +2402,17 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46086 San Clemente Basin, 3:30 AM",
+        "label": "Buoy 46086 San Clemente Basin, 5:40 AM",
         "tag": "Observed",
         "source": "buoy_46086",
-        "text": "waves 8.2 ft, swell 7.5 ft at 10 s WNW, wind waves 2.6 ft at 5 s, wind 12 kt from NE, gusts 16"
+        "text": "waves 8.2 ft, swell 7.9 ft at 11 s WNW, wind waves 2.6 ft at 5 s, wind 14 kt from NE, gusts 17"
        },
        {
         "kind": "obs",
-        "label": "Buoy 46047 Tanner Bank, 3:40 AM",
+        "label": "Buoy 46047 Tanner Bank, 5:40 AM",
         "tag": "Observed",
         "source": "buoy_46047",
-        "text": "waves 9.8 ft, swell 9.5 ft at 8 s WNW, wind waves 1.6 ft at 4 s, wind 6 kt from N, gusts 8, water 64.0°F"
+        "text": "waves 9.2 ft, swell 8.9 ft at 12 s WNW, wind waves 3.0 ft at 6 s, wind 14 kt from NE, gusts 16, water 64.0°F"
        }
       ]
      },
@@ -2364,17 +2562,17 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46086 San Clemente Basin, 3:30 AM",
+        "label": "Buoy 46086 San Clemente Basin, 5:40 AM",
         "tag": "Observed",
         "source": "buoy_46086",
-        "text": "waves 8.2 ft, swell 7.5 ft at 10 s WNW, wind waves 2.6 ft at 5 s, wind 12 kt from NE, gusts 16"
+        "text": "waves 8.2 ft, swell 7.9 ft at 11 s WNW, wind waves 2.6 ft at 5 s, wind 14 kt from NE, gusts 17"
        },
        {
         "kind": "obs",
-        "label": "Buoy 46047 Tanner Bank, 3:40 AM",
+        "label": "Buoy 46047 Tanner Bank, 5:40 AM",
         "tag": "Observed",
         "source": "buoy_46047",
-        "text": "waves 9.8 ft, swell 9.5 ft at 8 s WNW, wind waves 1.6 ft at 4 s, wind 6 kt from N, gusts 8, water 64.0°F"
+        "text": "waves 9.2 ft, swell 8.9 ft at 12 s WNW, wind waves 3.0 ft at 6 s, wind 14 kt from NE, gusts 16, water 64.0°F"
        }
       ]
      }
@@ -2482,10 +2680,10 @@
       },
       {
        "kind": "obs",
-       "label": "Buoy 46232 Point Loma South, 3:26 AM",
+       "label": "Buoy 46232 Point Loma South, 5:26 AM",
        "tag": "Observed",
        "source": "buoy_46232",
-       "text": "waves 5.6 ft, swell 3.0 ft at 12 s W, wind waves 4.9 ft at 10 s, water 71.2°F"
+       "text": "waves 5.9 ft, swell 3.6 ft at 11 s W, wind waves 4.6 ft at 9 s, water 71.1°F"
       }
      ]
     },
@@ -2580,10 +2778,10 @@
       },
       {
        "kind": "obs",
-       "label": "Buoy 46232 Point Loma South, 3:26 AM",
+       "label": "Buoy 46232 Point Loma South, 5:26 AM",
        "tag": "Observed",
        "source": "buoy_46232",
-       "text": "waves 5.6 ft, swell 3.0 ft at 12 s W, wind waves 4.9 ft at 10 s, water 71.2°F"
+       "text": "waves 5.9 ft, swell 3.6 ft at 11 s W, wind waves 4.6 ft at 9 s, water 71.1°F"
       }
      ]
     }
@@ -2633,18 +2831,18 @@
     "id": "46254",
     "name": "Scripps Nearshore (La Jolla)",
     "status": "ok",
-    "observed": "3:26 AM",
-    "age_h": 0.8,
+    "observed": "5:26 AM",
+    "age_h": 0.7,
     "nearshore": true,
     "wave_ft": 2.6,
     "temp_f": 71.1,
     "swell": {
      "ft": 1.3,
-     "s": 11.1,
+     "s": 10.5,
      "dir": "WNW"
     },
     "wind_waves": {
-     "ft": 2.3,
+     "ft": 2.0,
      "s": 9.9,
      "dir": "WNW"
     }
@@ -2653,19 +2851,19 @@
     "id": "46232",
     "name": "Point Loma South",
     "status": "ok",
-    "observed": "3:26 AM",
-    "age_h": 0.8,
+    "observed": "5:26 AM",
+    "age_h": 0.7,
     "nearshore": true,
-    "wave_ft": 5.6,
-    "temp_f": 71.2,
+    "wave_ft": 5.9,
+    "temp_f": 71.1,
     "swell": {
-     "ft": 3.0,
-     "s": 12.5,
+     "ft": 3.6,
+     "s": 11.1,
      "dir": "W"
     },
     "wind_waves": {
-     "ft": 4.9,
-     "s": 9.9,
+     "ft": 4.6,
+     "s": 9.1,
      "dir": "W"
     }
    },
@@ -2673,15 +2871,15 @@
     "id": "46258",
     "name": "Mission Bay West",
     "status": "ok",
-    "observed": "3:26 AM",
-    "age_h": 0.8,
+    "observed": "5:26 AM",
+    "age_h": 0.7,
     "nearshore": true,
-    "wave_ft": 4.3,
+    "wave_ft": 4.6,
     "temp_f": 70.7,
     "swell": {
-     "ft": 2.6,
-     "s": 10.5,
-     "dir": "WNW"
+     "ft": 2.3,
+     "s": 13.3,
+     "dir": "W"
     },
     "wind_waves": {
      "ft": 3.6,
@@ -2693,38 +2891,38 @@
     "id": "46225",
     "name": "Torrey Pines Outer",
     "status": "ok",
-    "observed": "3:26 AM",
-    "age_h": 0.8,
+    "observed": "5:26 AM",
+    "age_h": 0.7,
     "nearshore": true,
-    "wave_ft": 3.6,
-    "temp_f": 71.1,
+    "wave_ft": 3.3,
+    "temp_f": 70.9,
     "swell": {
      "ft": 2.3,
-     "s": 11.8,
+     "s": 12.5,
      "dir": "W"
     },
     "wind_waves": {
-     "ft": 3.0,
-     "s": 9.1,
-     "dir": "WNW"
+     "ft": 2.3,
+     "s": 9.9,
+     "dir": "W"
     }
    },
    {
     "id": "46253",
     "name": "San Pedro South",
     "status": "ok",
-    "observed": "3:26 AM",
-    "age_h": 0.8,
+    "observed": "5:26 AM",
+    "age_h": 0.7,
     "nearshore": true,
-    "wave_ft": 4.9,
-    "temp_f": 71.4,
+    "wave_ft": 4.3,
+    "temp_f": 71.2,
     "swell": {
      "ft": 2.0,
-     "s": 12.5,
-     "dir": "WSW"
+     "s": 13.3,
+     "dir": "W"
     },
     "wind_waves": {
-     "ft": 4.6,
+     "ft": 3.9,
      "s": 4.2,
      "dir": "ENE"
     }
@@ -2733,24 +2931,24 @@
     "id": "46086",
     "name": "San Clemente Basin",
     "status": "ok",
-    "observed": "3:30 AM",
-    "age_h": 0.7,
+    "observed": "5:40 AM",
+    "age_h": 0.5,
     "nearshore": false,
     "wave_ft": 8.2,
     "temp_f": null,
     "swell": {
-     "ft": 7.5,
-     "s": 10.0,
+     "ft": 7.9,
+     "s": 10.8,
      "dir": "WNW"
     },
     "wind_waves": {
      "ft": 2.6,
-     "s": 5.0,
-     "dir": "WNW"
+     "s": 4.8,
+     "dir": "NNE"
     },
     "wind": {
-     "kt": 12,
-     "gust_kt": 16,
+     "kt": 14,
+     "gust_kt": 17,
      "from_deg": 40.0
     }
    },
@@ -2758,38 +2956,38 @@
     "id": "46047",
     "name": "Tanner Bank",
     "status": "ok",
-    "observed": "3:40 AM",
+    "observed": "5:40 AM",
     "age_h": 0.5,
     "nearshore": false,
-    "wave_ft": 9.8,
+    "wave_ft": 9.2,
     "temp_f": 64.0,
     "swell": {
-     "ft": 9.5,
-     "s": 8.3,
+     "ft": 8.9,
+     "s": 12.1,
      "dir": "WNW"
     },
     "wind_waves": {
-     "ft": 1.6,
-     "s": 3.7,
+     "ft": 3.0,
+     "s": 5.6,
      "dir": "NW"
     },
     "wind": {
-     "kt": 6,
-     "gust_kt": 8,
-     "from_deg": 10.0
+     "kt": 14,
+     "gust_kt": 16,
+     "from_deg": 40.0
     }
    }
   ],
   "piers": [
    {
     "name": "Scripps Pier, La Jolla",
-    "temp_f": 70.7,
-    "observed": "4:06 AM"
+    "temp_f": 70.5,
+    "observed": "6:00 AM"
    },
    {
     "name": "San Diego Bay (Broadway Pier)",
-    "temp_f": 66.2,
-    "observed": "4:06 AM"
+    "temp_f": 66.0,
+    "observed": "6:00 AM"
    }
   ],
   "surf": {
@@ -2908,16 +3106,16 @@
    "method": "ShoudiDive water-column heuristic (seasonal mixed layer shoaled by upwelling); not yet checked against an observed profile.",
    "observed": {
     "glider": "sp207",
-    "lat": 33.30725,
-    "lng": -117.623675,
-    "nm_from_sd": 40,
-    "time": "1:51 AM Dec 13",
+    "lat": 33.30915,
+    "lng": -117.63605,
+    "nm_from_sd": 41,
+    "time": "2:49 AM Dec 13",
     "surface_f": 71.2,
-    "thermocline_ft": 299,
+    "thermocline_ft": 285,
     "t30_f": 71.2,
     "t60_f": 71.2,
-    "t100_f": 71.3,
-    "drop_f_per_10ft": 1.3,
+    "t100_f": 71.2,
+    "drop_f_per_10ft": 2.2,
     "url": "https://gliders.ioos.us/erddap/tabledap/sp207-20261123T1915.html",
     "tag": "Observed",
     "note": "A glider profile offshore, not at the kelp: internal tides move the thermocline 15-65 ft within hours at San Diego kelp moorings."
@@ -2985,23 +3183,23 @@
      "site": "La Jolla Cove",
      "depth_ft": 33,
      "buoy": "46254",
-     "u_m_s": 0.35,
-     "u_ft_s": 1.1,
+     "u_m_s": 0.31,
+     "u_ft_s": 1.0,
      "level": "strong"
     },
     {
      "site": "La Jolla Canyon wall",
      "depth_ft": 66,
      "buoy": "46254",
-     "u_m_s": 0.21,
-     "u_ft_s": 0.7,
-     "level": "strong"
+     "u_m_s": 0.18,
+     "u_ft_s": 0.6,
+     "level": "moderate"
     },
     {
      "site": "Point Loma kelp",
      "depth_ft": 49,
      "buoy": "46232",
-     "u_m_s": 0.58,
+     "u_m_s": 0.57,
      "u_ft_s": 1.9,
      "level": "strong"
     },
@@ -3017,7 +3215,7 @@
      "site": "Laguna Beach coves",
      "depth_ft": 33,
      "buoy": "46253",
-     "u_m_s": 0.34,
+     "u_m_s": 0.33,
      "u_ft_s": 1.1,
      "level": "strong"
     }
@@ -3062,7 +3260,7 @@
   "best_bet": {
    "site": "Laguna Beach",
    "level": "within",
-   "text": "Best bet from shore: Laguna Beach (within our thresholds)."
+   "text": "Best bet from shore: Laguna Beach (within our thresholds, with sets around 2 ft at the entry in the CDIP model)."
   },
   "hunting_vis": {
    "level": "within",
@@ -3083,7 +3281,7 @@
    "id": "alerts",
    "label": "NWS active alerts",
    "url": "https://api.weather.gov/alerts/active?zone=CAZ043,CAZ552,PZZ655,PZZ676,PZZ740,PZZ745",
-   "time_utc": "2026-12-13T12:12Z",
+   "time_utc": "2026-12-13T14:10Z",
    "age_h": 0.0,
    "error": null,
    "status": "ok"
@@ -3093,7 +3291,7 @@
    "label": "NWS Coastal Waters Forecast (SGX)",
    "url": "https://api.weather.gov/products/92f8ac22-8d78-4180-bbf8-e4737f6ded35",
    "time_utc": "2026-12-13T09:03Z",
-   "age_h": 3.2,
+   "age_h": 5.1,
    "error": null,
    "status": "ok"
   },
@@ -3102,7 +3300,7 @@
    "label": "NWS Coastal Waters Forecast (LOX)",
    "url": "https://api.weather.gov/products/f0d17604-6a2d-4330-8460-9db3da1faf3b",
    "time_utc": "2026-12-13T10:02Z",
-   "age_h": 2.2,
+   "age_h": 4.1,
    "error": null,
    "status": "ok"
   },
@@ -3111,7 +3309,7 @@
    "label": "NWS Surf Zone Forecast (SGX)",
    "url": "https://api.weather.gov/products/793e9813-997d-4843-9d90-c1a0882395f0",
    "time_utc": "2026-12-13T08:15Z",
-   "age_h": 4.0,
+   "age_h": 5.9,
    "error": null,
    "status": "ok"
   },
@@ -3120,7 +3318,7 @@
    "label": "NHC Offshore Waters Forecast (Mexico, OFFPZ7)",
    "url": "https://www.nhc.noaa.gov/text/MIAOFFPZ7.shtml",
    "time_utc": "2026-12-13T08:18Z",
-   "age_h": 3.9,
+   "age_h": 5.9,
    "error": null,
    "status": "ok"
   },
@@ -3128,8 +3326,8 @@
    "id": "buoy_46254",
    "label": "Buoy 46254 Scripps Nearshore (La Jolla)",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46254",
-   "time_utc": "2026-12-13T11:26Z",
-   "age_h": 0.8,
+   "time_utc": "2026-12-13T13:26Z",
+   "age_h": 0.7,
    "error": null,
    "status": "ok"
   },
@@ -3137,8 +3335,8 @@
    "id": "buoy_46232",
    "label": "Buoy 46232 Point Loma South",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46232",
-   "time_utc": "2026-12-13T11:26Z",
-   "age_h": 0.8,
+   "time_utc": "2026-12-13T13:26Z",
+   "age_h": 0.7,
    "error": null,
    "status": "ok"
   },
@@ -3146,8 +3344,8 @@
    "id": "buoy_46258",
    "label": "Buoy 46258 Mission Bay West",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46258",
-   "time_utc": "2026-12-13T11:26Z",
-   "age_h": 0.8,
+   "time_utc": "2026-12-13T13:26Z",
+   "age_h": 0.7,
    "error": null,
    "status": "ok"
   },
@@ -3155,8 +3353,8 @@
    "id": "buoy_46225",
    "label": "Buoy 46225 Torrey Pines Outer",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46225",
-   "time_utc": "2026-12-13T11:26Z",
-   "age_h": 0.8,
+   "time_utc": "2026-12-13T13:26Z",
+   "age_h": 0.7,
    "error": null,
    "status": "ok"
   },
@@ -3164,8 +3362,8 @@
    "id": "buoy_46253",
    "label": "Buoy 46253 San Pedro South",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46253",
-   "time_utc": "2026-12-13T11:26Z",
-   "age_h": 0.8,
+   "time_utc": "2026-12-13T13:26Z",
+   "age_h": 0.7,
    "error": null,
    "status": "ok"
   },
@@ -3173,8 +3371,8 @@
    "id": "buoy_46086",
    "label": "Buoy 46086 San Clemente Basin",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46086",
-   "time_utc": "2026-12-13T11:30Z",
-   "age_h": 0.7,
+   "time_utc": "2026-12-13T13:40Z",
+   "age_h": 0.5,
    "error": null,
    "status": "ok"
   },
@@ -3182,7 +3380,7 @@
    "id": "buoy_46047",
    "label": "Buoy 46047 Tanner Bank",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46047",
-   "time_utc": "2026-12-13T11:40Z",
+   "time_utc": "2026-12-13T13:40Z",
    "age_h": 0.5,
    "error": null,
    "status": "ok"
@@ -3191,8 +3389,8 @@
    "id": "coops_9410230",
    "label": "NOAA CO-OPS Scripps Pier, La Jolla",
    "url": "https://tidesandcurrents.noaa.gov/stationhome.html?id=9410230",
-   "time_utc": "2026-12-13T12:06Z",
-   "age_h": 0.1,
+   "time_utc": "2026-12-13T14:00Z",
+   "age_h": 0.2,
    "error": null,
    "status": "ok"
   },
@@ -3200,8 +3398,8 @@
    "id": "coops_9410170",
    "label": "NOAA CO-OPS San Diego Bay (Broadway Pier)",
    "url": "https://tidesandcurrents.noaa.gov/stationhome.html?id=9410170",
-   "time_utc": "2026-12-13T12:06Z",
-   "age_h": 0.1,
+   "time_utc": "2026-12-13T14:00Z",
+   "age_h": 0.2,
    "error": null,
    "status": "ok"
   },
@@ -3209,7 +3407,7 @@
    "id": "rain",
    "label": "Rain gauge, San Diego airport (KSAN) (IEM daily climate)",
    "url": "https://mesonet.agron.iastate.edu/sites/site.php?station=SAN&network=CA_ASOS",
-   "time_utc": "2026-12-13T12:12Z",
+   "time_utc": "2026-12-13T14:10Z",
    "age_h": 0.0,
    "error": null,
    "status": "ok"
@@ -3219,7 +3417,7 @@
    "label": "NOAA CPC ENSO diagnostic discussion",
    "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml",
    "time_utc": "2026-12-10T00:00Z",
-   "age_h": 84.2,
+   "age_h": 86.2,
    "error": null,
    "status": "ok"
   },
@@ -3228,7 +3426,7 @@
    "label": "ShoudiDive layer manifest",
    "url": "/data/manifest.json",
    "time_utc": "2026-12-13T06:16Z",
-   "age_h": 5.9,
+   "age_h": 7.9,
    "error": null,
    "status": "ok"
   },
@@ -3237,7 +3435,7 @@
    "label": "NOAA CO-OPS tide predictions (ShoudiDive tides.json)",
    "url": "/data/tides.json",
    "time_utc": "2026-12-13T06:17Z",
-   "age_h": 5.9,
+   "age_h": 7.9,
    "error": null,
    "status": "ok"
   },
@@ -3246,7 +3444,7 @@
    "label": "ShoudiDive water-column heuristic",
    "url": "/data/viz_column_spots.json",
    "time_utc": "2026-12-13T06:19Z",
-   "age_h": 5.9,
+   "age_h": 7.8,
    "error": null,
    "status": "ok"
   },
@@ -3255,52 +3453,52 @@
    "label": "Dive-shop condition posts (ShoudiDive ground-truth ingest)",
    "url": "/pipeline/validation/data/observations.jsonl",
    "time_utc": "2026-12-13T00:52Z",
-   "age_h": 11.3,
+   "age_h": 13.3,
    "error": null,
    "status": "ok"
   },
   {
    "id": "mop_D0482",
    "label": "CDIP MOP nearshore wave model, point D0482",
-   "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/model/MOP_alongshore/D0482_forecast.nc",
-   "time_utc": null,
-   "age_h": null,
-   "error": "RuntimeError: HTTP 403",
-   "status": "missing"
+   "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/model/MOP_alongshore/D0482_forecast.nc.html",
+   "time_utc": "2026-12-13T13:04Z",
+   "age_h": 1.1,
+   "error": null,
+   "status": "ok"
   },
   {
    "id": "mop_D0500",
    "label": "CDIP MOP nearshore wave model, point D0500",
-   "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/model/MOP_alongshore/D0500_forecast.nc",
-   "time_utc": null,
-   "age_h": null,
-   "error": "RuntimeError: HTTP 403",
-   "status": "missing"
+   "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/model/MOP_alongshore/D0500_forecast.nc.html",
+   "time_utc": "2026-12-13T13:05Z",
+   "age_h": 1.1,
+   "error": null,
+   "status": "ok"
   },
   {
    "id": "mop_D0324",
    "label": "CDIP MOP nearshore wave model, point D0324",
-   "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/model/MOP_alongshore/D0324_forecast.nc",
-   "time_utc": null,
-   "age_h": null,
-   "error": "RuntimeError: HTTP 403",
-   "status": "missing"
+   "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/model/MOP_alongshore/D0324_forecast.nc.html",
+   "time_utc": "2026-12-13T13:04Z",
+   "age_h": 1.1,
+   "error": null,
+   "status": "ok"
   },
   {
    "id": "mop_OC283",
    "label": "CDIP MOP nearshore wave model, point OC283",
-   "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/model/MOP_alongshore/OC283_forecast.nc",
-   "time_utc": null,
-   "age_h": null,
-   "error": "RuntimeError: HTTP 403",
-   "status": "missing"
+   "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/model/MOP_alongshore/OC283_forecast.nc.html",
+   "time_utc": "2026-12-13T13:09Z",
+   "age_h": 1.0,
+   "error": null,
+   "status": "ok"
   },
   {
    "id": "glider",
    "label": "Spray glider temperature profile (Scripps CUGN via IOOS Glider DAC)",
    "url": "https://gliders.ioos.us/erddap/tabledap/sp207-20261123T1915.html",
-   "time_utc": "2026-12-13T09:51Z",
-   "age_h": 2.4,
+   "time_utc": "2026-12-13T10:49Z",
+   "age_h": 3.3,
    "error": null,
    "status": "ok"
   },
@@ -3308,7 +3506,7 @@
    "id": "fleet_now",
    "label": "Fleet Tracks live AIS positions (fleet-live branch)",
    "url": "https://shouldidive.com/fleet/#view=live",
-   "time_utc": "2026-12-13T11:58Z",
+   "time_utc": "2026-12-13T13:57Z",
    "age_h": 0.2,
    "error": null,
    "status": "ok"
@@ -3318,7 +3516,7 @@
    "label": "Buoy 46254 Scripps Nearshore (La Jolla), last 45 days",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46254",
    "time_utc": "2026-12-13T00:00Z",
-   "age_h": 12.2,
+   "age_h": 14.2,
    "error": null,
    "status": "ok"
   },
@@ -3327,7 +3525,7 @@
    "label": "Buoy 46232 Point Loma South, last 45 days",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46232",
    "time_utc": "2026-12-13T00:00Z",
-   "age_h": 12.2,
+   "age_h": 14.2,
    "error": null,
    "status": "ok"
   },
@@ -3336,7 +3534,7 @@
    "label": "Buoy 46086 San Clemente Basin, last 45 days",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46086",
    "time_utc": "2026-12-13T00:00Z",
-   "age_h": 12.2,
+   "age_h": 14.2,
    "error": null,
    "status": "ok"
   },
@@ -3345,7 +3543,7 @@
    "label": "Buoy 46047 Tanner Bank, last 45 days",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46047",
    "time_utc": "2026-12-13T00:00Z",
-   "age_h": 12.2,
+   "age_h": 14.2,
    "error": null,
    "status": "ok"
   },
@@ -3354,7 +3552,7 @@
    "label": "Buoy 46253 San Pedro South, last 45 days",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46253",
    "time_utc": "2026-12-13T00:00Z",
-   "age_h": 12.2,
+   "age_h": 14.2,
    "error": null,
    "status": "ok"
   },
@@ -3363,7 +3561,7 @@
    "label": "Spray glider profiles, one a day for 10 days",
    "url": "https://gliders.ioos.us/erddap/",
    "time_utc": "2026-12-13T00:00Z",
-   "age_h": 12.2,
+   "age_h": 14.2,
    "error": null,
    "status": "ok"
   },
@@ -3372,7 +3570,7 @@
    "label": "NOAA CPC weekly Nino-3.4 anomaly (OISST, 1991-2020 base)",
    "url": "https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for",
    "time_utc": "2026-12-02T00:00Z",
-   "age_h": 276.2,
+   "age_h": 278.2,
    "error": null,
    "status": "ok"
   },
@@ -3380,7 +3578,7 @@
    "id": "season_curves",
    "label": "NDBC buoy history: this year, last year and the 10 years before",
    "url": "https://www.ndbc.noaa.gov/historical_data.shtml",
-   "time_utc": "2026-12-13T12:12Z",
+   "time_utc": "2026-12-13T14:10Z",
    "age_h": 0.0,
    "error": null,
    "status": "ok"
@@ -3389,7 +3587,7 @@
    "id": "field_reports",
    "label": "Field reports sent in from the water (approved)",
    "url": null,
-   "time_utc": "2026-12-13T12:12Z",
+   "time_utc": "2026-12-13T14:10Z",
    "age_h": 0.0,
    "error": null,
    "status": "ok"
@@ -3399,7 +3597,7 @@
    "label": "Dana Wharf fish counts",
    "url": "https://danawharf.com/fish-counts/",
    "time_utc": "2026-12-12T23:00Z",
-   "age_h": 13.2,
+   "age_h": 15.2,
    "error": null,
    "status": "ok"
   },
@@ -3408,7 +3606,7 @@
    "label": "Davey's Locker fish counts",
    "url": "https://daveyslocker.com/fish-count/",
    "time_utc": "2026-12-12T23:00Z",
-   "age_h": 13.2,
+   "age_h": 15.2,
    "error": null,
    "status": "ok"
   },
@@ -3416,8 +3614,8 @@
    "id": "bait_barges",
    "label": "Everingham Bros bait report (San Diego Bay, Mission Bay, Dana Point)",
    "url": "https://baitbarge.com/bait-report",
-   "time_utc": "2026-12-12T16:45Z",
-   "age_h": 19.5,
+   "time_utc": "2026-12-13T13:40Z",
+   "age_h": 0.5,
    "error": null,
    "status": "ok"
   },
@@ -3425,8 +3623,8 @@
    "id": "model_frames",
    "label": "ShoudiDive hourly wind frames (HRRR/GFS/ECMWF blend)",
    "url": "/",
-   "time_utc": "2026-12-13T11:21Z",
-   "age_h": 0.9,
+   "time_utc": "2026-12-13T13:21Z",
+   "age_h": 0.8,
    "error": null,
    "status": "ok"
   },
@@ -3435,7 +3633,7 @@
    "label": "ShoudiDive hourly wave frames (NOAA WaveWatch III)",
    "url": "/",
    "time_utc": "2026-12-13T06:20Z",
-   "age_h": 5.9,
+   "age_h": 7.8,
    "error": null,
    "status": "ok"
   }
@@ -4197,7 +4395,7 @@
   },
   "fleet_now": {
    "at_sea": [],
-   "fresh": "2026-12-13T11:58:34Z",
+   "fresh": "2026-12-13T13:57:43Z",
    "max_age_h": 3.0
   },
   "inshore": [
@@ -4219,7 +4417,7 @@
     "drivers": "Spawning Mar-Jul (peak May); tagged fish spent half their time at 55-61°F, tracking the thermocline.",
     "look": "Kelp near squid grounds, at dusk; near the surface Apr-Oct, deeper Dec-Feb.",
     "evidence": "Thermal niche from one tagging study (Aalbers & Sepulveda 2015).",
-    "today": "Surface water is 71°F, above the 55-61°F the tagged fish used; offshore, the nearest glider puts the thermocline about 299 ft down, and the cooler water they favored sits below it."
+    "today": "Surface water is 71°F, above the 55-61°F the tagged fish used; offshore, the nearest glider puts the thermocline about 285 ft down, and the cooler water they favored sits below it."
    },
    {
     "key": "calico",
@@ -4273,9 +4471,9 @@
   "counts_note": "No dock counts: the network that publishes SoCal landing counts now forbids automated collection and republishing without a license."
  },
  "bottom_line": [
-  "Shore diving today: outside our thresholds at La Jolla Cove, La Jolla Shores, and Point Loma and Sunset Cliffs; within our thresholds at Laguna Beach. The San Diego County surf forecast is 3 to 5 feet from 290°, with a high rip current risk.",
+  "Shore diving today: outside our thresholds at La Jolla Cove; marginal at La Jolla Shores and Point Loma and Sunset Cliffs; within our thresholds at Laguna Beach. The San Diego County surf forecast is 3 to 5 feet from 290°, with a high rip current risk.",
   "By boat today: outside our thresholds for the Coronados, the offshore banks, Catalina and the San Pedro Channel, and the outer islands; marginal for San Diego inshore.",
-  "Nearshore buoys read 71°F as of 3:26 AM; the latest satellite temperature map is from Dec 10."
+  "Nearshore buoys read 71°F as of 5:26 AM; the latest satellite temperature map is from Dec 10."
  ],
  "views": {
   "fishing": [
@@ -4284,14 +4482,14 @@
    "Season and water both match today for bluefin tuna. That says the water is right, not that fish are there."
   ],
   "diving": [
-   "Shore diving today: outside our thresholds at La Jolla Cove, La Jolla Shores, and Point Loma and Sunset Cliffs; within our thresholds at Laguna Beach. The San Diego County surf forecast is 3 to 5 feet from 290°, with a high rip current risk.",
-   "Best bet from shore: Laguna Beach (within our thresholds). Just Get Wet (La Jolla dive shop) reported 5-15 ft at Coronado Islands on Dec 10.",
-   "Suit: 3-5 mm for most divers, sized for 71°F at 60 ft in the nearest glider profile. Kelp-bed bottoms can run colder when internal tides push cold water in. A glider 40 nm from San Diego measured 71°F at the surface and 71°F at 100 ft, with the sharpest drop near 299 ft (1:51 AM Dec 13)."
+   "Shore diving today: outside our thresholds at La Jolla Cove; marginal at La Jolla Shores and Point Loma and Sunset Cliffs; within our thresholds at Laguna Beach. The San Diego County surf forecast is 3 to 5 feet from 290°, with a high rip current risk.",
+   "Best bet from shore: Laguna Beach (within our thresholds, with sets around 2 ft at the entry in the CDIP model). Just Get Wet (La Jolla dive shop) reported 5-15 ft at Coronado Islands on Dec 10.",
+   "Suit: 3-5 mm for most divers, sized for 71°F at 60 ft in the nearest glider profile. Kelp-bed bottoms can run colder when internal tides push cold water in. A glider 41 nm from San Diego measured 71°F at the surface and 71°F at 100 ft, with the sharpest drop near 285 ft (2:49 AM Dec 13)."
   ],
   "spearfishing": [
-   "Entries today: outside our thresholds at La Jolla Cove, La Jolla Shores, and Point Loma and Sunset Cliffs; within our thresholds at Laguna Beach. The San Diego County surf forecast is 3 to 5 feet from 290°, with a high rip current risk.",
+   "Entries today: outside our thresholds at La Jolla Cove; marginal at La Jolla Shores and Point Loma and Sunset Cliffs; within our thresholds at Laguna Beach. The San Diego County surf forecast is 3 to 5 feet from 290°, with a high rip current risk.",
    "Just Get Wet (La Jolla dive shop) reported 5-15 ft at Coronado Islands on Dec 10: enough to hunt pelagics (15 ft or more).",
-   "A glider 40 nm from San Diego measured 71°F at the surface and 71°F at 100 ft, with the sharpest drop near 299 ft (1:51 AM Dec 13). White seabass: Surface water is 71°F, above the 55-61°F the tagged fish used; offshore, the nearest glider puts the thermocline about 299 ft down, and the cooler water they favored sits below it. Open now: spiny lobster (by hand only)."
+   "A glider 41 nm from San Diego measured 71°F at the surface and 71°F at 100 ft, with the sharpest drop near 285 ft (2:49 AM Dec 13). White seabass: Surface water is 71°F, above the 55-61°F the tagged fish used; offshore, the nearest glider puts the thermocline about 285 ft down, and the cooler water they favored sits below it. Open now: spiny lobster (by hand only)."
   ]
  },
  "season_curves": {
@@ -11567,7 +11765,7 @@
      {
       "date": "2026-12-13",
       "temp_f": 71.2,
-      "wave_ft": 3.0,
+      "wave_ft": 2.9,
       "wave_max_ft": 3.3,
       "period_s": 11
      }
@@ -12614,11 +12812,11 @@
      {
       "date": "2026-12-13",
       "temp_f": 64.3,
-      "wave_ft": 11.5,
+      "wave_ft": 11.2,
       "wave_max_ft": 13.1,
       "period_s": 11,
       "wind_max_kt": 25,
-      "wind_mean_kt": 16
+      "wind_mean_kt": 15
      }
     ]
    },
@@ -12937,7 +13135,7 @@
      {
       "date": "2026-12-13",
       "temp_f": 71.5,
-      "wave_ft": 3.9,
+      "wave_ft": 4.0,
       "wave_max_ft": 4.9,
       "period_s": 11
      }
@@ -14141,15 +14339,15 @@
   "wind_now": [
    {
     "name": "San Clemente Basin",
-    "kt": 12,
-    "gust_kt": 16,
-    "observed": "3:30 AM"
+    "kt": 14,
+    "gust_kt": 17,
+    "observed": "5:40 AM"
    },
    {
     "name": "Tanner Bank",
-    "kt": 6,
-    "gust_kt": 8,
-    "observed": "3:40 AM"
+    "kt": 14,
+    "gust_kt": 16,
+    "observed": "5:40 AM"
    }
   ]
  },
@@ -14161,7 +14359,40 @@
    "buoy": "46254",
    "lat": 32.8505,
    "lng": -117.2726,
-   "surf": [],
+   "surf": [
+    {
+     "date": "2026-12-13",
+     "label": "Sun",
+     "hs_ft": 2.1,
+     "sets_ft": 2.7,
+     "tp_s": 12,
+     "dp_deg": 327
+    },
+    {
+     "date": "2026-12-14",
+     "label": "Mon",
+     "hs_ft": 1.5,
+     "sets_ft": 1.9,
+     "tp_s": 20,
+     "dp_deg": 334
+    },
+    {
+     "date": "2026-12-15",
+     "label": "Tue",
+     "hs_ft": 1.4,
+     "sets_ft": 1.8,
+     "tp_s": 17,
+     "dp_deg": 334
+    },
+    {
+     "date": "2026-12-16",
+     "label": "Wed",
+     "hs_ft": 1.8,
+     "sets_ft": 2.3,
+     "tp_s": 14,
+     "dp_deg": 331
+    }
+   ],
    "vis": [
     {
      "source": "dive-shop-justgetwet",
@@ -14353,8 +14584,8 @@
     "site": "La Jolla Cove",
     "depth_ft": 33,
     "buoy": "46254",
-    "u_m_s": 0.35,
-    "u_ft_s": 1.1,
+    "u_m_s": 0.31,
+    "u_ft_s": 1.0,
     "level": "strong"
    },
    "vis_pred": {
@@ -14373,7 +14604,40 @@
    "buoy": "46254",
    "lat": 32.8575,
    "lng": -117.257,
-   "surf": [],
+   "surf": [
+    {
+     "date": "2026-12-13",
+     "label": "Sun",
+     "hs_ft": 1.4,
+     "sets_ft": 1.8,
+     "tp_s": 11,
+     "dp_deg": 272
+    },
+    {
+     "date": "2026-12-14",
+     "label": "Mon",
+     "hs_ft": 0.7,
+     "sets_ft": 0.8,
+     "tp_s": 11,
+     "dp_deg": 271
+    },
+    {
+     "date": "2026-12-15",
+     "label": "Tue",
+     "hs_ft": 0.6,
+     "sets_ft": 0.8,
+     "tp_s": 8,
+     "dp_deg": 274
+    },
+    {
+     "date": "2026-12-16",
+     "label": "Wed",
+     "hs_ft": 0.6,
+     "sets_ft": 0.8,
+     "tp_s": 8,
+     "dp_deg": 273
+    }
+   ],
    "vis": [
     {
      "source": "dive-shop-justgetwet",
@@ -14565,8 +14829,8 @@
     "site": "La Jolla Cove",
     "depth_ft": 33,
     "buoy": "46254",
-    "u_m_s": 0.35,
-    "u_ft_s": 1.1,
+    "u_m_s": 0.31,
+    "u_ft_s": 1.0,
     "level": "strong"
    },
    "vis_pred": {
@@ -14585,7 +14849,40 @@
    "buoy": "46232",
    "lat": 32.725,
    "lng": -117.256,
-   "surf": [],
+   "surf": [
+    {
+     "date": "2026-12-13",
+     "label": "Sun",
+     "hs_ft": 2.6,
+     "sets_ft": 3.3,
+     "tp_s": 12,
+     "dp_deg": 275
+    },
+    {
+     "date": "2026-12-14",
+     "label": "Mon",
+     "hs_ft": 1.6,
+     "sets_ft": 2.0,
+     "tp_s": 14,
+     "dp_deg": 253
+    },
+    {
+     "date": "2026-12-15",
+     "label": "Tue",
+     "hs_ft": 1.5,
+     "sets_ft": 1.9,
+     "tp_s": 17,
+     "dp_deg": 260
+    },
+    {
+     "date": "2026-12-16",
+     "label": "Wed",
+     "hs_ft": 2.0,
+     "sets_ft": 2.6,
+     "tp_s": 14,
+     "dp_deg": 270
+    }
+   ],
    "vis": [],
    "vis_source": null,
    "temp_series": [
@@ -14678,7 +14975,7 @@
     "site": "Point Loma kelp",
     "depth_ft": 49,
     "buoy": "46232",
-    "u_m_s": 0.58,
+    "u_m_s": 0.57,
     "u_ft_s": 1.9,
     "level": "strong"
    },
@@ -14698,7 +14995,40 @@
    "buoy": "46253",
    "lat": 33.5445,
    "lng": -117.7993,
-   "surf": [],
+   "surf": [
+    {
+     "date": "2026-12-13",
+     "label": "Sun",
+     "hs_ft": 1.3,
+     "sets_ft": 1.7,
+     "tp_s": 15,
+     "dp_deg": 204
+    },
+    {
+     "date": "2026-12-14",
+     "label": "Mon",
+     "hs_ft": 1.2,
+     "sets_ft": 1.6,
+     "tp_s": 14,
+     "dp_deg": 202
+    },
+    {
+     "date": "2026-12-15",
+     "label": "Tue",
+     "hs_ft": 1.2,
+     "sets_ft": 1.6,
+     "tp_s": 18,
+     "dp_deg": 206
+    },
+    {
+     "date": "2026-12-16",
+     "label": "Wed",
+     "hs_ft": 1.5,
+     "sets_ft": 2.0,
+     "tp_s": 17,
+     "dp_deg": 204
+    }
+   ],
    "vis": [],
    "vis_source": null,
    "temp_series": [
@@ -14791,7 +15121,7 @@
     "site": "Laguna Beach coves",
     "depth_ft": 33,
     "buoy": "46253",
-    "u_m_s": 0.34,
+    "u_m_s": 0.33,
     "u_ft_s": 1.1,
     "level": "strong"
    },
@@ -14818,12 +15148,13 @@
    },
    {
     "barge": "Mission Bay",
-    "serving": [],
-    "notes": [
-     "No bait available at the moment",
-     "Monitor for updates"
+    "serving": [
+     "5-7 inch Sardine"
     ],
-    "as_of": "2026-12-12T08:16"
+    "notes": [
+     "1/2 scoop max purchase"
+    ],
+    "as_of": "2026-12-13T05:40"
    },
    {
     "barge": "Dana Point",
@@ -17655,8 +17986,9 @@
    "Predicted visibility today: La Jolla Cove about 10 ft (6-16); La Jolla Shores about 10 ft (6-16); Point Loma and Sunset Cliffs about 10 ft (6-17); Laguna Beach about 16 ft (8-27). Our model's number, scaled to where recent shop reports landed: La Jolla x0.53 from 31 reports; Laguna Beach x0.49 from 2 reports (too few, all-area ratio).",
    "Just Get Wet (La Jolla) visibility posts: 5-15 ft on Dec 10, against 0-10 ft on Dec 4.",
    "Water at the La Jolla nearshore buoy: 71.2°F, -0.6°F over a week and -2.8°F since Oct 30.",
+   "Set height at the entries (CDIP model): La Jolla Cove Sun 3 ft, Mon 2 ft, Tue 2 ft; La Jolla Shores Sun 2 ft, Mon under 1 ft, Tue under 1 ft; Point Loma and Sunset Cliffs Sun 3 ft, Mon 2 ft, Tue 2 ft.",
    "Offshore water column (Spray gliders, nearest each day): the warm top layer reached 279 ft on Dec 13, against 253 ft on Dec 4; 71.2°F at 60 ft.",
-   "White seabass: Surface water is 71°F, above the 55-61°F the tagged fish used; offshore, the nearest glider puts the thermocline about 299 ft down, and the cooler water they favored sits below it.",
+   "White seabass: Surface water is 71°F, above the 55-61°F the tagged fish used; offshore, the nearest glider puts the thermocline about 285 ft down, and the cooler water they favored sits below it.",
    "Yellowtail (islands and kelp): Surface water is 71°F; San Diego catch rates have fallen above 69°F in fleet data.",
    "NWS: Small Craft Advisory (western Santa Barbara Channel and outer waters to San Clemente Island) until 3:00 PM Dec 13; Gale Warning (LA inner waters and Catalina) until 3:00 PM Dec 13."
   ]
