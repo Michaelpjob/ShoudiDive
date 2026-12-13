@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T11:21:09Z",
+  "generated_at": "2026-12-13T12:28:24Z",
   "tz": "America/Los_Angeles",
   "anchor_date": "2026-12-13",
   "hrrr_cycle": "2026-12-13T06:00:00Z",
@@ -206,6 +206,21 @@
           "sources": [
             "hrrr"
           ]
+        },
+        {
+          "day": 1,
+          "bucket": "evening",
+          "hours": [
+            19
+          ],
+          "mean_kt": 16.0,
+          "min_kt": 16.0,
+          "max_kt": 16.0,
+          "mean_dir_deg": 359.0,
+          "uv_url": "/data/wind/buckets/d1_evening_uv.png",
+          "sources": [
+            "hrrr"
+          ]
         }
       ],
       "hourly_url_template": "/data/wind/hourly/d1_h{HH}_uv.png"
@@ -225,7 +240,23 @@
       "label": "+3",
       "weekday": "Wednesday",
       "confidence": "medium",
-      "buckets": [],
+      "buckets": [
+        {
+          "day": 3,
+          "bucket": "predawn",
+          "hours": [
+            4
+          ],
+          "mean_kt": 11.5,
+          "min_kt": 11.5,
+          "max_kt": 11.5,
+          "mean_dir_deg": 327.0,
+          "uv_url": "/data/wind/buckets/d3_predawn_uv.png",
+          "sources": [
+            "gfs"
+          ]
+        }
+      ],
       "hourly_url_template": "/data/wind/hourly/d3_h{HH}_uv.png"
     },
     {
@@ -257,9 +288,9 @@
     }
   ],
   "best_window": {
-    "day": 1,
-    "bucket": "midday",
-    "mean_kt": 12.6
+    "day": 3,
+    "bucket": "predawn",
+    "mean_kt": 11.5
   },
   "speed_range": [
     0.0,
