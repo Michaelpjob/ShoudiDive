@@ -2,8 +2,8 @@
  "schema": "shoudidive.report/v2",
  "date": "2026-12-13",
  "date_label": "Sunday, December 13, 2026",
- "generated_utc": "2026-12-14T02:14Z",
- "generated_local": "6:14 PM PST",
+ "generated_utc": "2026-12-14T04:12Z",
+ "generated_local": "8:12 PM PST",
  "days": [
   {
    "key": "today",
@@ -55,9 +55,9 @@
         "key": "surf",
         "label": "Surf at the entry",
         "level": "within",
-        "value": "CDIP MOP at this entry's 10 m line: 1.7 ft at 12 s from 327°, so sets about 2.2 ft",
-        "rule": "Set height (1.27 x the modeled significant height, the mean of the highest tenth of waves): under 2.5 ft within, under 4.5 ft marginal, otherwise outside.",
-        "source": "mop_D0482",
+        "value": "county sets to 4 ft from 290°; the entry takes the swell at an angle, so about 2 ft here",
+        "rule": "County sets scaled by how the entry faces the swell (1.0 facing, 0.6 at an angle, 0.35 in the lee); under 2.5 ft within, under 4.5 ft marginal, otherwise outside; long-period swell (13 s+) raises it one level where the entry faces the swell.",
+        "source": "srf_sgx",
         "tag": "Modeled",
         "required": true
        },
@@ -98,18 +98,6 @@
       "period_fallback": false,
       "evidence": [
        {
-        "kind": "series",
-        "label": "CDIP MOP waves at this entry's 10 m line (D0482)",
-        "tag": "Modeled",
-        "source": "mop_D0482",
-        "rows": [
-         {
-          "time": "7 PM",
-          "text": "1.7 ft at 12 s from 327°"
-         }
-        ]
-       },
-       {
         "kind": "text",
         "label": "NWS surf zone forecast for the county",
         "tag": "Rule",
@@ -118,10 +106,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 5:26 PM",
+        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 7:26 PM",
         "tag": "Observed",
         "source": "buoy_46254",
-        "text": "waves 2.0 ft, swell 1.0 ft at 12 s WNW, wind waves 2.0 ft at 9 s, water 71.1°F"
+        "text": "waves 2.3 ft, swell 1.3 ft at 12 s WNW, wind waves 2.0 ft at 10 s, water 71.1°F"
        }
       ]
      },
@@ -233,10 +221,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 5:26 PM",
+        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 7:26 PM",
         "tag": "Observed",
         "source": "buoy_46254",
-        "text": "waves 2.0 ft, swell 1.0 ft at 12 s WNW, wind waves 2.0 ft at 9 s, water 71.1°F"
+        "text": "waves 2.3 ft, swell 1.3 ft at 12 s WNW, wind waves 2.0 ft at 10 s, water 71.1°F"
        }
       ]
      }
@@ -251,8 +239,8 @@
     "depth_m": 12,
     "days": {
      "today": {
-      "level": "within",
-      "exposure": "lee",
+      "level": "marginal",
+      "exposure": "into",
       "swell_from_deg": 290,
       "factors": [
        {
@@ -268,8 +256,8 @@
        {
         "key": "rip",
         "label": "Rip current risk",
-        "level": "within",
-        "value": "Moderate (county forecast); lowered one level because the entry is in the swell's lee",
+        "level": "marginal",
+        "value": "Moderate (county forecast)",
         "rule": "Low is within, moderate marginal, high outside (NWS Surf Zone Forecast).",
         "source": "srf_sgx",
         "tag": "Rule",
@@ -278,10 +266,10 @@
        {
         "key": "surf",
         "label": "Surf at the entry",
-        "level": "within",
-        "value": "CDIP MOP at this entry's 10 m line: 1.0 ft at 11 s from 271°, so sets about 1.2 ft",
-        "rule": "Set height (1.27 x the modeled significant height, the mean of the highest tenth of waves): under 2.5 ft within, under 4.5 ft marginal, otherwise outside.",
-        "source": "mop_D0500",
+        "level": "marginal",
+        "value": "county sets to 4 ft from 290°; the entry faces the swell, so about 4 ft here",
+        "rule": "County sets scaled by how the entry faces the swell (1.0 facing, 0.6 at an angle, 0.35 in the lee); under 2.5 ft within, under 4.5 ft marginal, otherwise outside; long-period swell (13 s+) raises it one level where the entry faces the swell.",
+        "source": "srf_sgx",
         "tag": "Modeled",
         "required": true
        },
@@ -316,22 +304,24 @@
         "required": false
        }
       ],
-      "label": "Within our thresholds",
-      "why": "Every factor we rate is within our thresholds.",
+      "label": "Marginal",
+      "why": "Rip current risk: Moderate (county forecast). Surf at the entry: county sets to 4 ft from 290°; the entry faces the swell, so about 4 ft here.",
       "period": "THIS AFTERNOON THROUGH MONDAY",
       "period_fallback": false,
       "evidence": [
        {
-        "kind": "series",
-        "label": "CDIP MOP waves at this entry's 10 m line (D0500)",
-        "tag": "Modeled",
-        "source": "mop_D0500",
-        "rows": [
-         {
-          "time": "7 PM",
-          "text": "1.0 ft at 11 s from 271°"
-         }
-        ]
+        "kind": "text",
+        "label": "NWS surf zone forecast for the county",
+        "tag": "Rule",
+        "source": "srf_sgx",
+        "text": "Surf 2 to 4 feet; rip current risk Moderate; swell from 290°."
+       },
+       {
+        "kind": "obs",
+        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 7:26 PM",
+        "tag": "Observed",
+        "source": "buoy_46254",
+        "text": "waves 2.3 ft, swell 1.3 ft at 12 s WNW, wind waves 2.0 ft at 10 s, water 71.1°F"
        }
       ]
      },
@@ -465,9 +455,9 @@
         "key": "surf",
         "label": "Surf at the entry",
         "level": "marginal",
-        "value": "CDIP MOP at this entry's 10 m line: 2.0 ft at 12 s from 274°, so sets about 2.6 ft",
-        "rule": "Set height (1.27 x the modeled significant height, the mean of the highest tenth of waves): under 2.5 ft within, under 4.5 ft marginal, otherwise outside.",
-        "source": "mop_D0324",
+        "value": "county sets to 4 ft from 290°; the entry faces the swell, so about 4 ft here",
+        "rule": "County sets scaled by how the entry faces the swell (1.0 facing, 0.6 at an angle, 0.35 in the lee); under 2.5 ft within, under 4.5 ft marginal, otherwise outside; long-period swell (13 s+) raises it one level where the entry faces the swell.",
+        "source": "srf_sgx",
         "tag": "Modeled",
         "required": true
        },
@@ -503,22 +493,10 @@
        }
       ],
       "label": "Marginal",
-      "why": "Surf at the entry: CDIP MOP at this entry's 10 m line: 2.0 ft at 12 s from 274°, so sets about 2.6 ft.",
+      "why": "Surf at the entry: county sets to 4 ft from 290°; the entry faces the swell, so about 4 ft here.",
       "period": "THIS AFTERNOON THROUGH MONDAY",
       "period_fallback": false,
       "evidence": [
-       {
-        "kind": "series",
-        "label": "CDIP MOP waves at this entry's 10 m line (D0324)",
-        "tag": "Modeled",
-        "source": "mop_D0324",
-        "rows": [
-         {
-          "time": "7 PM",
-          "text": "2.0 ft at 12 s from 274°"
-         }
-        ]
-       },
        {
         "kind": "text",
         "label": "NWS surf zone forecast for the county",
@@ -528,10 +506,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46232 Point Loma South, 5:26 PM",
+        "label": "Buoy 46232 Point Loma South, 7:26 PM",
         "tag": "Observed",
         "source": "buoy_46232",
-        "text": "waves 4.6 ft, swell 3.0 ft at 10 s W, wind waves 3.6 ft at 9 s, water 71.1°F"
+        "text": "waves 5.2 ft, swell 3.6 ft at 12 s WNW, wind waves 3.9 ft at 10 s, water 71.2°F"
        }
       ]
      },
@@ -639,7 +617,7 @@
      "today": {
       "level": "within",
       "exposure": "lee",
-      "swell_from_deg": 315.0,
+      "swell_from_deg": 0.0,
       "factors": [
        {
         "key": "headlines",
@@ -665,9 +643,9 @@
         "key": "surf",
         "label": "Surf at the entry",
         "level": "within",
-        "value": "CDIP MOP at this entry's 10 m line: 1.2 ft at 15 s from 202°, so sets about 1.6 ft",
-        "rule": "Set height (1.27 x the modeled significant height, the mean of the highest tenth of waves): under 2.5 ft within, under 4.5 ft marginal, otherwise outside.",
-        "source": "mop_OC283",
+        "value": "county sets to 3 ft from 0°; the entry in the swell's lee, so about 1 ft here",
+        "rule": "County sets scaled by how the entry faces the swell (1.0 facing, 0.6 at an angle, 0.35 in the lee); under 2.5 ft within, under 4.5 ft marginal, otherwise outside; long-period swell (13 s+) raises it one level where the entry faces the swell.",
+        "source": "srf_sgx",
         "tag": "Modeled",
         "required": true
        },
@@ -675,7 +653,7 @@
         "key": "onshore_wind",
         "label": "Wind into the entry",
         "level": "within",
-        "value": "N up to 25 kt (not onshore here)",
+        "value": "N/NE up to 25 kt (not onshore here)",
         "rule": "Wind from within 60° of the entry's facing: 15 kt marginal, 20 kt outside.",
         "source": "cwf_lox",
         "tag": "Rule",
@@ -706,25 +684,12 @@
       "why": "Every factor we rate is within our thresholds.",
       "period": "THIS AFTERNOON THROUGH MONDAY",
       "period_fallback": false,
-      "evidence": [
-       {
-        "kind": "series",
-        "label": "CDIP MOP waves at this entry's 10 m line (OC283)",
-        "tag": "Modeled",
-        "source": "mop_OC283",
-        "rows": [
-         {
-          "time": "7 PM",
-          "text": "1.2 ft at 15 s from 202°"
-         }
-        ]
-       }
-      ]
+      "evidence": []
      },
      "tomorrow": {
       "level": "within",
-      "exposure": "oblique",
-      "swell_from_deg": 270.0,
+      "exposure": "lee",
+      "swell_from_deg": 315.0,
       "factors": [
        {
         "key": "headlines",
@@ -740,7 +705,7 @@
         "key": "rip",
         "label": "Rip current risk",
         "level": "within",
-        "value": "Low (county forecast)",
+        "value": "Low (county forecast); lowered one level because the entry is in the swell's lee",
         "rule": "Low is within, moderate marginal, high outside (NWS Surf Zone Forecast).",
         "source": "srf_sgx",
         "tag": "Rule",
@@ -760,7 +725,7 @@
         "key": "onshore_wind",
         "label": "Wind into the entry",
         "level": "within",
-        "value": "N up to 20 kt (not onshore here)",
+        "value": "NE/N/NW up to 25 kt (not onshore here)",
         "rule": "Wind from within 60° of the entry's facing: 15 kt marginal, 20 kt outside.",
         "source": "cwf_lox",
         "tag": "Rule",
@@ -921,61 +886,61 @@
          {
           "time": "10 AM",
           "level": "within",
-          "text": "wind 2 kt from SSE, waves 2.0 ft at 11 s"
+          "text": "wind 4 kt from ENE, waves 2.0 ft at 11 s"
          },
          {
           "time": "11 AM",
           "level": "within",
-          "text": "wind 1 kt from ESE, waves 2.0 ft at 11 s"
+          "text": "wind 2 kt from ENE, waves 2.0 ft at 11 s"
          },
          {
           "time": "12 PM",
           "level": "within",
-          "text": "wind 3 kt from WSW, waves 2.0 ft at 12 s"
+          "text": "wind 1 kt from ENE, waves 2.0 ft at 12 s"
          },
          {
           "time": "1 PM",
           "level": "within",
-          "text": "wind 3 kt from W, waves 1.9 ft at 12 s"
+          "text": "wind 2 kt from SW, waves 1.9 ft at 12 s"
          },
          {
           "time": "2 PM",
           "level": "within",
-          "text": "wind 14 kt from N, waves 1.9 ft at 12 s"
+          "text": "wind 3 kt from W, waves 1.9 ft at 12 s"
          },
          {
           "time": "3 PM",
           "level": "within",
-          "text": "wind 13 kt from N, waves 1.7 ft at 12 s"
+          "text": "wind 5 kt from NW, waves 1.7 ft at 12 s"
          },
          {
           "time": "4 PM",
           "level": "within",
-          "text": "wind 14 kt from N, waves 1.7 ft at 12 s"
+          "text": "wind 11 kt from NNW, waves 1.7 ft at 12 s"
          },
          {
           "time": "5 PM",
           "level": "within",
-          "text": "wind 14 kt from N, waves 1.7 ft at 12 s"
+          "text": "wind 12 kt from N, waves 1.7 ft at 12 s"
          },
          {
           "time": "6 PM",
           "level": "within",
-          "text": "wind 12 kt from NNE, waves 1.7 ft at 15 s"
+          "text": "wind 12 kt from N, waves 1.7 ft at 15 s"
          },
          {
           "time": "7 PM",
           "level": "within",
-          "text": "wind 9 kt from ENE, waves 1.7 ft at 15 s"
+          "text": "wind 12 kt from NNE, waves 1.7 ft at 15 s"
          }
         ]
        },
        {
         "kind": "obs",
-        "label": "Buoy 46232 Point Loma South, 5:26 PM",
+        "label": "Buoy 46232 Point Loma South, 7:26 PM",
         "tag": "Observed",
         "source": "buoy_46232",
-        "text": "waves 4.6 ft, swell 3.0 ft at 10 s W, wind waves 3.6 ft at 9 s, water 71.1°F"
+        "text": "waves 5.2 ft, swell 3.6 ft at 12 s WNW, wind waves 3.9 ft at 10 s, water 71.2°F"
        }
       ]
      },
@@ -1041,7 +1006,7 @@
          {
           "time": "5 AM",
           "level": "within",
-          "text": "wind 4 kt from ENE, waves 1.4 ft at 14 s"
+          "text": "wind 5 kt from E, waves 1.4 ft at 14 s"
          },
          {
           "time": "6 AM",
@@ -1051,76 +1016,76 @@
          {
           "time": "7 AM",
           "level": "within",
-          "text": "wind 7 kt from E, waves 1.4 ft at 14 s"
+          "text": "wind 5 kt from E, waves 1.4 ft at 14 s"
          },
          {
           "time": "8 AM",
           "level": "within",
-          "text": "wind 6 kt from E, waves 1.2 ft at 14 s"
+          "text": "wind 4 kt from SE, waves 1.2 ft at 14 s"
          },
          {
           "time": "9 AM",
           "level": "within",
-          "text": "wind 4 kt from E, waves 1.2 ft at 14 s"
+          "text": "wind 4 kt from SE, waves 1.2 ft at 14 s"
          },
          {
           "time": "10 AM",
           "level": "within",
-          "text": "wind 4 kt from ENE, waves 1.2 ft at 14 s"
+          "text": "wind 3 kt from ESE, waves 1.2 ft at 14 s"
          },
          {
           "time": "11 AM",
           "level": "within",
-          "text": "wind 7 kt from ENE, waves 1.2 ft at 14 s"
+          "text": "wind 2 kt from N, waves 1.2 ft at 14 s"
          },
          {
           "time": "12 PM",
           "level": "within",
-          "text": "wind 4 kt from ESE, waves 1.2 ft at 14 s"
+          "text": "wind 1 kt from WNW, waves 1.2 ft at 14 s"
          },
          {
           "time": "1 PM",
           "level": "within",
-          "text": "wind 7 kt from NNW, waves 1.2 ft at 14 s"
+          "text": "wind 8 kt from N, waves 1.2 ft at 14 s"
          },
          {
           "time": "2 PM",
           "level": "within",
-          "text": "wind 11 kt from NNW, waves 1.2 ft at 14 s"
+          "text": "wind 14 kt from N, waves 1.2 ft at 14 s"
          },
          {
           "time": "3 PM",
           "level": "within",
-          "text": "wind 13 kt from NNW, waves 1.2 ft at 14 s"
+          "text": "wind 14 kt from N, waves 1.2 ft at 14 s"
          },
          {
           "time": "4 PM",
           "level": "within",
-          "text": "wind 13 kt from NNW, waves 1.2 ft at 14 s"
+          "text": "wind 14 kt from N, waves 1.2 ft at 14 s"
          },
          {
           "time": "5 PM",
           "level": "within",
-          "text": "wind 12 kt from NNW, waves 1.2 ft at 14 s"
+          "text": "wind 13 kt from N, waves 1.2 ft at 14 s"
          },
          {
           "time": "6 PM",
           "level": "within",
-          "text": "wind 11 kt from NNW, waves 1.2 ft at 18 s"
+          "text": "wind 11 kt from NNE, waves 1.2 ft at 18 s"
          },
          {
           "time": "7 PM",
           "level": "within",
-          "text": "wind 11 kt from NNW, waves 1.2 ft at 18 s"
+          "text": "wind 4 kt from NE, waves 1.2 ft at 18 s"
          }
         ]
        },
        {
         "kind": "obs",
-        "label": "Buoy 46232 Point Loma South, 5:26 PM",
+        "label": "Buoy 46232 Point Loma South, 7:26 PM",
         "tag": "Observed",
         "source": "buoy_46232",
-        "text": "waves 4.6 ft, swell 3.0 ft at 10 s W, wind waves 3.6 ft at 9 s, water 71.1°F"
+        "text": "waves 5.2 ft, swell 3.6 ft at 12 s WNW, wind waves 3.9 ft at 10 s, water 71.2°F"
        }
       ]
      }
@@ -1204,7 +1169,7 @@
         "tag": "Modeled",
         "source": "model_frames",
         "label": "Our hourly model at one point in this range (32.42N 117.27W)",
-        "summary": "Wind and seas within our thresholds 5 AM to 10 AM; 1 PM to 8 PM.",
+        "summary": "Wind and seas within our thresholds 5 AM to 8 PM.",
         "rows": [
          {
           "time": "5 AM",
@@ -1233,28 +1198,28 @@
          },
          {
           "time": "10 AM",
-          "level": "marginal",
-          "text": "wind 20 kt from E, waves 2.9 ft at 11 s"
+          "level": "within",
+          "text": "wind 12 kt from ENE, waves 2.9 ft at 11 s"
          },
          {
           "time": "11 AM",
-          "level": "outside",
-          "text": "wind 24 kt from E, waves 2.8 ft at 11 s"
+          "level": "within",
+          "text": "wind 11 kt from ENE, waves 2.8 ft at 11 s"
          },
          {
           "time": "12 PM",
-          "level": "marginal",
-          "text": "wind 19 kt from E, waves 2.8 ft at 11 s"
+          "level": "within",
+          "text": "wind 12 kt from NE, waves 2.8 ft at 11 s"
          },
          {
           "time": "1 PM",
           "level": "within",
-          "text": "wind 9 kt from E, waves 2.6 ft at 12 s"
+          "text": "wind 9 kt from NE, waves 2.6 ft at 12 s"
          },
          {
           "time": "2 PM",
           "level": "within",
-          "text": "wind 8 kt from NNW, waves 2.6 ft at 12 s"
+          "text": "wind 6 kt from N, waves 2.6 ft at 12 s"
          },
          {
           "time": "3 PM",
@@ -1269,17 +1234,17 @@
          {
           "time": "5 PM",
           "level": "within",
-          "text": "wind 14 kt from E, waves 2.3 ft at 12 s"
+          "text": "wind 11 kt from N, waves 2.3 ft at 12 s"
          },
          {
           "time": "6 PM",
           "level": "within",
-          "text": "wind 15 kt from ENE, waves 2.3 ft at 12 s"
+          "text": "wind 9 kt from NNE, waves 2.3 ft at 12 s"
          },
          {
           "time": "7 PM",
           "level": "within",
-          "text": "wind 14 kt from ENE, waves 2.3 ft at 12 s"
+          "text": "wind 14 kt from E, waves 2.3 ft at 12 s"
          }
         ]
        },
@@ -1292,10 +1257,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46232 Point Loma South, 5:26 PM",
+        "label": "Buoy 46232 Point Loma South, 7:26 PM",
         "tag": "Observed",
         "source": "buoy_46232",
-        "text": "waves 4.6 ft, swell 3.0 ft at 10 s W, wind waves 3.6 ft at 9 s, water 71.1°F"
+        "text": "waves 5.2 ft, swell 3.6 ft at 12 s WNW, wind waves 3.9 ft at 10 s, water 71.2°F"
        }
       ]
      },
@@ -1357,82 +1322,82 @@
         "tag": "Modeled",
         "source": "model_frames",
         "label": "Our hourly model at one point in this range (32.42N 117.27W)",
-        "summary": "Wind and seas within our thresholds 5 AM to 8 PM.",
+        "summary": "Wind and seas within our thresholds 5 AM to 9 AM; 10 AM to 8 PM.",
         "rows": [
          {
           "time": "5 AM",
           "level": "within",
-          "text": "wind 3 kt from E, waves 1.9 ft at 14 s"
+          "text": "wind 8 kt from ENE, waves 1.9 ft at 14 s"
          },
          {
           "time": "6 AM",
           "level": "within",
-          "text": "wind 4 kt from E, waves 1.9 ft at 14 s"
+          "text": "wind 8 kt from ENE, waves 1.9 ft at 14 s"
          },
          {
           "time": "7 AM",
           "level": "within",
-          "text": "wind 5 kt from E, waves 1.9 ft at 14 s"
+          "text": "wind 8 kt from E, waves 1.9 ft at 14 s"
          },
          {
           "time": "8 AM",
           "level": "within",
-          "text": "wind 10 kt from E, waves 1.9 ft at 14 s"
+          "text": "wind 14 kt from ENE, waves 1.9 ft at 14 s"
          },
          {
           "time": "9 AM",
-          "level": "within",
-          "text": "wind 11 kt from E, waves 1.7 ft at 14 s"
+          "level": "marginal",
+          "text": "wind 16 kt from ENE, waves 1.7 ft at 14 s"
          },
          {
           "time": "10 AM",
           "level": "within",
-          "text": "wind 7 kt from ENE, waves 1.7 ft at 14 s"
+          "text": "wind 10 kt from NE, waves 1.7 ft at 14 s"
          },
          {
           "time": "11 AM",
           "level": "within",
-          "text": "wind 5 kt from NE, waves 1.7 ft at 14 s"
+          "text": "wind 5 kt from NNW, waves 1.7 ft at 14 s"
          },
          {
           "time": "12 PM",
           "level": "within",
-          "text": "wind 5 kt from NNW, waves 1.7 ft at 14 s"
+          "text": "wind 7 kt from WNW, waves 1.7 ft at 14 s"
          },
          {
           "time": "1 PM",
           "level": "within",
-          "text": "wind 5 kt from NW, waves 1.7 ft at 14 s"
+          "text": "wind 7 kt from WNW, waves 1.7 ft at 14 s"
          },
          {
           "time": "2 PM",
           "level": "within",
-          "text": "wind 8 kt from NNW, waves 1.7 ft at 14 s"
+          "text": "wind 9 kt from NW, waves 1.7 ft at 14 s"
          },
          {
           "time": "3 PM",
           "level": "within",
-          "text": "wind 10 kt from NNW, waves 1.7 ft at 14 s"
+          "text": "wind 7 kt from NNW, waves 1.7 ft at 14 s"
          },
          {
           "time": "4 PM",
           "level": "within",
-          "text": "wind 10 kt from N, waves 1.7 ft at 14 s"
+          "text": "wind 9 kt from N, waves 1.7 ft at 14 s"
          },
          {
           "time": "5 PM",
           "level": "within",
-          "text": "wind 10 kt from N, waves 1.7 ft at 14 s"
+          "text": "wind 9 kt from NNE, waves 1.7 ft at 14 s"
          },
          {
           "time": "6 PM",
           "level": "within",
-          "text": "wind 6 kt from NNE, waves 1.7 ft at 18 s"
+          "text": "wind 8 kt from NNE, waves 1.7 ft at 18 s"
          },
          {
           "time": "7 PM",
           "level": "within",
-          "text": "wind 3 kt from N, waves 1.7 ft at 18 s"
+          "text": "wind 4 kt from ENE, waves 1.7 ft at 18 s"
          }
         ]
        },
@@ -1445,10 +1410,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46232 Point Loma South, 5:26 PM",
+        "label": "Buoy 46232 Point Loma South, 7:26 PM",
         "tag": "Observed",
         "source": "buoy_46232",
-        "text": "waves 4.6 ft, swell 3.0 ft at 10 s W, wind waves 3.6 ft at 9 s, water 71.1°F"
+        "text": "waves 5.2 ft, swell 3.6 ft at 12 s WNW, wind waves 3.9 ft at 10 s, water 71.2°F"
        }
       ]
      }
@@ -1557,63 +1522,63 @@
          {
           "time": "11 AM",
           "level": "within",
-          "text": "wind 9 kt from E, waves 2.9 ft at 11 s"
+          "text": "wind 5 kt from ENE, waves 2.9 ft at 11 s"
          },
          {
           "time": "12 PM",
           "level": "within",
-          "text": "wind 6 kt from E, waves 2.8 ft at 11 s"
+          "text": "wind 4 kt from NE, waves 2.8 ft at 11 s"
          },
          {
           "time": "1 PM",
           "level": "within",
-          "text": "wind 10 kt from NE, waves 2.8 ft at 12 s"
+          "text": "wind 1 kt from NE, waves 2.8 ft at 12 s"
          },
          {
           "time": "2 PM",
           "level": "within",
-          "text": "wind 11 kt from N, waves 2.6 ft at 12 s"
+          "text": "wind 2 kt from W, waves 2.6 ft at 12 s"
          },
          {
           "time": "3 PM",
           "level": "within",
-          "text": "wind 9 kt from N, waves 2.5 ft at 12 s"
+          "text": "wind 6 kt from NNW, waves 2.5 ft at 12 s"
          },
          {
           "time": "4 PM",
           "level": "within",
-          "text": "wind 10 kt from N, waves 2.5 ft at 12 s"
+          "text": "wind 11 kt from NW, waves 2.5 ft at 12 s"
          },
          {
           "time": "5 PM",
           "level": "within",
-          "text": "wind 11 kt from N, waves 2.5 ft at 12 s"
+          "text": "wind 10 kt from N, waves 2.5 ft at 12 s"
          },
          {
           "time": "6 PM",
           "level": "within",
-          "text": "wind 12 kt from N, waves 2.3 ft at 12 s"
+          "text": "wind 10 kt from N, waves 2.3 ft at 12 s"
          },
          {
           "time": "7 PM",
           "level": "within",
-          "text": "wind 13 kt from N, waves 2.3 ft at 12 s"
+          "text": "wind 11 kt from N, waves 2.3 ft at 12 s"
          }
         ]
        },
        {
         "kind": "obs",
-        "label": "Buoy 46258 Mission Bay West, 5:26 PM",
+        "label": "Buoy 46258 Mission Bay West, 7:26 PM",
         "tag": "Observed",
         "source": "buoy_46258",
-        "text": "waves 3.3 ft, swell 2.6 ft at 12 s WNW, wind waves 2.3 ft at 10 s, water 70.5°F"
+        "text": "waves 3.3 ft, swell 2.0 ft at 10 s W, wind waves 2.6 ft at 10 s, water 70.7°F"
        },
        {
         "kind": "obs",
-        "label": "Buoy 46086 San Clemente Basin, 5:40 PM",
+        "label": "Buoy 46086 San Clemente Basin, 7:40 PM",
         "tag": "Observed",
         "source": "buoy_46086",
-        "text": "waves 6.6 ft, swell 5.9 ft at 11 s WNW, wind waves 1.6 ft at 4 s, wind 10 kt from N, gusts 14"
+        "text": "waves 5.9 ft, swell 5.6 ft at 12 s WNW, wind waves 1.6 ft at 4 s, wind 10 kt from N, gusts 14"
        }
       ]
      },
@@ -1685,88 +1650,88 @@
          {
           "time": "6 AM",
           "level": "within",
-          "text": "wind 11 kt from NNE, waves 2.0 ft at 14 s"
+          "text": "wind 10 kt from NE, waves 2.0 ft at 14 s"
          },
          {
           "time": "7 AM",
           "level": "within",
-          "text": "wind 14 kt from NE, waves 1.9 ft at 14 s"
+          "text": "wind 7 kt from NE, waves 1.9 ft at 14 s"
          },
          {
           "time": "8 AM",
           "level": "within",
-          "text": "wind 12 kt from ENE, waves 1.9 ft at 14 s"
+          "text": "wind 9 kt from NE, waves 1.9 ft at 14 s"
          },
          {
           "time": "9 AM",
           "level": "within",
-          "text": "wind 10 kt from ENE, waves 1.9 ft at 14 s"
+          "text": "wind 9 kt from NE, waves 1.9 ft at 14 s"
          },
          {
           "time": "10 AM",
           "level": "within",
-          "text": "wind 9 kt from ENE, waves 1.9 ft at 14 s"
+          "text": "wind 9 kt from NE, waves 1.9 ft at 14 s"
          },
          {
           "time": "11 AM",
           "level": "within",
-          "text": "wind 9 kt from NE, waves 1.7 ft at 14 s"
+          "text": "wind 12 kt from ENE, waves 1.7 ft at 14 s"
          },
          {
           "time": "12 PM",
           "level": "within",
-          "text": "wind 8 kt from N, waves 1.7 ft at 14 s"
+          "text": "wind 11 kt from NE, waves 1.7 ft at 14 s"
          },
          {
           "time": "1 PM",
           "level": "within",
-          "text": "wind 10 kt from N, waves 1.7 ft at 14 s"
+          "text": "wind 13 kt from N, waves 1.7 ft at 14 s"
          },
          {
           "time": "2 PM",
           "level": "within",
-          "text": "wind 13 kt from N, waves 1.7 ft at 14 s"
+          "text": "wind 14 kt from NNW, waves 1.7 ft at 14 s"
          },
          {
           "time": "3 PM",
           "level": "within",
-          "text": "wind 15 kt from NNW, waves 1.7 ft at 14 s"
+          "text": "wind 13 kt from NNW, waves 1.7 ft at 14 s"
          },
          {
           "time": "4 PM",
           "level": "within",
-          "text": "wind 13 kt from NNW, waves 1.7 ft at 14 s"
+          "text": "wind 12 kt from NNW, waves 1.7 ft at 14 s"
          },
          {
           "time": "5 PM",
           "level": "within",
-          "text": "wind 13 kt from NNW, waves 1.7 ft at 14 s"
+          "text": "wind 11 kt from N, waves 1.7 ft at 14 s"
          },
          {
           "time": "6 PM",
           "level": "within",
-          "text": "wind 13 kt from NNW, waves 1.7 ft at 18 s"
+          "text": "wind 11 kt from N, waves 1.7 ft at 18 s"
          },
          {
           "time": "7 PM",
           "level": "within",
-          "text": "wind 14 kt from NNW, waves 1.7 ft at 18 s"
+          "text": "wind 13 kt from N, waves 1.7 ft at 18 s"
          }
         ]
        },
        {
         "kind": "obs",
-        "label": "Buoy 46258 Mission Bay West, 5:26 PM",
+        "label": "Buoy 46258 Mission Bay West, 7:26 PM",
         "tag": "Observed",
         "source": "buoy_46258",
-        "text": "waves 3.3 ft, swell 2.6 ft at 12 s WNW, wind waves 2.3 ft at 10 s, water 70.5°F"
+        "text": "waves 3.3 ft, swell 2.0 ft at 10 s W, wind waves 2.6 ft at 10 s, water 70.7°F"
        },
        {
         "kind": "obs",
-        "label": "Buoy 46086 San Clemente Basin, 5:40 PM",
+        "label": "Buoy 46086 San Clemente Basin, 7:40 PM",
         "tag": "Observed",
         "source": "buoy_46086",
-        "text": "waves 6.6 ft, swell 5.9 ft at 11 s WNW, wind waves 1.6 ft at 4 s, wind 10 kt from N, gusts 14"
+        "text": "waves 5.9 ft, swell 5.6 ft at 12 s WNW, wind waves 1.6 ft at 4 s, wind 10 kt from N, gusts 14"
        }
       ]
      }
@@ -1797,7 +1762,7 @@
         "key": "wind",
         "label": "Wind",
         "level": "outside",
-        "value": "N up to 25 kt",
+        "value": "N/NE up to 25 kt",
         "rule": "Sustained 15 kt or less within, up to 20 kt marginal; gusts 25 kt+ outside.",
         "source": "cwf_lox",
         "tag": "Rule",
@@ -1806,8 +1771,8 @@
        {
         "key": "seas",
         "label": "Seas",
-        "level": "marginal",
-        "value": "3 to 5 ft",
+        "level": "within",
+        "value": "2 to 3 ft",
         "rule": "Combined seas 4 ft or less within, up to 7 ft marginal.",
         "source": "cwf_lox",
         "tag": "Rule",
@@ -1817,11 +1782,21 @@
         "key": "steepness",
         "label": "Wave steepness",
         "level": "within",
-        "value": "N 2 ft at 6 s, NW 3 ft at 10 s",
+        "value": "N 2 ft at 5 s, NW 2 ft at 10 s",
         "rule": "NWS San Diego steepness rule: seas of 6-10 ft with height (ft) at or above period (s), or 11 ft+, is outside; any train with period under twice its height is marginal (short, steep chop).",
         "source": "cwf_lox",
         "tag": "Rule",
         "required": true
+       },
+       {
+        "key": "santa_ana",
+        "label": "Offshore (Santa Ana-pattern) wind",
+        "level": "outside",
+        "value": "NE wind, 25 kt",
+        "rule": "East or northeast wind gusting 20 kt+ (or sustained 20 kt+): marginal inshore, outside beyond.",
+        "source": "cwf_lox",
+        "tag": "Rule",
+        "required": false
        }
       ],
       "zones": [
@@ -1830,14 +1805,14 @@
       "period": "TONIGHT",
       "period_fallback": true,
       "label": "Outside our thresholds",
-      "why": "Wind: N up to 25 kt. Seas: 3 to 5 ft.",
+      "why": "Wind: N/NE up to 25 kt. Offshore (Santa Ana-pattern) wind: NE wind, 25 kt.",
       "evidence": [
        {
         "kind": "series",
         "tag": "Modeled",
         "source": "model_frames",
         "label": "Our hourly model at one point in this range (33.55N 118.25W)",
-        "summary": "Wind and seas within our thresholds 10 AM to 11 AM; 2 PM to 8 PM.",
+        "summary": "Wind and seas within our thresholds 12 PM to 8 PM.",
         "rows": [
          {
           "time": "5 AM",
@@ -1866,48 +1841,48 @@
          },
          {
           "time": "10 AM",
-          "level": "within",
-          "text": "wind 12 kt from E, waves 3.1 ft at 4 s"
+          "level": "marginal",
+          "text": "wind 20 kt from NE, waves 3.1 ft at 4 s"
          },
          {
           "time": "11 AM",
           "level": "marginal",
-          "text": "wind 19 kt from ENE, waves 2.6 ft at 4 s"
+          "text": "wind 19 kt from NE, waves 2.6 ft at 4 s"
          },
          {
           "time": "12 PM",
-          "level": "outside",
-          "text": "wind 22 kt from E, waves 2.3 ft at 4 s"
+          "level": "within",
+          "text": "wind 15 kt from ENE, waves 2.3 ft at 4 s"
          },
          {
           "time": "1 PM",
-          "level": "marginal",
-          "text": "wind 17 kt from E, waves 2.0 ft at 12 s"
+          "level": "within",
+          "text": "wind 10 kt from NE, waves 2.0 ft at 12 s"
          },
          {
           "time": "2 PM",
           "level": "within",
-          "text": "wind 8 kt from SE, waves 1.7 ft at 12 s"
+          "text": "wind 10 kt from NNE, waves 1.7 ft at 12 s"
          },
          {
           "time": "3 PM",
           "level": "within",
-          "text": "wind 5 kt from SSE, waves 1.5 ft at 12 s"
+          "text": "wind 11 kt from NNW, waves 1.5 ft at 12 s"
          },
          {
           "time": "4 PM",
           "level": "within",
-          "text": "wind 2 kt from WNW, waves 1.5 ft at 12 s"
+          "text": "wind 9 kt from NNW, waves 1.5 ft at 12 s"
          },
          {
           "time": "5 PM",
           "level": "within",
-          "text": "wind 6 kt from NW, waves 1.4 ft at 15 s"
+          "text": "wind 9 kt from NNW, waves 1.4 ft at 15 s"
          },
          {
           "time": "6 PM",
           "level": "within",
-          "text": "wind 6 kt from NW, waves 1.4 ft at 15 s"
+          "text": "wind 8 kt from NW, waves 1.4 ft at 15 s"
          },
          {
           "time": "7 PM",
@@ -1921,14 +1896,14 @@
         "label": "NWS forecaster's synopsis",
         "tag": "Rule",
         "source": "cwf_lox",
-        "text": "At 21Z or 1 PM PST, a 1033 mb surface high was Southern California. Gusty NW to NE winds with hazardous seas will be common through the weekend, especially for the near shore waters from Oxnard to Santa Monica."
+        "text": "At 03Z or 7 PM PST, a 1032 mb surface high was the Southern California Bight."
        },
        {
         "kind": "obs",
-        "label": "Buoy 46253 San Pedro South, 5:26 PM",
+        "label": "Buoy 46253 San Pedro South, 7:26 PM",
         "tag": "Observed",
         "source": "buoy_46253",
-        "text": "waves 3.0 ft, swell 2.0 ft at 12 s W, wind waves 2.3 ft at 9 s, water 71.2°F"
+        "text": "waves 2.6 ft, swell 2.0 ft at 10 s W, wind waves 2.0 ft at 10 s, water 71.2°F"
        }
       ]
      },
@@ -1938,8 +1913,8 @@
        {
         "key": "headlines",
         "label": "NWS marine headlines",
-        "level": "within",
-        "value": "none in effect",
+        "level": "outside",
+        "value": "Small Craft Advisory",
         "rule": "Any advisory or warning in a zone crossed is outside; a gale or storm watch is outside for crossings, marginal otherwise.",
         "source": "alerts",
         "tag": "Rule",
@@ -1949,7 +1924,7 @@
         "key": "wind",
         "label": "Wind",
         "level": "outside",
-        "value": "N up to 20 kt, gusts 25 kt",
+        "value": "NE/N/NW up to 25 kt",
         "rule": "Sustained 15 kt or less within, up to 20 kt marginal; gusts 25 kt+ outside.",
         "source": "cwf_lox",
         "tag": "Rule",
@@ -1959,7 +1934,7 @@
         "key": "seas",
         "label": "Seas",
         "level": "within",
-        "value": "3 to 4 ft",
+        "value": "2 to 3 ft",
         "rule": "Combined seas 4 ft or less within, up to 7 ft marginal.",
         "source": "cwf_lox",
         "tag": "Rule",
@@ -1969,11 +1944,21 @@
         "key": "steepness",
         "label": "Wave steepness",
         "level": "within",
-        "value": "W 2 ft at 11 s, S 2 ft at 16 s",
+        "value": "NW 2 ft at 10 s",
         "rule": "NWS San Diego steepness rule: seas of 6-10 ft with height (ft) at or above period (s), or 11 ft+, is outside; any train with period under twice its height is marginal (short, steep chop).",
         "source": "cwf_lox",
         "tag": "Rule",
         "required": true
+       },
+       {
+        "key": "santa_ana",
+        "label": "Offshore (Santa Ana-pattern) wind",
+        "level": "outside",
+        "value": "NE wind, 25 kt",
+        "rule": "East or northeast wind gusting 20 kt+ (or sustained 20 kt+): marginal inshore, outside beyond.",
+        "source": "cwf_lox",
+        "tag": "Rule",
+        "required": false
        }
       ],
       "zones": [
@@ -1982,7 +1967,7 @@
       "period": "MON",
       "period_fallback": false,
       "label": "Outside our thresholds",
-      "why": "Wind: N up to 20 kt, gusts 25 kt.",
+      "why": "NWS marine headlines: Small Craft Advisory. Wind: NE/N/NW up to 25 kt. Offshore (Santa Ana-pattern) wind: NE wind, 25 kt.",
       "evidence": [
        {
         "kind": "series",
@@ -1994,77 +1979,77 @@
          {
           "time": "5 AM",
           "level": "within",
-          "text": "wind 6 kt from NE, waves 1.1 ft at 15 s"
+          "text": "wind 8 kt from NNE, waves 1.1 ft at 15 s"
          },
          {
           "time": "6 AM",
           "level": "within",
-          "text": "wind 5 kt from NE, waves 1.1 ft at 15 s"
+          "text": "wind 8 kt from NNE, waves 1.1 ft at 15 s"
          },
          {
           "time": "7 AM",
           "level": "within",
-          "text": "wind 4 kt from NNE, waves 1.1 ft at 15 s"
+          "text": "wind 9 kt from NNE, waves 1.1 ft at 15 s"
          },
          {
           "time": "8 AM",
           "level": "within",
-          "text": "wind 2 kt from NNE, waves 0.9 ft at 14 s"
+          "text": "wind 7 kt from NNE, waves 0.9 ft at 14 s"
          },
          {
           "time": "9 AM",
           "level": "within",
-          "text": "wind 2 kt from N, waves 0.9 ft at 14 s"
+          "text": "wind 5 kt from N, waves 0.9 ft at 14 s"
          },
          {
           "time": "10 AM",
           "level": "within",
-          "text": "wind 4 kt from NNW, waves 0.9 ft at 14 s"
+          "text": "wind 13 kt from ENE, waves 0.9 ft at 14 s"
          },
          {
           "time": "11 AM",
           "level": "within",
-          "text": "wind 4 kt from NW, waves 0.9 ft at 14 s"
+          "text": "wind 11 kt from E, waves 0.9 ft at 14 s"
          },
          {
           "time": "12 PM",
           "level": "within",
-          "text": "wind 4 kt from NNW, waves 0.9 ft at 14 s"
+          "text": "wind 6 kt from NE, waves 0.9 ft at 14 s"
          },
          {
           "time": "1 PM",
           "level": "within",
-          "text": "wind 5 kt from NW, waves 0.9 ft at 14 s"
+          "text": "wind 7 kt from NNW, waves 0.9 ft at 14 s"
          },
          {
           "time": "2 PM",
           "level": "within",
-          "text": "wind 4 kt from NNW, waves 0.9 ft at 14 s"
+          "text": "wind 9 kt from NW, waves 0.9 ft at 14 s"
          },
          {
           "time": "3 PM",
           "level": "within",
-          "text": "wind 9 kt from NW, waves 0.9 ft at 14 s"
+          "text": "wind 10 kt from WNW, waves 0.9 ft at 14 s"
          },
          {
           "time": "4 PM",
           "level": "within",
-          "text": "wind 10 kt from WNW, waves 0.9 ft at 14 s"
+          "text": "wind 8 kt from NW, waves 0.9 ft at 14 s"
          },
          {
           "time": "5 PM",
           "level": "within",
-          "text": "wind 11 kt from WNW, waves 0.9 ft at 14 s"
+          "text": "wind 10 kt from NW, waves 0.9 ft at 14 s"
          },
          {
           "time": "6 PM",
           "level": "within",
-          "text": "wind 12 kt from WNW, waves 0.9 ft at 14 s"
+          "text": "wind 10 kt from WNW, waves 0.9 ft at 14 s"
          },
          {
           "time": "7 PM",
           "level": "within",
-          "text": "wind 8 kt from WNW, waves 0.9 ft at 14 s"
+          "text": "wind 6 kt from NW, waves 0.9 ft at 14 s"
          }
         ]
        },
@@ -2073,21 +2058,28 @@
         "tag": "Modeled",
         "source": "model_frames",
         "label": "NWS and our model disagree on wind",
-        "text": "NWS forecasts up to 20 kt in this zone; our model at one point peaks at 12 kt. NWS is higher. NWS covers the whole zone, our point does not, and the verdict follows NWS."
+        "text": "NWS forecasts up to 25 kt in this zone; our model at one point peaks at 13 kt. NWS is higher. NWS covers the whole zone, our point does not, and the verdict follows NWS."
        },
        {
         "kind": "text",
         "label": "NWS forecaster's synopsis",
         "tag": "Rule",
         "source": "cwf_lox",
-        "text": "At 21Z or 1 PM PST, a 1033 mb surface high was Southern California. Gusty NW to NE winds with hazardous seas will be common through the weekend, especially for the near shore waters from Oxnard to Santa Monica."
+        "text": "At 03Z or 7 PM PST, a 1032 mb surface high was the Southern California Bight."
+       },
+       {
+        "kind": "text",
+        "label": "NWS Small Craft Advisory, in the agency's words",
+        "tag": "Rule",
+        "source": "alerts",
+        "text": "* WHAT...Hazardous sea conditions.  * WHERE...Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands.  * WHEN...Until noon PST Monday.  * IMPACTS...Conditions will be hazardous to small craft.  * ADDITIONAL DETAILS...See the Coastal Waters Forecast (CWFLOX) for more."
        },
        {
         "kind": "obs",
-        "label": "Buoy 46253 San Pedro South, 5:26 PM",
+        "label": "Buoy 46253 San Pedro South, 7:26 PM",
         "tag": "Observed",
         "source": "buoy_46253",
-        "text": "waves 3.0 ft, swell 2.0 ft at 12 s W, wind waves 2.3 ft at 9 s, water 71.2°F"
+        "text": "waves 2.6 ft, swell 2.0 ft at 10 s W, wind waves 2.0 ft at 10 s, water 71.2°F"
        }
       ]
      }
@@ -2140,7 +2132,7 @@
         "key": "steepness",
         "label": "Wave steepness",
         "level": "marginal",
-        "value": "N 2 ft at 7 s, E 2 ft at 9 s, NW 8 ft at 10 s (steepest: 8 ft at 10 s)",
+        "value": "N 2 ft at 6 s, NW 7 ft at 10 s (steepest: 7 ft at 10 s)",
         "rule": "NWS San Diego steepness rule: seas of 6-10 ft with height (ft) at or above period (s), or 11 ft+, is outside; any train with period under twice its height is marginal (short, steep chop).",
         "source": "cwf_lox",
         "tag": "Rule",
@@ -2154,7 +2146,7 @@
       "period": "TONIGHT",
       "period_fallback": true,
       "label": "Outside our thresholds",
-      "why": "Seas: 6 to 8 ft. Wind: NW up to 20 kt. Wave steepness: N 2 ft at 7 s, E 2 ft at 9 s, NW 8 ft at 10 s (steepest: 8 ft at 10 s).",
+      "why": "Seas: 6 to 8 ft. Wind: NW up to 20 kt. Wave steepness: N 2 ft at 6 s, NW 7 ft at 10 s (steepest: 7 ft at 10 s).",
       "evidence": [
        {
         "kind": "series",
@@ -2191,52 +2183,52 @@
          {
           "time": "10 AM",
           "level": "marginal",
-          "text": "wind 9 kt from E, waves 5.2 ft at 11 s"
+          "text": "wind 16 kt from NE, waves 5.2 ft at 11 s"
          },
          {
           "time": "11 AM",
           "level": "marginal",
-          "text": "wind 7 kt from NE, waves 4.9 ft at 11 s"
+          "text": "wind 16 kt from NE, waves 4.9 ft at 11 s"
          },
          {
           "time": "12 PM",
           "level": "marginal",
-          "text": "wind 13 kt from NE, waves 4.8 ft at 12 s"
+          "text": "wind 14 kt from NE, waves 4.8 ft at 12 s"
          },
          {
           "time": "1 PM",
           "level": "marginal",
-          "text": "wind 12 kt from NE, waves 4.5 ft at 12 s"
+          "text": "wind 11 kt from NE, waves 4.5 ft at 12 s"
          },
          {
           "time": "2 PM",
           "level": "marginal",
-          "text": "wind 7 kt from ESE, waves 4.2 ft at 12 s"
+          "text": "wind 7 kt from NE, waves 4.2 ft at 12 s"
          },
          {
           "time": "3 PM",
           "level": "within",
-          "text": "wind 5 kt from SE, waves 4.0 ft at 12 s"
+          "text": "wind 6 kt from NE, waves 4.0 ft at 12 s"
          },
          {
           "time": "4 PM",
           "level": "within",
-          "text": "wind 3 kt from ESE, waves 3.9 ft at 12 s"
+          "text": "wind 7 kt from N, waves 3.9 ft at 12 s"
          },
          {
           "time": "5 PM",
           "level": "within",
-          "text": "wind 4 kt from N, waves 3.7 ft at 12 s"
+          "text": "wind 9 kt from NNE, waves 3.7 ft at 12 s"
          },
          {
           "time": "6 PM",
           "level": "within",
-          "text": "wind 6 kt from N, waves 3.6 ft at 12 s"
+          "text": "wind 10 kt from NNE, waves 3.6 ft at 12 s"
          },
          {
           "time": "7 PM",
           "level": "within",
-          "text": "wind 7 kt from N, waves 3.4 ft at 12 s"
+          "text": "wind 12 kt from NNE, waves 3.4 ft at 12 s"
          }
         ]
        },
@@ -2245,21 +2237,21 @@
         "label": "NWS forecaster's synopsis",
         "tag": "Rule",
         "source": "cwf_lox",
-        "text": "At 21Z or 1 PM PST, a 1033 mb surface high was Southern California. Gusty NW to NE winds with hazardous seas will be common through the weekend, especially for the near shore waters from Oxnard to Santa Monica."
+        "text": "At 03Z or 7 PM PST, a 1032 mb surface high was the Southern California Bight."
        },
        {
         "kind": "obs",
-        "label": "Buoy 46086 San Clemente Basin, 5:40 PM",
+        "label": "Buoy 46086 San Clemente Basin, 7:40 PM",
         "tag": "Observed",
         "source": "buoy_46086",
-        "text": "waves 6.6 ft, swell 5.9 ft at 11 s WNW, wind waves 1.6 ft at 4 s, wind 10 kt from N, gusts 14"
+        "text": "waves 5.9 ft, swell 5.6 ft at 12 s WNW, wind waves 1.6 ft at 4 s, wind 10 kt from N, gusts 14"
        },
        {
         "kind": "obs",
-        "label": "Buoy 46047 Tanner Bank, 5:30 PM",
+        "label": "Buoy 46047 Tanner Bank, 7:40 PM",
         "tag": "Observed",
         "source": "buoy_46047",
-        "text": "waves 7.9 ft, swell 7.5 ft at 11 s WNW, wind waves 2.0 ft at 4 s, wind 10 kt from N, gusts 12, water 64.2°F"
+        "text": "waves 7.9 ft, swell 7.5 ft at 11 s NW, wind waves 2.0 ft at 4 s, wind 10 kt from N, gusts 12, water 64.0°F"
        }
       ]
      },
@@ -2279,8 +2271,8 @@
        {
         "key": "wind",
         "label": "Wind",
-        "level": "within",
-        "value": "N up to 15 kt",
+        "level": "marginal",
+        "value": "N up to 20 kt",
         "rule": "Sustained 15 kt or less within, up to 20 kt marginal; gusts 25 kt+ outside.",
         "source": "cwf_lox",
         "tag": "Rule",
@@ -2290,7 +2282,7 @@
         "key": "seas",
         "label": "Seas",
         "level": "marginal",
-        "value": "5 to 7 ft",
+        "value": "4 to 6 ft",
         "rule": "Combined seas 4 ft or less within, up to 7 ft marginal.",
         "source": "cwf_lox",
         "tag": "Rule",
@@ -2299,8 +2291,8 @@
        {
         "key": "steepness",
         "label": "Wave steepness",
-        "level": "marginal",
-        "value": "N 2 ft at 5 s, NW 6 ft at 11 s, S 2 ft at 17 s (steepest: 6 ft at 11 s)",
+        "level": "within",
+        "value": "NW 5 ft at 11 s",
         "rule": "NWS San Diego steepness rule: seas of 6-10 ft with height (ft) at or above period (s), or 11 ft+, is outside; any train with period under twice its height is marginal (short, steep chop).",
         "source": "cwf_lox",
         "tag": "Rule",
@@ -2314,29 +2306,29 @@
       "period": "MON",
       "period_fallback": false,
       "label": "Marginal",
-      "why": "Seas: 5 to 7 ft. Wave steepness: N 2 ft at 5 s, NW 6 ft at 11 s, S 2 ft at 17 s (steepest: 6 ft at 11 s).",
+      "why": "Wind: N up to 20 kt. Seas: 4 to 6 ft.",
       "evidence": [
        {
         "kind": "series",
         "tag": "Modeled",
         "source": "model_frames",
         "label": "Our hourly model at one point in this range (32.90N 118.70W)",
-        "summary": "Wind and seas within our thresholds 5 AM to 8 PM.",
+        "summary": "Wind and seas within our thresholds 5 AM to 9 AM; 10 AM to 8 PM.",
         "rows": [
          {
           "time": "5 AM",
           "level": "within",
-          "text": "wind 13 kt from N, waves 3.1 ft at 11 s"
+          "text": "wind 9 kt from N, waves 3.1 ft at 11 s"
          },
          {
           "time": "6 AM",
           "level": "within",
-          "text": "wind 11 kt from NNE, waves 2.9 ft at 11 s"
+          "text": "wind 10 kt from NNE, waves 2.9 ft at 11 s"
          },
          {
           "time": "7 AM",
           "level": "within",
-          "text": "wind 9 kt from NNE, waves 2.9 ft at 11 s"
+          "text": "wind 12 kt from NNE, waves 2.9 ft at 11 s"
          },
          {
           "time": "8 AM",
@@ -2345,58 +2337,58 @@
          },
          {
           "time": "9 AM",
-          "level": "within",
-          "text": "wind 12 kt from NE, waves 2.8 ft at 11 s"
+          "level": "marginal",
+          "text": "wind 20 kt from ENE, waves 2.8 ft at 11 s"
          },
          {
           "time": "10 AM",
           "level": "within",
-          "text": "wind 10 kt from NE, waves 2.6 ft at 11 s"
+          "text": "wind 13 kt from NE, waves 2.6 ft at 11 s"
          },
          {
           "time": "11 AM",
           "level": "within",
-          "text": "wind 6 kt from ENE, waves 2.6 ft at 11 s"
+          "text": "wind 9 kt from NNE, waves 2.6 ft at 11 s"
          },
          {
           "time": "12 PM",
           "level": "within",
-          "text": "wind 3 kt from ENE, waves 2.6 ft at 11 s"
+          "text": "wind 8 kt from N, waves 2.6 ft at 11 s"
          },
          {
           "time": "1 PM",
           "level": "within",
-          "text": "wind 3 kt from ENE, waves 2.6 ft at 17 s"
+          "text": "wind 4 kt from N, waves 2.6 ft at 17 s"
          },
          {
           "time": "2 PM",
           "level": "within",
-          "text": "wind 3 kt from SSE, waves 2.5 ft at 17 s"
+          "text": "wind 3 kt from NE, waves 2.5 ft at 17 s"
          },
          {
           "time": "3 PM",
           "level": "within",
-          "text": "wind 1 kt from WSW, waves 2.6 ft at 17 s"
+          "text": "wind 4 kt from E, waves 2.6 ft at 17 s"
          },
          {
           "time": "4 PM",
           "level": "within",
-          "text": "wind 2 kt from WSW, waves 2.6 ft at 16 s"
+          "text": "wind 3 kt from NE, waves 2.6 ft at 16 s"
          },
          {
           "time": "5 PM",
           "level": "within",
-          "text": "wind 5 kt from NNW, waves 2.6 ft at 16 s"
+          "text": "wind 6 kt from NNE, waves 2.6 ft at 16 s"
          },
          {
           "time": "6 PM",
           "level": "within",
-          "text": "wind 8 kt from NNW, waves 2.6 ft at 16 s"
+          "text": "wind 7 kt from NNE, waves 2.6 ft at 16 s"
          },
          {
           "time": "7 PM",
           "level": "within",
-          "text": "wind 8 kt from NNW, waves 2.6 ft at 15 s"
+          "text": "wind 8 kt from N, waves 2.6 ft at 15 s"
          }
         ]
        },
@@ -2405,21 +2397,21 @@
         "label": "NWS forecaster's synopsis",
         "tag": "Rule",
         "source": "cwf_lox",
-        "text": "At 21Z or 1 PM PST, a 1033 mb surface high was Southern California. Gusty NW to NE winds with hazardous seas will be common through the weekend, especially for the near shore waters from Oxnard to Santa Monica."
+        "text": "At 03Z or 7 PM PST, a 1032 mb surface high was the Southern California Bight."
        },
        {
         "kind": "obs",
-        "label": "Buoy 46086 San Clemente Basin, 5:40 PM",
+        "label": "Buoy 46086 San Clemente Basin, 7:40 PM",
         "tag": "Observed",
         "source": "buoy_46086",
-        "text": "waves 6.6 ft, swell 5.9 ft at 11 s WNW, wind waves 1.6 ft at 4 s, wind 10 kt from N, gusts 14"
+        "text": "waves 5.9 ft, swell 5.6 ft at 12 s WNW, wind waves 1.6 ft at 4 s, wind 10 kt from N, gusts 14"
        },
        {
         "kind": "obs",
-        "label": "Buoy 46047 Tanner Bank, 5:30 PM",
+        "label": "Buoy 46047 Tanner Bank, 7:40 PM",
         "tag": "Observed",
         "source": "buoy_46047",
-        "text": "waves 7.9 ft, swell 7.5 ft at 11 s WNW, wind waves 2.0 ft at 4 s, wind 10 kt from N, gusts 12, water 64.2°F"
+        "text": "waves 7.9 ft, swell 7.5 ft at 11 s NW, wind waves 2.0 ft at 4 s, wind 10 kt from N, gusts 12, water 64.0°F"
        }
       ]
      }
@@ -2469,61 +2461,61 @@
         {
          "time": "10 AM",
          "level": "within",
-         "text": "wind 2 kt from SSE, waves 2.0 ft at 11 s"
+         "text": "wind 4 kt from ENE, waves 2.0 ft at 11 s"
         },
         {
          "time": "11 AM",
          "level": "within",
-         "text": "wind 1 kt from ESE, waves 2.0 ft at 11 s"
+         "text": "wind 2 kt from ENE, waves 2.0 ft at 11 s"
         },
         {
          "time": "12 PM",
          "level": "within",
-         "text": "wind 3 kt from WSW, waves 2.0 ft at 12 s"
+         "text": "wind 1 kt from ENE, waves 2.0 ft at 12 s"
         },
         {
          "time": "1 PM",
          "level": "within",
-         "text": "wind 3 kt from W, waves 1.9 ft at 12 s"
+         "text": "wind 2 kt from SW, waves 1.9 ft at 12 s"
         },
         {
          "time": "2 PM",
          "level": "within",
-         "text": "wind 14 kt from N, waves 1.9 ft at 12 s"
+         "text": "wind 3 kt from W, waves 1.9 ft at 12 s"
         },
         {
          "time": "3 PM",
          "level": "within",
-         "text": "wind 13 kt from N, waves 1.7 ft at 12 s"
+         "text": "wind 5 kt from NW, waves 1.7 ft at 12 s"
         },
         {
          "time": "4 PM",
          "level": "within",
-         "text": "wind 14 kt from N, waves 1.7 ft at 12 s"
+         "text": "wind 11 kt from NNW, waves 1.7 ft at 12 s"
         },
         {
          "time": "5 PM",
          "level": "within",
-         "text": "wind 14 kt from N, waves 1.7 ft at 12 s"
+         "text": "wind 12 kt from N, waves 1.7 ft at 12 s"
         },
         {
          "time": "6 PM",
          "level": "within",
-         "text": "wind 12 kt from NNE, waves 1.7 ft at 15 s"
+         "text": "wind 12 kt from N, waves 1.7 ft at 15 s"
         },
         {
          "time": "7 PM",
          "level": "within",
-         "text": "wind 9 kt from ENE, waves 1.7 ft at 15 s"
+         "text": "wind 12 kt from NNE, waves 1.7 ft at 15 s"
         }
        ]
       },
       {
        "kind": "obs",
-       "label": "Buoy 46232 Point Loma South, 5:26 PM",
+       "label": "Buoy 46232 Point Loma South, 7:26 PM",
        "tag": "Observed",
        "source": "buoy_46232",
-       "text": "waves 4.6 ft, swell 3.0 ft at 10 s W, wind waves 3.6 ft at 9 s, water 71.1°F"
+       "text": "waves 5.2 ft, swell 3.6 ft at 12 s WNW, wind waves 3.9 ft at 10 s, water 71.2°F"
       }
      ]
     },
@@ -2542,7 +2534,7 @@
         {
          "time": "5 AM",
          "level": "within",
-         "text": "wind 4 kt from ENE, waves 1.4 ft at 14 s"
+         "text": "wind 5 kt from E, waves 1.4 ft at 14 s"
         },
         {
          "time": "6 AM",
@@ -2552,76 +2544,76 @@
         {
          "time": "7 AM",
          "level": "within",
-         "text": "wind 7 kt from E, waves 1.4 ft at 14 s"
+         "text": "wind 5 kt from E, waves 1.4 ft at 14 s"
         },
         {
          "time": "8 AM",
          "level": "within",
-         "text": "wind 6 kt from E, waves 1.2 ft at 14 s"
+         "text": "wind 4 kt from SE, waves 1.2 ft at 14 s"
         },
         {
          "time": "9 AM",
          "level": "within",
-         "text": "wind 4 kt from E, waves 1.2 ft at 14 s"
+         "text": "wind 4 kt from SE, waves 1.2 ft at 14 s"
         },
         {
          "time": "10 AM",
          "level": "within",
-         "text": "wind 4 kt from ENE, waves 1.2 ft at 14 s"
+         "text": "wind 3 kt from ESE, waves 1.2 ft at 14 s"
         },
         {
          "time": "11 AM",
          "level": "within",
-         "text": "wind 7 kt from ENE, waves 1.2 ft at 14 s"
+         "text": "wind 2 kt from N, waves 1.2 ft at 14 s"
         },
         {
          "time": "12 PM",
          "level": "within",
-         "text": "wind 4 kt from ESE, waves 1.2 ft at 14 s"
+         "text": "wind 1 kt from WNW, waves 1.2 ft at 14 s"
         },
         {
          "time": "1 PM",
          "level": "within",
-         "text": "wind 7 kt from NNW, waves 1.2 ft at 14 s"
+         "text": "wind 8 kt from N, waves 1.2 ft at 14 s"
         },
         {
          "time": "2 PM",
          "level": "within",
-         "text": "wind 11 kt from NNW, waves 1.2 ft at 14 s"
+         "text": "wind 14 kt from N, waves 1.2 ft at 14 s"
         },
         {
          "time": "3 PM",
          "level": "within",
-         "text": "wind 13 kt from NNW, waves 1.2 ft at 14 s"
+         "text": "wind 14 kt from N, waves 1.2 ft at 14 s"
         },
         {
          "time": "4 PM",
          "level": "within",
-         "text": "wind 13 kt from NNW, waves 1.2 ft at 14 s"
+         "text": "wind 14 kt from N, waves 1.2 ft at 14 s"
         },
         {
          "time": "5 PM",
          "level": "within",
-         "text": "wind 12 kt from NNW, waves 1.2 ft at 14 s"
+         "text": "wind 13 kt from N, waves 1.2 ft at 14 s"
         },
         {
          "time": "6 PM",
          "level": "within",
-         "text": "wind 11 kt from NNW, waves 1.2 ft at 18 s"
+         "text": "wind 11 kt from NNE, waves 1.2 ft at 18 s"
         },
         {
          "time": "7 PM",
          "level": "within",
-         "text": "wind 11 kt from NNW, waves 1.2 ft at 18 s"
+         "text": "wind 4 kt from NE, waves 1.2 ft at 18 s"
         }
        ]
       },
       {
        "kind": "obs",
-       "label": "Buoy 46232 Point Loma South, 5:26 PM",
+       "label": "Buoy 46232 Point Loma South, 7:26 PM",
        "tag": "Observed",
        "source": "buoy_46232",
-       "text": "waves 4.6 ft, swell 3.0 ft at 10 s W, wind waves 3.6 ft at 9 s, water 71.1°F"
+       "text": "waves 5.2 ft, swell 3.6 ft at 12 s WNW, wind waves 3.9 ft at 10 s, water 71.2°F"
       }
      ]
     }
@@ -2629,7 +2621,21 @@
    "current": "Current is not measured at dive depth by any public feed. Within our thresholds up to 0.5 kt; 0.5-1 kt needs descent and trail lines; over 1 kt only with training; 2 kt is beyond anyone's ability to hold position (DAN). 1 kt is about 1.7 ft per second."
   },
   "freedive": "Solo freediving is outside our thresholds in any conditions: one up, one down. Never hyperventilate. Size exposure protection for the bottom temperature, not the surface.",
-  "headlines": [],
+  "headlines": [
+   {
+    "event": "Small Craft Advisory",
+    "area": "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands",
+    "zones": [
+     "PZZ655"
+    ],
+    "from": "8:05 PM Dec 13",
+    "until": "12:00 PM Dec 14",
+    "headline": "Small Craft Advisory issued December 13 at 8:05PM PST until December 14 at 12:00PM PST by NWS Los Angeles/Oxnard CA",
+    "description": "* WHAT...Hazardous sea conditions.\n\n* WHERE...Inner waters from Point Mugu to San Mateo Pt. CA\nincluding Santa Catalina and Anacapa Islands.\n\n* WHEN...Until noon PST Monday.\n\n* IMPACTS...Conditions will be hazardous to small craft.\n\n* ADDITIONAL DETAILS...See the Coastal Waters Forecast (CWFLOX)\nfor more.",
+    "instruction": "Inexperienced mariners, especially those operating smaller\nvessels, should avoid navigating in hazardous conditions.",
+    "where": "LA inner waters and Catalina"
+   }
+  ],
   "levels": {
    "within": "Within our thresholds",
    "marginal": "Marginal",
@@ -2643,19 +2649,19 @@
     "id": "46254",
     "name": "Scripps Nearshore (La Jolla)",
     "status": "ok",
-    "observed": "5:26 PM",
+    "observed": "7:26 PM",
     "age_h": 0.8,
     "nearshore": true,
-    "wave_ft": 2.0,
+    "wave_ft": 2.3,
     "temp_f": 71.1,
     "swell": {
-     "ft": 1.0,
-     "s": 12.5,
+     "ft": 1.3,
+     "s": 11.8,
      "dir": "WNW"
     },
     "wind_waves": {
      "ft": 2.0,
-     "s": 9.1,
+     "s": 9.9,
      "dir": "WNW"
     }
    },
@@ -2663,19 +2669,19 @@
     "id": "46232",
     "name": "Point Loma South",
     "status": "ok",
-    "observed": "5:26 PM",
+    "observed": "7:26 PM",
     "age_h": 0.8,
     "nearshore": true,
-    "wave_ft": 4.6,
-    "temp_f": 71.1,
+    "wave_ft": 5.2,
+    "temp_f": 71.2,
     "swell": {
-     "ft": 3.0,
-     "s": 10.5,
-     "dir": "W"
+     "ft": 3.6,
+     "s": 12.5,
+     "dir": "WNW"
     },
     "wind_waves": {
-     "ft": 3.6,
-     "s": 9.1,
+     "ft": 3.9,
+     "s": 9.9,
      "dir": "W"
     }
    },
@@ -2683,14 +2689,34 @@
     "id": "46258",
     "name": "Mission Bay West",
     "status": "ok",
-    "observed": "5:26 PM",
+    "observed": "7:26 PM",
     "age_h": 0.8,
     "nearshore": true,
     "wave_ft": 3.3,
-    "temp_f": 70.5,
+    "temp_f": 70.7,
     "swell": {
+     "ft": 2.0,
+     "s": 10.5,
+     "dir": "W"
+    },
+    "wind_waves": {
      "ft": 2.6,
-     "s": 12.5,
+     "s": 9.9,
+     "dir": "WNW"
+    }
+   },
+   {
+    "id": "46225",
+    "name": "Torrey Pines Outer",
+    "status": "ok",
+    "observed": "7:26 PM",
+    "age_h": 0.8,
+    "nearshore": true,
+    "wave_ft": 3.3,
+    "temp_f": 70.7,
+    "swell": {
+     "ft": 2.3,
+     "s": 11.8,
      "dir": "WNW"
     },
     "wind_waves": {
@@ -2700,106 +2726,86 @@
     }
    },
    {
-    "id": "46225",
-    "name": "Torrey Pines Outer",
-    "status": "ok",
-    "observed": "5:26 PM",
-    "age_h": 0.8,
-    "nearshore": true,
-    "wave_ft": 3.0,
-    "temp_f": 70.7,
-    "swell": {
-     "ft": 2.0,
-     "s": 12.5,
-     "dir": "W"
-    },
-    "wind_waves": {
-     "ft": 2.0,
-     "s": 8.3,
-     "dir": "W"
-    }
-   },
-   {
     "id": "46253",
     "name": "San Pedro South",
     "status": "ok",
-    "observed": "5:26 PM",
+    "observed": "7:26 PM",
     "age_h": 0.8,
     "nearshore": true,
-    "wave_ft": 3.0,
+    "wave_ft": 2.6,
     "temp_f": 71.2,
     "swell": {
      "ft": 2.0,
-     "s": 11.8,
+     "s": 10.5,
      "dir": "W"
     },
     "wind_waves": {
-     "ft": 2.3,
-     "s": 9.1,
-     "dir": "W"
+     "ft": 2.0,
+     "s": 9.9,
+     "dir": "WNW"
     }
    },
    {
     "id": "46086",
     "name": "San Clemente Basin",
     "status": "ok",
-    "observed": "5:40 PM",
-    "age_h": 0.6,
+    "observed": "7:40 PM",
+    "age_h": 0.5,
     "nearshore": false,
-    "wave_ft": 6.6,
+    "wave_ft": 5.9,
     "temp_f": null,
     "swell": {
-     "ft": 5.9,
-     "s": 11.4,
+     "ft": 5.6,
+     "s": 12.1,
      "dir": "WNW"
     },
     "wind_waves": {
      "ft": 1.6,
-     "s": 4.0,
+     "s": 3.6,
      "dir": "NE"
     },
     "wind": {
      "kt": 10,
      "gust_kt": 14,
-     "from_deg": 360.0
+     "from_deg": 10.0
     }
    },
    {
     "id": "46047",
     "name": "Tanner Bank",
     "status": "ok",
-    "observed": "5:30 PM",
-    "age_h": 0.7,
+    "observed": "7:40 PM",
+    "age_h": 0.5,
     "nearshore": false,
     "wave_ft": 7.9,
-    "temp_f": 64.2,
+    "temp_f": 64.0,
     "swell": {
      "ft": 7.5,
-     "s": 11.4,
-     "dir": "WNW"
+     "s": 10.8,
+     "dir": "NW"
     },
     "wind_waves": {
      "ft": 2.0,
-     "s": 4.2,
+     "s": 4.0,
      "dir": "NNE"
     },
     "wind": {
      "kt": 10,
      "gust_kt": 12,
-     "from_deg": 350.0
+     "from_deg": 10.0
     }
    }
   ],
   "piers": [
    {
     "name": "Scripps Pier, La Jolla",
-    "temp_f": 70.7,
-    "observed": "6:06 PM"
+    "temp_f": 70.3,
+    "observed": "8:06 PM"
    },
    {
     "name": "San Diego Bay (Broadway Pier)",
-    "temp_f": 65.8,
-    "observed": "6:06 PM"
+    "temp_f": 65.7,
+    "observed": "8:06 PM"
    }
   ],
   "surf": {
@@ -2851,7 +2857,7 @@
     "zone": "PMZ009",
     "name": "Mexico: border to 30N within 60 nm (Coronados)",
     "status": "ok",
-    "issued": "1145 AM PST Sun Dec 13 2026",
+    "issued": "759 PM PST Sun Dec 13 2026",
     "url": "https://www.nhc.noaa.gov/text/MIAOFFPZ7.shtml",
     "headlines": [],
     "today": "N to NE winds 15 to 20 kt N of 31N, and N to NE 10 to 15 kt S of 31N. Seas 6 to 8 ft in NW swell. Period 12 seconds.",
@@ -2861,23 +2867,23 @@
     "zone": "PZZ655",
     "name": "Inner waters incl. Catalina",
     "status": "ok",
-    "issued": "133 PM PST Sun Dec 13 2026",
-    "url": "https://api.weather.gov/products/a7563ff0-f429-4104-80c0-1eeeaa889a9e",
+    "issued": "804 PM PST Sun Dec 13 2026",
+    "url": "https://api.weather.gov/products/79e7de99-b2c5-4190-b33b-2834a47cde1c",
     "headlines": [
      "SMALL CRAFT ADVISORY IN EFFECT THROUGH MONDAY MORNING"
     ],
-    "today": "Malibu to Santa Monica, N wind 15 to 25 kt becoming 10 to 20 kt after midnight. Otherwise, N wind 10 to 15 kt. Seas 3 to 5 ft. Wave Detail: N 2 ft at 6 seconds and NW 3 ft at 10 seconds.",
-    "tomorrow": "N wind 10 to 20 kt with gusts to 25 kt. Seas 3 to 4 ft. Wave Detail: W 2 ft at 11 seconds and S 2 ft at 16 seconds."
+    "today": "Malibu to Santa Monica, N wind 15 to 25 kt. Otherwise, N wind 10 to 15 kt becoming NE after midnight. Seas 2 to 3 ft. Wave Detail: N 2 ft at 5 seconds and NW 2 ft at 10 seconds.",
+    "tomorrow": "Malibu to Santa Monica and the San Pedro Channel, NE wind 15 to 25 kt becoming 10 to 20 kt in the afternoon. Otherwise, N wind 10 to 15 kt becoming NW 5 to 10 kt in the afternoon. Seas 2 to 3 ft. Wave Detail: NW 2 ft at 10 seconds."
    },
    {
     "zone": "PZZ676",
     "name": "Outer waters, Santa Cruz Island to San Clemente Island",
     "status": "ok",
-    "issued": "133 PM PST Sun Dec 13 2026",
-    "url": "https://api.weather.gov/products/a7563ff0-f429-4104-80c0-1eeeaa889a9e",
+    "issued": "804 PM PST Sun Dec 13 2026",
+    "url": "https://api.weather.gov/products/79e7de99-b2c5-4190-b33b-2834a47cde1c",
     "headlines": [],
-    "today": "NW wind 10 to 20 kt. Seas 6 to 8 ft. Wave Detail: N 2 ft at 7 seconds, E 2 ft at 9 seconds and NW 8 ft at 10 seconds.",
-    "tomorrow": "N wind 10 to 15 kt. Seas 5 to 7 ft. Wave Detail: N 2 ft at 5 seconds, NW 6 ft at 11 seconds and S 2 ft at 17 seconds."
+    "today": "NW wind 10 to 20 kt. Seas 6 to 8 ft. Wave Detail: N 2 ft at 6 seconds and NW 7 ft at 10 seconds.",
+    "tomorrow": "N wind 10 to 20 kt. Seas 4 to 6 ft. Wave Detail: NW 5 ft at 11 seconds."
    }
   ],
   "sst_field": {
@@ -2993,40 +2999,40 @@
      "site": "La Jolla Cove",
      "depth_ft": 33,
      "buoy": "46254",
-     "u_m_s": 0.28,
-     "u_ft_s": 0.9,
+     "u_m_s": 0.31,
+     "u_ft_s": 1.0,
      "level": "strong"
     },
     {
      "site": "La Jolla Canyon wall",
      "depth_ft": 66,
      "buoy": "46254",
-     "u_m_s": 0.17,
-     "u_ft_s": 0.5,
+     "u_m_s": 0.19,
+     "u_ft_s": 0.6,
      "level": "moderate"
     },
     {
      "site": "Point Loma kelp",
      "depth_ft": 49,
      "buoy": "46232",
-     "u_m_s": 0.45,
-     "u_ft_s": 1.5,
+     "u_m_s": 0.55,
+     "u_ft_s": 1.8,
      "level": "strong"
     },
     {
      "site": "Wreck Alley",
      "depth_ft": 66,
      "buoy": "46258",
-     "u_m_s": 0.29,
-     "u_ft_s": 1.0,
+     "u_m_s": 0.26,
+     "u_ft_s": 0.8,
      "level": "strong"
     },
     {
      "site": "Laguna Beach coves",
      "depth_ft": 33,
      "buoy": "46253",
-     "u_m_s": 0.39,
-     "u_ft_s": 1.3,
+     "u_m_s": 0.37,
+     "u_ft_s": 1.2,
      "level": "strong"
     }
    ],
@@ -3068,9 +3074,9 @@
    "ref_f": 70.1
   },
   "best_bet": {
-   "site": "La Jolla Shores",
+   "site": "Laguna Beach",
    "level": "within",
-   "text": "Best bet from shore: La Jolla Shores (within our thresholds, with sets around 1 ft at the entry in the CDIP model)."
+   "text": "Best bet from shore: Laguna Beach (within our thresholds)."
   },
   "hunting_vis": {
    "level": "within",
@@ -3091,7 +3097,7 @@
    "id": "alerts",
    "label": "NWS active alerts",
    "url": "https://api.weather.gov/alerts/active?zone=CAZ043,CAZ552,PZZ655,PZZ676,PZZ740,PZZ745",
-   "time_utc": "2026-12-14T02:14Z",
+   "time_utc": "2026-12-14T04:12Z",
    "age_h": 0.0,
    "error": null,
    "status": "ok"
@@ -3101,16 +3107,16 @@
    "label": "NWS Coastal Waters Forecast (SGX)",
    "url": "https://api.weather.gov/products/833da99b-11fb-4f3e-921c-ecc7ba07214b",
    "time_utc": "2026-12-13T20:49Z",
-   "age_h": 5.4,
+   "age_h": 7.4,
    "error": null,
    "status": "ok"
   },
   {
    "id": "cwf_lox",
    "label": "NWS Coastal Waters Forecast (LOX)",
-   "url": "https://api.weather.gov/products/a7563ff0-f429-4104-80c0-1eeeaa889a9e",
-   "time_utc": "2026-12-13T21:33Z",
-   "age_h": 4.7,
+   "url": "https://api.weather.gov/products/79e7de99-b2c5-4190-b33b-2834a47cde1c",
+   "time_utc": "2026-12-14T04:04Z",
+   "age_h": 0.1,
    "error": null,
    "status": "ok"
   },
@@ -3119,7 +3125,7 @@
    "label": "NWS Surf Zone Forecast (SGX)",
    "url": "https://api.weather.gov/products/ee5ae2cb-1735-4c6f-9bd5-d6187b9592ba",
    "time_utc": "2026-12-13T20:38Z",
-   "age_h": 5.6,
+   "age_h": 7.6,
    "error": null,
    "status": "ok"
   },
@@ -3127,8 +3133,8 @@
    "id": "off_nhc",
    "label": "NHC Offshore Waters Forecast (Mexico, OFFPZ7)",
    "url": "https://www.nhc.noaa.gov/text/MIAOFFPZ7.shtml",
-   "time_utc": "2026-12-13T19:45Z",
-   "age_h": 6.5,
+   "time_utc": "2026-12-14T03:59Z",
+   "age_h": 0.2,
    "error": null,
    "status": "ok"
   },
@@ -3136,7 +3142,7 @@
    "id": "buoy_46254",
    "label": "Buoy 46254 Scripps Nearshore (La Jolla)",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46254",
-   "time_utc": "2026-12-14T01:26Z",
+   "time_utc": "2026-12-14T03:26Z",
    "age_h": 0.8,
    "error": null,
    "status": "ok"
@@ -3145,7 +3151,7 @@
    "id": "buoy_46232",
    "label": "Buoy 46232 Point Loma South",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46232",
-   "time_utc": "2026-12-14T01:26Z",
+   "time_utc": "2026-12-14T03:26Z",
    "age_h": 0.8,
    "error": null,
    "status": "ok"
@@ -3154,7 +3160,7 @@
    "id": "buoy_46258",
    "label": "Buoy 46258 Mission Bay West",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46258",
-   "time_utc": "2026-12-14T01:26Z",
+   "time_utc": "2026-12-14T03:26Z",
    "age_h": 0.8,
    "error": null,
    "status": "ok"
@@ -3163,7 +3169,7 @@
    "id": "buoy_46225",
    "label": "Buoy 46225 Torrey Pines Outer",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46225",
-   "time_utc": "2026-12-14T01:26Z",
+   "time_utc": "2026-12-14T03:26Z",
    "age_h": 0.8,
    "error": null,
    "status": "ok"
@@ -3172,7 +3178,7 @@
    "id": "buoy_46253",
    "label": "Buoy 46253 San Pedro South",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46253",
-   "time_utc": "2026-12-14T01:26Z",
+   "time_utc": "2026-12-14T03:26Z",
    "age_h": 0.8,
    "error": null,
    "status": "ok"
@@ -3181,8 +3187,8 @@
    "id": "buoy_46086",
    "label": "Buoy 46086 San Clemente Basin",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46086",
-   "time_utc": "2026-12-14T01:40Z",
-   "age_h": 0.6,
+   "time_utc": "2026-12-14T03:40Z",
+   "age_h": 0.5,
    "error": null,
    "status": "ok"
   },
@@ -3190,8 +3196,8 @@
    "id": "buoy_46047",
    "label": "Buoy 46047 Tanner Bank",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46047",
-   "time_utc": "2026-12-14T01:30Z",
-   "age_h": 0.7,
+   "time_utc": "2026-12-14T03:40Z",
+   "age_h": 0.5,
    "error": null,
    "status": "ok"
   },
@@ -3199,7 +3205,7 @@
    "id": "coops_9410230",
    "label": "NOAA CO-OPS Scripps Pier, La Jolla",
    "url": "https://tidesandcurrents.noaa.gov/stationhome.html?id=9410230",
-   "time_utc": "2026-12-14T02:06Z",
+   "time_utc": "2026-12-14T04:06Z",
    "age_h": 0.1,
    "error": null,
    "status": "ok"
@@ -3208,7 +3214,7 @@
    "id": "coops_9410170",
    "label": "NOAA CO-OPS San Diego Bay (Broadway Pier)",
    "url": "https://tidesandcurrents.noaa.gov/stationhome.html?id=9410170",
-   "time_utc": "2026-12-14T02:06Z",
+   "time_utc": "2026-12-14T04:06Z",
    "age_h": 0.1,
    "error": null,
    "status": "ok"
@@ -3217,7 +3223,7 @@
    "id": "rain",
    "label": "Rain gauge, San Diego airport (KSAN) (IEM daily climate)",
    "url": "https://mesonet.agron.iastate.edu/sites/site.php?station=SAN&network=CA_ASOS",
-   "time_utc": "2026-12-14T02:14Z",
+   "time_utc": "2026-12-14T04:12Z",
    "age_h": 0.0,
    "error": null,
    "status": "ok"
@@ -3227,7 +3233,7 @@
    "label": "NOAA CPC ENSO diagnostic discussion",
    "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml",
    "time_utc": "2026-12-10T00:00Z",
-   "age_h": 98.2,
+   "age_h": 100.2,
    "error": null,
    "status": "ok"
   },
@@ -3236,7 +3242,7 @@
    "label": "ShoudiDive layer manifest",
    "url": "/data/manifest.json",
    "time_utc": "2026-12-13T18:09Z",
-   "age_h": 8.1,
+   "age_h": 10.1,
    "error": null,
    "status": "ok"
   },
@@ -3245,7 +3251,7 @@
    "label": "NOAA CO-OPS tide predictions (ShoudiDive tides.json)",
    "url": "/data/tides.json",
    "time_utc": "2026-12-13T18:10Z",
-   "age_h": 8.1,
+   "age_h": 10.0,
    "error": null,
    "status": "ok"
   },
@@ -3254,7 +3260,7 @@
    "label": "ShoudiDive water-column heuristic",
    "url": "/data/viz_column_spots.json",
    "time_utc": "2026-12-13T18:12Z",
-   "age_h": 8.0,
+   "age_h": 10.0,
    "error": null,
    "status": "ok"
   },
@@ -3263,7 +3269,7 @@
    "label": "Dive-shop condition posts (ShoudiDive ground-truth ingest)",
    "url": "/pipeline/validation/data/observations.jsonl",
    "time_utc": "2026-12-14T00:52Z",
-   "age_h": 1.4,
+   "age_h": 3.3,
    "error": null,
    "status": "ok"
   },
@@ -3272,7 +3278,7 @@
    "label": "CDIP MOP nearshore wave model, point D0482",
    "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/model/MOP_alongshore/D0482_forecast.nc.html",
    "time_utc": "2026-12-14T01:03Z",
-   "age_h": 1.2,
+   "age_h": 3.1,
    "error": null,
    "status": "ok"
   },
@@ -3281,7 +3287,7 @@
    "label": "CDIP MOP nearshore wave model, point D0500",
    "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/model/MOP_alongshore/D0500_forecast.nc.html",
    "time_utc": "2026-12-14T01:03Z",
-   "age_h": 1.2,
+   "age_h": 3.1,
    "error": null,
    "status": "ok"
   },
@@ -3290,7 +3296,7 @@
    "label": "CDIP MOP nearshore wave model, point D0324",
    "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/model/MOP_alongshore/D0324_forecast.nc.html",
    "time_utc": "2026-12-14T01:02Z",
-   "age_h": 1.2,
+   "age_h": 3.2,
    "error": null,
    "status": "ok"
   },
@@ -3299,7 +3305,7 @@
    "label": "CDIP MOP nearshore wave model, point OC283",
    "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/model/MOP_alongshore/OC283_forecast.nc.html",
    "time_utc": "2026-12-14T01:08Z",
-   "age_h": 1.1,
+   "age_h": 3.1,
    "error": null,
    "status": "ok"
   },
@@ -3308,7 +3314,7 @@
    "label": "Spray glider temperature profile (Scripps CUGN via IOOS Glider DAC)",
    "url": "https://gliders.ioos.us/erddap/tabledap/sp207-20261123T1915.html",
    "time_utc": "2026-12-13T21:30Z",
-   "age_h": 4.7,
+   "age_h": 6.7,
    "error": null,
    "status": "ok"
   },
@@ -3316,7 +3322,7 @@
    "id": "fleet_now",
    "label": "Fleet Tracks live AIS positions (fleet-live branch)",
    "url": "https://shouldidive.com/fleet/#view=live",
-   "time_utc": "2026-12-14T02:07Z",
+   "time_utc": "2026-12-14T04:05Z",
    "age_h": 0.1,
    "error": null,
    "status": "ok"
@@ -3326,7 +3332,7 @@
    "label": "Buoy 46254 Scripps Nearshore (La Jolla), last 45 days",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46254",
    "time_utc": "2026-12-14T00:00Z",
-   "age_h": 2.2,
+   "age_h": 4.2,
    "error": null,
    "status": "ok"
   },
@@ -3335,7 +3341,7 @@
    "label": "Buoy 46232 Point Loma South, last 45 days",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46232",
    "time_utc": "2026-12-14T00:00Z",
-   "age_h": 2.2,
+   "age_h": 4.2,
    "error": null,
    "status": "ok"
   },
@@ -3344,7 +3350,7 @@
    "label": "Buoy 46086 San Clemente Basin, last 45 days",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46086",
    "time_utc": "2026-12-14T00:00Z",
-   "age_h": 2.2,
+   "age_h": 4.2,
    "error": null,
    "status": "ok"
   },
@@ -3353,7 +3359,7 @@
    "label": "Buoy 46047 Tanner Bank, last 45 days",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46047",
    "time_utc": "2026-12-14T00:00Z",
-   "age_h": 2.2,
+   "age_h": 4.2,
    "error": null,
    "status": "ok"
   },
@@ -3362,7 +3368,7 @@
    "label": "Buoy 46253 San Pedro South, last 45 days",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46253",
    "time_utc": "2026-12-14T00:00Z",
-   "age_h": 2.2,
+   "age_h": 4.2,
    "error": null,
    "status": "ok"
   },
@@ -3371,7 +3377,7 @@
    "label": "Spray glider profiles, one a day for 10 days",
    "url": "https://gliders.ioos.us/erddap/",
    "time_utc": "2026-12-13T00:00Z",
-   "age_h": 26.2,
+   "age_h": 28.2,
    "error": null,
    "status": "ok"
   },
@@ -3380,7 +3386,7 @@
    "label": "NOAA CPC weekly Nino-3.4 anomaly (OISST, 1991-2020 base)",
    "url": "https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for",
    "time_utc": "2026-12-02T00:00Z",
-   "age_h": 290.2,
+   "age_h": 292.2,
    "error": null,
    "status": "ok"
   },
@@ -3388,7 +3394,7 @@
    "id": "season_curves",
    "label": "NDBC buoy history: this year, last year and the 10 years before",
    "url": "https://www.ndbc.noaa.gov/historical_data.shtml",
-   "time_utc": "2026-12-14T02:14Z",
+   "time_utc": "2026-12-14T04:12Z",
    "age_h": 0.0,
    "error": null,
    "status": "ok"
@@ -3397,7 +3403,7 @@
    "id": "field_reports",
    "label": "Field reports sent in from the water (approved)",
    "url": null,
-   "time_utc": "2026-12-14T02:14Z",
+   "time_utc": "2026-12-14T04:12Z",
    "age_h": 0.0,
    "error": null,
    "status": "ok"
@@ -3406,8 +3412,8 @@
    "id": "dock_danawharf",
    "label": "Dana Wharf fish counts",
    "url": "https://danawharf.com/fish-counts/",
-   "time_utc": "2026-12-12T23:00Z",
-   "age_h": 27.2,
+   "time_utc": "2026-12-13T23:00Z",
+   "age_h": 5.2,
    "error": null,
    "status": "ok"
   },
@@ -3416,7 +3422,7 @@
    "label": "Davey's Locker fish counts",
    "url": "https://daveyslocker.com/fish-count/",
    "time_utc": "2026-12-12T23:00Z",
-   "age_h": 27.2,
+   "age_h": 29.2,
    "error": null,
    "status": "ok"
   },
@@ -3425,7 +3431,7 @@
    "label": "Everingham Bros bait report (San Diego Bay, Mission Bay, Dana Point)",
    "url": "https://baitbarge.com/bait-report",
    "time_utc": "2026-12-13T17:46Z",
-   "age_h": 8.5,
+   "age_h": 10.4,
    "error": null,
    "status": "ok"
   },
@@ -3433,7 +3439,7 @@
    "id": "model_frames",
    "label": "ShoudiDive hourly wind frames (HRRR/GFS/ECMWF blend)",
    "url": "/",
-   "time_utc": "2026-12-14T01:30Z",
+   "time_utc": "2026-12-14T03:30Z",
    "age_h": 0.7,
    "error": null,
    "status": "ok"
@@ -3443,7 +3449,7 @@
    "label": "ShoudiDive hourly wave frames (NOAA WaveWatch III)",
    "url": "/",
    "time_utc": "2026-12-13T18:13Z",
-   "age_h": 8.0,
+   "age_h": 10.0,
    "error": null,
    "status": "ok"
   }
@@ -4415,27 +4421,17 @@
   "fleet_now": {
    "at_sea": [
     {
-     "name": "Ava Foss",
-     "sog": 0.5,
+     "name": "Ty Woods",
+     "sog": 0,
      "stopped": true,
-     "lat": 33.904,
-     "lng": -118.454,
-     "spot": null,
-     "nm_from_sd": 94,
-     "t": "2026-12-14T01:57:34Z"
-    },
-    {
-     "name": "Malihini",
-     "sog": 6.2,
-     "stopped": false,
-     "lat": 32.675,
-     "lng": -117.462,
-     "spot": "178",
-     "nm_from_sd": 12,
-     "t": "2026-12-14T00:52:31Z"
+     "lat": 32.696,
+     "lng": -117.151,
+     "spot": "Point Loma kelp",
+     "nm_from_sd": 4,
+     "t": "2026-12-14T03:53:50Z"
     }
    ],
-   "fresh": "2026-12-14T02:07:05Z",
+   "fresh": "2026-12-14T04:05:02Z",
    "max_age_h": 3.0
   },
   "inshore": [
@@ -4511,24 +4507,24 @@
   "counts_note": "No dock counts: the network that publishes SoCal landing counts now forbids automated collection and republishing without a license."
  },
  "bottom_line": [
-  "Shore diving today: marginal at La Jolla Cove and Point Loma and Sunset Cliffs; within our thresholds at La Jolla Shores and Laguna Beach. The San Diego County surf forecast is 2 to 4 feet from 290°, with a moderate rip current risk.",
+  "Shore diving today: marginal at La Jolla Cove, La Jolla Shores, and Point Loma and Sunset Cliffs; within our thresholds at Laguna Beach. The San Diego County surf forecast is 2 to 4 feet from 290°, with a moderate rip current risk.",
   "By boat today: outside our thresholds for the Coronados, Catalina and the San Pedro Channel, and the outer islands; within our thresholds for San Diego inshore and the offshore banks.",
-  "Nearshore buoys read 70-71°F as of 5:26 PM; the latest satellite temperature map is from Dec 11."
+  "Nearshore buoys read 71°F as of 7:26 PM; the latest satellite temperature map is from Dec 11."
  ],
  "views": {
   "fishing": [
    "By boat today: outside our thresholds for the Coronados, Catalina and the San Pedro Channel, and the outer islands; within our thresholds for San Diego inshore and the offshore banks.",
    "Water at the named spots runs 66-71°F on the Dec 11 satellite map; the strongest break is near Cortes Bank, 1.9°F over 4.3 nm, warm side to the NE.",
    "Season and water both match today for bluefin tuna. That says the water is right, not that fish are there.",
-   "AIS shows 2 boats at sea in the last 3 hours, 1 of them stopped. Over the last three days the fleet stopped longest at 33.73N 118.14W."
+   "AIS shows 1 boats at sea in the last 3 hours, 1 of them stopped. Over the last three days the fleet stopped longest at 33.73N 118.14W."
   ],
   "diving": [
-   "Shore diving today: marginal at La Jolla Cove and Point Loma and Sunset Cliffs; within our thresholds at La Jolla Shores and Laguna Beach. The San Diego County surf forecast is 2 to 4 feet from 290°, with a moderate rip current risk.",
-   "Best bet from shore: La Jolla Shores (within our thresholds, with sets around 1 ft at the entry in the CDIP model). Just Get Wet (La Jolla dive shop) reported 10-15 ft at La Jolla Shores on Dec 13.",
+   "Shore diving today: marginal at La Jolla Cove, La Jolla Shores, and Point Loma and Sunset Cliffs; within our thresholds at Laguna Beach. The San Diego County surf forecast is 2 to 4 feet from 290°, with a moderate rip current risk.",
+   "Best bet from shore: Laguna Beach (within our thresholds). Just Get Wet (La Jolla dive shop) reported 10-15 ft at La Jolla Shores on Dec 13.",
    "Suit: 3-5 mm for most divers, sized for 70°F at 60 ft in the nearest glider profile. Kelp-bed bottoms can run colder when internal tides push cold water in. A glider 46 nm from San Diego measured 70°F at the surface and 70°F at 100 ft, with the sharpest drop near 259 ft (1:30 PM Dec 13)."
   ],
   "spearfishing": [
-   "Entries today: marginal at La Jolla Cove and Point Loma and Sunset Cliffs; within our thresholds at La Jolla Shores and Laguna Beach. The San Diego County surf forecast is 2 to 4 feet from 290°, with a moderate rip current risk.",
+   "Entries today: marginal at La Jolla Cove, La Jolla Shores, and Point Loma and Sunset Cliffs; within our thresholds at Laguna Beach. The San Diego County surf forecast is 2 to 4 feet from 290°, with a moderate rip current risk.",
    "Just Get Wet (La Jolla dive shop) reported 10-15 ft at La Jolla Shores on Dec 13: enough to hunt pelagics (15 ft or more).",
    "A glider 46 nm from San Diego measured 70°F at the surface and 70°F at 100 ft, with the sharpest drop near 259 ft (1:30 PM Dec 13). White seabass: Surface water is 71°F, above the 55-61°F the tagged fish used; offshore, the nearest glider puts the thermocline about 259 ft down, and the cooler water they favored sits below it. Open now: spiny lobster (by hand only)."
   ]
@@ -8812,8 +8808,8 @@
     {
      "date": "2026-12-13",
      "label": "Sun",
-     "wind_max_kt": 11,
-     "wind_dir": "NNE",
+     "wind_max_kt": 8,
+     "wind_dir": "NNW",
      "hs_max_ft": 1.5,
      "tp_s": 11
     },
@@ -8821,7 +8817,7 @@
      "date": "2026-12-14",
      "label": "Mon",
      "wind_max_kt": 9,
-     "wind_dir": "NNW",
+     "wind_dir": "N",
      "hs_max_ft": 0.9,
      "tp_s": 14
     },
@@ -9053,24 +9049,24 @@
     {
      "date": "2026-12-13",
      "label": "Sun",
-     "wind_max_kt": 12,
-     "wind_dir": "E",
+     "wind_max_kt": 11,
+     "wind_dir": "NNE",
      "hs_max_ft": 1.2,
      "tp_s": 12
     },
     {
      "date": "2026-12-14",
      "label": "Mon",
-     "wind_max_kt": 12,
-     "wind_dir": "NW",
+     "wind_max_kt": 11,
+     "wind_dir": "NNW",
      "hs_max_ft": 0.8,
      "tp_s": 14
     },
     {
      "date": "2026-12-15",
      "label": "Tue",
-     "wind_max_kt": 8,
-     "wind_dir": "SE",
+     "wind_max_kt": 7,
+     "wind_dir": "E",
      "hs_max_ft": 0.6,
      "tp_s": 18
     }
@@ -9308,15 +9304,15 @@
      "date": "2026-12-14",
      "label": "Mon",
      "wind_max_kt": 14,
-     "wind_dir": "NW",
+     "wind_dir": "N",
      "hs_max_ft": 0.8,
      "tp_s": 14
     },
     {
      "date": "2026-12-15",
      "label": "Tue",
-     "wind_max_kt": 8,
-     "wind_dir": "E",
+     "wind_max_kt": 10,
+     "wind_dir": "ENE",
      "hs_max_ft": 0.6,
      "tp_s": 18
     }
@@ -9554,24 +9550,24 @@
     {
      "date": "2026-12-13",
      "label": "Sun",
-     "wind_max_kt": 20,
-     "wind_dir": "E",
+     "wind_max_kt": 12,
+     "wind_dir": "ENE",
      "hs_max_ft": 3.1,
      "tp_s": 11
     },
     {
      "date": "2026-12-14",
      "label": "Mon",
-     "wind_max_kt": 10,
-     "wind_dir": "E",
+     "wind_max_kt": 14,
+     "wind_dir": "ENE",
      "hs_max_ft": 1.9,
      "tp_s": 14
     },
     {
      "date": "2026-12-15",
      "label": "Tue",
-     "wind_max_kt": 19,
-     "wind_dir": "ENE",
+     "wind_max_kt": 16,
+     "wind_dir": "E",
      "hs_max_ft": 1.5,
      "tp_s": 18
     }
@@ -9817,8 +9813,8 @@
     {
      "date": "2026-12-14",
      "label": "Mon",
-     "wind_max_kt": 7,
-     "wind_dir": "SE",
+     "wind_max_kt": 13,
+     "wind_dir": "E",
      "hs_max_ft": 1.4,
      "tp_s": 15
     },
@@ -9826,7 +9822,7 @@
      "date": "2026-12-15",
      "label": "Tue",
      "wind_max_kt": 7,
-     "wind_dir": "E",
+     "wind_dir": "ENE",
      "hs_max_ft": 1.2,
      "tp_s": 17
     }
@@ -10072,16 +10068,16 @@
     {
      "date": "2026-12-14",
      "label": "Mon",
-     "wind_max_kt": 9,
-     "wind_dir": "NNW",
+     "wind_max_kt": 6,
+     "wind_dir": "ENE",
      "hs_max_ft": 2.5,
      "tp_s": 11
     },
     {
      "date": "2026-12-15",
      "label": "Tue",
-     "wind_max_kt": 13,
-     "wind_dir": "ENE",
+     "wind_max_kt": 8,
+     "wind_dir": "E",
      "hs_max_ft": 2.3,
      "tp_s": 14
     }
@@ -10313,7 +10309,7 @@
     {
      "date": "2026-12-14",
      "label": "Mon",
-     "wind_max_kt": 13,
+     "wind_max_kt": 12,
      "wind_dir": "NE",
      "hs_max_ft": 2.2,
      "tp_s": 14
@@ -10321,7 +10317,7 @@
     {
      "date": "2026-12-15",
      "label": "Tue",
-     "wind_max_kt": 9,
+     "wind_max_kt": 8,
      "wind_dir": "E",
      "hs_max_ft": 1.9,
      "tp_s": 17
@@ -10555,7 +10551,7 @@
     {
      "date": "2026-12-14",
      "label": "Mon",
-     "wind_max_kt": 17,
+     "wind_max_kt": 13,
      "wind_dir": "N",
      "hs_max_ft": 1.4,
      "tp_s": 15
@@ -10563,7 +10559,7 @@
     {
      "date": "2026-12-15",
      "label": "Tue",
-     "wind_max_kt": 12,
+     "wind_max_kt": 9,
      "wind_dir": "E",
      "hs_max_ft": 1.2,
      "tp_s": 18
@@ -10797,16 +10793,16 @@
     {
      "date": "2026-12-14",
      "label": "Mon",
-     "wind_max_kt": 11,
-     "wind_dir": "NNW",
+     "wind_max_kt": 18,
+     "wind_dir": "NE",
      "hs_max_ft": 1.2,
      "tp_s": 15
     },
     {
      "date": "2026-12-15",
      "label": "Tue",
-     "wind_max_kt": 9,
-     "wind_dir": "NE",
+     "wind_max_kt": 8,
+     "wind_dir": "NNE",
      "hs_max_ft": 1.1,
      "tp_s": 18
     }
@@ -11053,8 +11049,8 @@
     {
      "date": "2026-12-15",
      "label": "Tue",
-     "wind_max_kt": 8,
-     "wind_dir": "NNE",
+     "wind_max_kt": 7,
+     "wind_dir": "N",
      "hs_max_ft": 5.2,
      "tp_s": 14
     }
@@ -11288,15 +11284,15 @@
     {
      "date": "2026-12-13",
      "label": "Sun",
-     "wind_max_kt": 15,
-     "wind_dir": "ENE",
+     "wind_max_kt": 11,
+     "wind_dir": "N",
      "hs_max_ft": 4.6,
      "tp_s": 11
     },
     {
      "date": "2026-12-14",
      "label": "Mon",
-     "wind_max_kt": 13,
+     "wind_max_kt": 12,
      "wind_dir": "N",
      "hs_max_ft": 2.9,
      "tp_s": 11
@@ -11304,8 +11300,8 @@
     {
      "date": "2026-12-15",
      "label": "Tue",
-     "wind_max_kt": 15,
-     "wind_dir": "E",
+     "wind_max_kt": 13,
+     "wind_dir": "NNW",
      "hs_max_ft": 2.5,
      "tp_s": 14
     }
@@ -11533,15 +11529,15 @@
     {
      "date": "2026-12-13",
      "label": "Sun",
-     "wind_max_kt": 26,
-     "wind_dir": "ENE",
+     "wind_max_kt": 22,
+     "wind_dir": "NE",
      "hs_max_ft": 6.2,
      "tp_s": 12
     },
     {
      "date": "2026-12-14",
      "label": "Mon",
-     "wind_max_kt": 21,
+     "wind_max_kt": 22,
      "wind_dir": "NE",
      "hs_max_ft": 4.2,
      "tp_s": 11
@@ -11549,7 +11545,7 @@
     {
      "date": "2026-12-15",
      "label": "Tue",
-     "wind_max_kt": 20,
+     "wind_max_kt": 18,
      "wind_dir": "NE",
      "hs_max_ft": 3.4,
      "tp_s": 14
@@ -11893,7 +11889,7 @@
      },
      {
       "date": "2026-12-14",
-      "temp_f": 71.1,
+      "temp_f": 71.0,
       "wave_ft": 2.2,
       "wave_max_ft": 2.3,
       "period_s": 12
@@ -12214,9 +12210,9 @@
      },
      {
       "date": "2026-12-14",
-      "temp_f": 71.0,
-      "wave_ft": 4.8,
-      "wave_max_ft": 4.9,
+      "temp_f": 71.1,
+      "wave_ft": 5.0,
+      "wave_max_ft": 5.2,
       "period_s": 12
      }
     ]
@@ -12533,11 +12529,11 @@
      },
      {
       "date": "2026-12-14",
-      "wave_ft": 6.8,
+      "wave_ft": 6.4,
       "wave_max_ft": 6.9,
-      "period_s": 13,
-      "wind_max_kt": 10,
-      "wind_mean_kt": 9
+      "period_s": 12,
+      "wind_max_kt": 12,
+      "wind_mean_kt": 10
      }
     ]
    },
@@ -12943,12 +12939,12 @@
      },
      {
       "date": "2026-12-14",
-      "temp_f": 64.2,
-      "wave_ft": 8.0,
+      "temp_f": 64.1,
+      "wave_ft": 7.8,
       "wave_max_ft": 8.5,
-      "period_s": 12,
+      "period_s": 11,
       "wind_max_kt": 10,
-      "wind_mean_kt": 8
+      "wind_mean_kt": 9
      }
     ]
    },
@@ -13267,7 +13263,7 @@
      {
       "date": "2026-12-14",
       "temp_f": 71.2,
-      "wave_ft": 3.1,
+      "wave_ft": 3.0,
       "wave_max_ft": 3.3,
       "period_s": 12
      }
@@ -14252,10 +14248,24 @@
    },
    {
     "office": "Los Angeles / Channel Islands (NWS)",
-    "text": "At 21Z or 1 PM PST, a 1033 mb surface high was Southern California. Gusty NW to NE winds with hazardous seas will be common through the weekend, especially for the near shore waters from Oxnard to Santa Monica."
+    "text": "At 03Z or 7 PM PST, a 1032 mb surface high was the Southern California Bight."
    }
   ],
-  "headlines": [],
+  "headlines": [
+   {
+    "event": "Small Craft Advisory",
+    "area": "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands",
+    "zones": [
+     "PZZ655"
+    ],
+    "from": "8:05 PM Dec 13",
+    "until": "12:00 PM Dec 14",
+    "headline": "Small Craft Advisory issued December 13 at 8:05PM PST until December 14 at 12:00PM PST by NWS Los Angeles/Oxnard CA",
+    "description": "* WHAT...Hazardous sea conditions.\n\n* WHERE...Inner waters from Point Mugu to San Mateo Pt. CA\nincluding Santa Catalina and Anacapa Islands.\n\n* WHEN...Until noon PST Monday.\n\n* IMPACTS...Conditions will be hazardous to small craft.\n\n* ADDITIONAL DETAILS...See the Coastal Waters Forecast (CWFLOX)\nfor more.",
+    "instruction": "Inexperienced mariners, especially those operating smaller\nvessels, should avoid navigating in hazardous conditions.",
+    "where": "LA inner waters and Catalina"
+   }
+  ],
   "outlook": [
    {
     "zone": "La Jolla to IB",
@@ -14263,8 +14273,8 @@
      {
       "date": "2026-12-13",
       "label": "Sun",
-      "wind_max_kt": 11,
-      "wind_dir": "NNE",
+      "wind_max_kt": 8,
+      "wind_dir": "NNW",
       "hs_max_ft": 1.5,
       "tp_s": 11
      },
@@ -14272,7 +14282,7 @@
       "date": "2026-12-14",
       "label": "Mon",
       "wind_max_kt": 9,
-      "wind_dir": "NNW",
+      "wind_dir": "N",
       "hs_max_ft": 0.9,
       "tp_s": 14
      },
@@ -14292,24 +14302,24 @@
      {
       "date": "2026-12-13",
       "label": "Sun",
-      "wind_max_kt": 20,
-      "wind_dir": "E",
+      "wind_max_kt": 12,
+      "wind_dir": "ENE",
       "hs_max_ft": 3.1,
       "tp_s": 11
      },
      {
       "date": "2026-12-14",
       "label": "Mon",
-      "wind_max_kt": 10,
-      "wind_dir": "E",
+      "wind_max_kt": 14,
+      "wind_dir": "ENE",
       "hs_max_ft": 1.9,
       "tp_s": 14
      },
      {
       "date": "2026-12-15",
       "label": "Tue",
-      "wind_max_kt": 19,
-      "wind_dir": "ENE",
+      "wind_max_kt": 16,
+      "wind_dir": "E",
       "hs_max_ft": 1.5,
       "tp_s": 18
      }
@@ -14329,7 +14339,7 @@
      {
       "date": "2026-12-14",
       "label": "Mon",
-      "wind_max_kt": 13,
+      "wind_max_kt": 12,
       "wind_dir": "NE",
       "hs_max_ft": 2.2,
       "tp_s": 14
@@ -14337,7 +14347,7 @@
      {
       "date": "2026-12-15",
       "label": "Tue",
-      "wind_max_kt": 9,
+      "wind_max_kt": 8,
       "wind_dir": "E",
       "hs_max_ft": 1.9,
       "tp_s": 17
@@ -14350,15 +14360,15 @@
      {
       "date": "2026-12-13",
       "label": "Sun",
-      "wind_max_kt": 15,
-      "wind_dir": "ENE",
+      "wind_max_kt": 11,
+      "wind_dir": "N",
       "hs_max_ft": 4.6,
       "tp_s": 11
      },
      {
       "date": "2026-12-14",
       "label": "Mon",
-      "wind_max_kt": 13,
+      "wind_max_kt": 12,
       "wind_dir": "N",
       "hs_max_ft": 2.9,
       "tp_s": 11
@@ -14366,8 +14376,8 @@
      {
       "date": "2026-12-15",
       "label": "Tue",
-      "wind_max_kt": 15,
-      "wind_dir": "E",
+      "wind_max_kt": 13,
+      "wind_dir": "NNW",
       "hs_max_ft": 2.5,
       "tp_s": 14
      }
@@ -14387,16 +14397,16 @@
      {
       "date": "2026-12-14",
       "label": "Mon",
-      "wind_max_kt": 11,
-      "wind_dir": "NNW",
+      "wind_max_kt": 18,
+      "wind_dir": "NE",
       "hs_max_ft": 1.2,
       "tp_s": 15
      },
      {
       "date": "2026-12-15",
       "label": "Tue",
-      "wind_max_kt": 9,
-      "wind_dir": "NE",
+      "wind_max_kt": 8,
+      "wind_dir": "NNE",
       "hs_max_ft": 1.1,
       "tp_s": 18
      }
@@ -14416,16 +14426,16 @@
      {
       "date": "2026-12-14",
       "label": "Mon",
-      "wind_max_kt": 9,
-      "wind_dir": "NNW",
+      "wind_max_kt": 6,
+      "wind_dir": "ENE",
       "hs_max_ft": 2.5,
       "tp_s": 11
      },
      {
       "date": "2026-12-15",
       "label": "Tue",
-      "wind_max_kt": 13,
-      "wind_dir": "ENE",
+      "wind_max_kt": 8,
+      "wind_dir": "E",
       "hs_max_ft": 2.3,
       "tp_s": 14
      }
@@ -14453,8 +14463,8 @@
      {
       "date": "2026-12-15",
       "label": "Tue",
-      "wind_max_kt": 8,
-      "wind_dir": "NNE",
+      "wind_max_kt": 7,
+      "wind_dir": "N",
       "hs_max_ft": 5.2,
       "tp_s": 14
      }
@@ -14466,13 +14476,13 @@
     "name": "San Clemente Basin",
     "kt": 10,
     "gust_kt": 14,
-    "observed": "5:40 PM"
+    "observed": "7:40 PM"
    },
    {
     "name": "Tanner Bank",
     "kt": 10,
     "gust_kt": 12,
-    "observed": "5:30 PM"
+    "observed": "7:40 PM"
    }
   ]
  },
@@ -14702,15 +14712,15 @@
     },
     {
      "date": "2026-12-14",
-     "temp_f": 71.1
+     "temp_f": 71.0
     }
    ],
    "surge": {
     "site": "La Jolla Cove",
     "depth_ft": 33,
     "buoy": "46254",
-    "u_m_s": 0.28,
-    "u_ft_s": 0.9,
+    "u_m_s": 0.31,
+    "u_ft_s": 1.0,
     "level": "strong"
    },
    "vis_pred": {
@@ -14947,15 +14957,15 @@
     },
     {
      "date": "2026-12-14",
-     "temp_f": 71.1
+     "temp_f": 71.0
     }
    ],
    "surge": {
     "site": "La Jolla Cove",
     "depth_ft": 33,
     "buoy": "46254",
-    "u_m_s": 0.28,
-    "u_ft_s": 0.9,
+    "u_m_s": 0.31,
+    "u_ft_s": 1.0,
     "level": "strong"
    },
    "vis_pred": {
@@ -15093,15 +15103,15 @@
     },
     {
      "date": "2026-12-14",
-     "temp_f": 71.0
+     "temp_f": 71.1
     }
    ],
    "surge": {
     "site": "Point Loma kelp",
     "depth_ft": 49,
     "buoy": "46232",
-    "u_m_s": 0.45,
-    "u_ft_s": 1.5,
+    "u_m_s": 0.55,
+    "u_ft_s": 1.8,
     "level": "strong"
    },
    "vis_pred": {
@@ -15246,8 +15256,8 @@
     "site": "Laguna Beach coves",
     "depth_ft": 33,
     "buoy": "46253",
-    "u_m_s": 0.39,
-    "u_ft_s": 1.3,
+    "u_m_s": 0.37,
+    "u_ft_s": 1.2,
     "level": "strong"
    },
    "vis_pred": {
@@ -17467,6 +17477,36 @@
   ],
   "landed": [
    {
+    "date": "2026-12-13",
+    "boat": "Sum Fun",
+    "landing": "Dana Wharf",
+    "port": "Dana Point",
+    "trip": "3/4 day",
+    "anglers": 20,
+    "catch": {
+     "sculpin": 64,
+     "sheephead": 29,
+     "sand bass": 7,
+     "calico bass": 5
+    },
+    "url": "https://danawharf.com/fish-counts/"
+   },
+   {
+    "date": "2026-12-13",
+    "boat": "Clemente",
+    "landing": "Dana Wharf",
+    "port": "Dana Point",
+    "trip": "1/2 day",
+    "anglers": 46,
+    "catch": {
+     "calico bass": 13,
+     "sand bass": 12,
+     "bonito": 3,
+     "sheephead": 2
+    },
+    "url": "https://danawharf.com/fish-counts/"
+   },
+   {
     "date": "2026-12-12",
     "boat": "Freelance",
     "landing": "Davey's Locker",
@@ -17484,49 +17524,6 @@
      "spanish mackeral": 1
     },
     "url": "https://daveyslocker.com/fish-count/"
-   },
-   {
-    "date": "2026-12-12",
-    "boat": "Clemente",
-    "landing": "Dana Wharf",
-    "port": "Dana Point",
-    "trip": "3/4 day",
-    "anglers": 20,
-    "catch": {
-     "rockfish": 106,
-     "whitefish": 3
-    },
-    "url": "https://danawharf.com/fish-counts/"
-   },
-   {
-    "date": "2026-12-12",
-    "boat": "Sum Fun",
-    "landing": "Dana Wharf",
-    "port": "Dana Point",
-    "trip": "3/4 day cht",
-    "anglers": 26,
-    "catch": {
-     "sculpin": 41,
-     "whitefish": 11,
-     "calico bass": 4,
-     "sand bass": 4,
-     "bonito": 1
-    },
-    "url": "https://danawharf.com/fish-counts/"
-   },
-   {
-    "date": "2026-12-12",
-    "boat": "Reel Fun",
-    "landing": "Dana Wharf",
-    "port": "Dana Point",
-    "trip": "1/2 day",
-    "anglers": 30,
-    "catch": {
-     "sand bass": 11,
-     "calico bass": 3,
-     "sheephead": 4
-    },
-    "url": "https://danawharf.com/fish-counts/"
    },
    {
     "date": "2026-12-11",
@@ -17570,15 +17567,15 @@
     "Newport Beach": 76
    },
    "sculpin": {
-    "Dana Point": 184,
+    "Dana Point": 248,
     "Newport Beach": 13
    },
    "sand bass": {
-    "Dana Point": 46,
+    "Dana Point": 65,
     "Newport Beach": 5
    },
    "calico bass": {
-    "Dana Point": 72,
+    "Dana Point": 90,
     "Newport Beach": 6
    },
    "whitefish": {
@@ -17586,7 +17583,7 @@
     "Newport Beach": 440
    },
    "bonito": {
-    "Dana Point": 8,
+    "Dana Point": 11,
     "Newport Beach": 2
    },
    "dorado": {
@@ -17599,7 +17596,7 @@
     "Dana Point": 20
    },
    "sheephead": {
-    "Dana Point": 21,
+    "Dana Point": 52,
     "Newport Beach": 15
    },
    "yellowtail": {
@@ -17970,26 +17967,26 @@
     "fleet_only": false,
     "n_landings": 3,
     "n_active": 2,
-    "n_trips": 7,
+    "n_trips": 6,
     "n_heard": 0,
-    "n_boats": 5,
+    "n_boats": 4,
     "offshore_min": 0,
     "catch": {
      "yellowtail": 2,
-     "rockfish": 182,
-     "whitefish": 454,
-     "sculpin": 54,
-     "sand bass": 20,
+     "rockfish": 76,
+     "whitefish": 440,
+     "sculpin": 77,
+     "sand bass": 24,
      "sand dab": 43,
      "black perch": 4,
      "spanish mackeral": 1,
      "misc rockfish": 109,
-     "calico bass": 13,
-     "sheephead": 19,
+     "calico bass": 24,
+     "sheephead": 46,
      "spanish jack": 1,
      "bullet tuna": 2,
      "red snapper": 70,
-     "bonito": 3
+     "bonito": 5
     },
     "top_places": [],
     "farthest": null
@@ -18102,17 +18099,19 @@
    "Strongest offshore break: Tanner / Cortes, 2.2°F over 4.3 nm at 32 38 x 118 36, warm side E. It has sharpened over the last three map days.",
    "The paddy drift model's core regions sit in Tanner / Cortes.",
    "AIS heard no offshore stops in the last three days (most boats under 65 ft never broadcast). The same weeks last year, the fleet's stops concentrated at 14 Mile / Avalon Bank (26 h), Tanner / Cortes (22 h) and San Clemente Is. (19 h).",
-   "Our model's windiest daytime spot in the next days: Coronados, E 20 kt on Sun.",
+   "NWS: Small Craft Advisory (LA inner waters and Catalina) until 12:00 PM Dec 14.",
+   "Our model's windiest daytime spot in the next days: Tanner / Cortes, NE 20 kt on Sun.",
    "El Niño: weekly Niño-3.4 anomaly +3.5°C, from +3.3°C four weeks earlier."
   ],
   "diving": [
    "Predicted visibility today: La Jolla Cove about 13 ft (8-21); La Jolla Shores about 13 ft (8-21); Point Loma and Sunset Cliffs about 12 ft (7-20); Laguna Beach about 16 ft (9-27). Our model's number, scaled to where recent shop reports landed: La Jolla x0.53 from 32 reports; Laguna Beach x0.49 from 2 reports (too few, all-area ratio).",
    "Just Get Wet (La Jolla) visibility posts: 10-15 ft on Dec 13, against 5-15 ft on Dec 7.",
-   "Water at the La Jolla nearshore buoy: 71.1°F, -0.6°F over a week and -4.2°F since Oct 31.",
+   "Water at the La Jolla nearshore buoy: 71.0°F, -0.7°F over a week and -4.3°F since Oct 31.",
    "Set height at the entries (CDIP model): La Jolla Cove Sun 3 ft, Mon 2 ft, Tue 2 ft; La Jolla Shores Sun 2 ft, Mon under 1 ft, Tue under 1 ft; Point Loma and Sunset Cliffs Sun 3 ft, Mon 2 ft, Tue 2 ft.",
    "Offshore water column (Spray gliders, nearest each day): the warm top layer reached 279 ft on Dec 13, against 253 ft on Dec 4; 71.2°F at 60 ft.",
    "White seabass: Surface water is 71°F, above the 55-61°F the tagged fish used; offshore, the nearest glider puts the thermocline about 259 ft down, and the cooler water they favored sits below it.",
-   "Yellowtail (islands and kelp): Surface water is 71°F; San Diego catch rates have fallen above 69°F in fleet data."
+   "Yellowtail (islands and kelp): Surface water is 71°F; San Diego catch rates have fallen above 69°F in fleet data.",
+   "NWS: Small Craft Advisory (LA inner waters and Catalina) until 12:00 PM Dec 14."
   ]
  }
 }
