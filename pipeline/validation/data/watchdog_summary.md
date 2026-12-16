@@ -1,36 +1,30 @@
-# Validation watchdog — 2026-12-16T06:17Z
+# Validation watchdog — 2026-12-16T18:13Z
 
-**5 finding(s)** flagged across the gated rules. Each finding includes a suggested action; the watchdog never modifies coefficients itself.
+**4 finding(s)** flagged across the gated rules. Each finding includes a suggested action; the watchdog never modifies coefficients itself.
 
 ## Findings
 
-### 🔴 1. Only 13 observations in the last 24h (floor: 50)
+### 🔴 1. Only 17 observations in the last 24h (floor: 50)
 
 Multiple scrapers may be silently broken.
 
 **Suggested action:** Open the latest hourly ingest workflow run; look for `FAILED` lines per scraper.
 
-### 🔴 2. Required source `ndbc-buoy` has been silent for >24h
-
-Expected `ndbc-buoy` to contribute at least one observation per cron. None seen in the recent window.
-
-**Suggested action:** Inspect `pipeline/validation/ingest/ndbc.py` and the latest ingest cron's log.
-
-### 🔴 3. 1 critical external feed(s) are red
+### 🔴 2. 1 critical external feed(s) are red
 
 A required upstream data source failed the latest feed-health probe.
 
 **Suggested action:** Inspect `pipeline/validation/data/feed_health.json`, then retry the affected fetch workflow after confirming the upstream feed recovered.
 
-### ⚠️ 4. 7 non-critical external feed(s) are red
+### ⚠️ 3. 2 non-critical external feed(s) are red
 
-Red feeds: chl_dineof_sci_9km, kd490_dineof_9km, chl_climo_modis_pfeg, usgs_nwis_iv, usgs_nwis_stat, osm_overpass_main, ingest_reddit. Fallbacks may keep the model running, but redundancy is degraded.
+Red feeds: osm_overpass_main, ingest_reddit. Fallbacks may keep the model running, but redundancy is degraded.
 
 **Suggested action:** Check `pipeline/check_feeds.py` probe URLs and the latest refresh logs for source-specific failures.
 
-### 🔴 5. Published-data freshness gate found 3 issue(s)
+### 🔴 4. Published-data freshness gate found 2 issue(s)
 
-Freshness/completeness failures: kd490:layer_date_stale, swell5d:summary_day_sparse, sst:sst_source_query_failed.
+Freshness/completeness failures: kd490:layer_date_stale, swell5d:summary_day_sparse.
 
 **Suggested action:** Open `pipeline/validation/data/freshness_health.json`; fix the failing fetcher or rerun the matching workflow before trusting the deploy.
 
@@ -38,17 +32,17 @@ Freshness/completeness failures: kd490:layer_date_stale, swell5d:summary_day_spa
 
 | Zone | n | RMSE (ft) | Bias (ft) | Calibration | Pearson r |
 |---|---|---|---|---|---|
-| `bight_islands` | 1 | 11.76 | +11.76 | 0% | — |
-| `bight_nearshore` | 1 | 6.21 | -6.21 | 0% | — |
-| `central_nearshore` | 1 | 3.34 | -3.34 | 100% | — |
+| `bight_islands` | 1 | 15.64 | +15.64 | 0% | — |
+| `bight_nearshore` | 1 | 0.05 | +0.05 | 100% | — |
+| `central_nearshore` | 1 | 3.75 | -3.75 | 0% | — |
 
 ## Per-source bias (informational)
 
 | Source | n | Mean residual (predicted − observed) |
 |---|---|---|
-| `cencoos` | 1 | -3.34 ft |
-| `dive-shop-diveviz` | 1 | -6.21 ft |
-| `dive-shop-justgetwet` | 1 | +11.76 ft |
+| `cencoos` | 1 | -3.75 ft |
+| `dive-shop-diveviz` | 1 | +0.05 ft |
+| `dive-shop-justgetwet` | 1 | +15.64 ft |
 
 ## How to act on this issue
 
