@@ -1,34 +1,28 @@
-# Validation watchdog — 2026-12-17T06:24Z
+# Validation watchdog — 2026-12-17T18:22Z
 
-**5 finding(s)** flagged across the gated rules. Each finding includes a suggested action; the watchdog never modifies coefficients itself.
+**4 finding(s)** flagged across the gated rules. Each finding includes a suggested action; the watchdog never modifies coefficients itself.
 
 ## Findings
 
-### 🔴 1. Only 13 observations in the last 24h (floor: 50)
+### 🔴 1. Only 18 observations in the last 24h (floor: 50)
 
 Multiple scrapers may be silently broken.
 
 **Suggested action:** Open the latest hourly ingest workflow run; look for `FAILED` lines per scraper.
 
-### 🔴 2. Required source `cdip-buoy` has been silent for >24h
-
-Expected `cdip-buoy` to contribute at least one observation per cron. None seen in the recent window.
-
-**Suggested action:** Inspect `pipeline/validation/ingest/cdip.py` and the latest ingest cron's log.
-
-### 🔴 3. 1 critical external feed(s) are red
+### 🔴 2. 1 critical external feed(s) are red
 
 A required upstream data source failed the latest feed-health probe.
 
 **Suggested action:** Inspect `pipeline/validation/data/feed_health.json`, then retry the affected fetch workflow after confirming the upstream feed recovered.
 
-### ⚠️ 4. 4 non-critical external feed(s) are red
+### ⚠️ 3. 4 non-critical external feed(s) are red
 
-Red feeds: chl_climo_modis_pfeg, usgs_nwis_iv, osm_overpass_main, ingest_reddit. Fallbacks may keep the model running, but redundancy is degraded.
+Red feeds: chl_climo_modis_pfeg, osm_overpass_main, ingest_bdoutdoors, ingest_reddit. Fallbacks may keep the model running, but redundancy is degraded.
 
 **Suggested action:** Check `pipeline/check_feeds.py` probe URLs and the latest refresh logs for source-specific failures.
 
-### 🔴 5. Published-data freshness gate found 3 issue(s)
+### 🔴 4. Published-data freshness gate found 3 issue(s)
 
 Freshness/completeness failures: kd490:layer_date_stale, swell5d:summary_day_sparse, sst:sst_source_query_failed.
 
@@ -38,15 +32,15 @@ Freshness/completeness failures: kd490:layer_date_stale, swell5d:summary_day_spa
 
 | Zone | n | RMSE (ft) | Bias (ft) | Calibration | Pearson r |
 |---|---|---|---|---|---|
-| `bight_nearshore` | 1 | 3.52 | -3.52 | 100% | — |
-| `central_nearshore` | 1 | 3.94 | -3.94 | 0% | — |
+| `bight_nearshore` | 1 | 0.25 | -0.25 | 100% | — |
+| `central_nearshore` | 1 | 4.10 | -4.10 | 0% | — |
 
 ## Per-source bias (informational)
 
 | Source | n | Mean residual (predicted − observed) |
 |---|---|---|
-| `cencoos` | 1 | -3.94 ft |
-| `dive-shop-diveviz` | 1 | -3.52 ft |
+| `cencoos` | 1 | -4.10 ft |
+| `dive-shop-diveviz` | 1 | -0.25 ft |
 
 ## How to act on this issue
 
