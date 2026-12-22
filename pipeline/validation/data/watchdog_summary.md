@@ -1,10 +1,10 @@
-# Validation watchdog — 2026-12-21T18:18Z
+# Validation watchdog — 2026-12-22T06:18Z
 
 **3 finding(s)** flagged across the gated rules. Each finding includes a suggested action; the watchdog never modifies coefficients itself.
 
 ## Findings
 
-### 🔴 1. Only 17 observations in the last 24h (floor: 50)
+### 🔴 1. Only 19 observations in the last 24h (floor: 50)
 
 Multiple scrapers may be silently broken.
 
@@ -12,13 +12,13 @@ Multiple scrapers may be silently broken.
 
 ### ⚠️ 2. 6 non-critical external feed(s) are red
 
-Red feeds: chl_dineof_nrt_4km, chl_dineof_sci_9km, kd490_dineof_9km, cdip, osm_overpass_main, ingest_reddit. Fallbacks may keep the model running, but redundancy is degraded.
+Red feeds: chl_dineof_nrt_4km, chl_dineof_sci_9km, kd490_dineof_9km, usgs_nwis_stat, osm_overpass_main, ingest_reddit. Fallbacks may keep the model running, but redundancy is degraded.
 
 **Suggested action:** Check `pipeline/check_feeds.py` probe URLs and the latest refresh logs for source-specific failures.
 
-### 🔴 3. Published-data freshness gate found 1 issue(s)
+### 🔴 3. Published-data freshness gate found 2 issue(s)
 
-Freshness/completeness failures: kd490:layer_date_stale.
+Freshness/completeness failures: kd490:layer_date_stale, swell5d:summary_day_sparse.
 
 **Suggested action:** Open `pipeline/validation/data/freshness_health.json`; fix the failing fetcher or rerun the matching workflow before trusting the deploy.
 
@@ -26,17 +26,17 @@ Freshness/completeness failures: kd490:layer_date_stale.
 
 | Zone | n | RMSE (ft) | Bias (ft) | Calibration | Pearson r |
 |---|---|---|---|---|---|
-| `bight_islands` | 2 | 18.60 | +17.91 | 0% | — |
-| `bight_nearshore` | 2 | 14.18 | +9.29 | 50% | -1.00 |
-| `central_nearshore` | 1 | 0.66 | +0.66 | 100% | — |
+| `bight_islands` | 2 | 18.11 | +18.11 | 0% | — |
+| `bight_nearshore` | 2 | 11.58 | +6.79 | 50% | 1.00 |
+| `central_nearshore` | 1 | 6.28 | +6.28 | 0% | — |
 
 ## Per-source bias (informational)
 
 | Source | n | Mean residual (predicted − observed) |
 |---|---|---|
-| `cencoos` | 1 | +0.66 ft |
-| `dive-shop-diveviz` | 1 | -1.43 ft |
-| `dive-shop-justgetwet` | 3 | +18.61 ft |
+| `cencoos` | 1 | +6.28 ft |
+| `dive-shop-diveviz` | 1 | -2.58 ft |
+| `dive-shop-justgetwet` | 3 | +17.46 ft |
 
 ## How to act on this issue
 
