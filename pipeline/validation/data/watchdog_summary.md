@@ -1,24 +1,24 @@
-# Validation watchdog — 2026-12-22T06:18Z
+# Validation watchdog — 2026-12-22T18:12Z
 
 **3 finding(s)** flagged across the gated rules. Each finding includes a suggested action; the watchdog never modifies coefficients itself.
 
 ## Findings
 
-### 🔴 1. Only 19 observations in the last 24h (floor: 50)
+### 🔴 1. Only 18 observations in the last 24h (floor: 50)
 
 Multiple scrapers may be silently broken.
 
 **Suggested action:** Open the latest hourly ingest workflow run; look for `FAILED` lines per scraper.
 
-### ⚠️ 2. 6 non-critical external feed(s) are red
+### ⚠️ 2. 2 non-critical external feed(s) are red
 
-Red feeds: chl_dineof_nrt_4km, chl_dineof_sci_9km, kd490_dineof_9km, usgs_nwis_stat, osm_overpass_main, ingest_reddit. Fallbacks may keep the model running, but redundancy is degraded.
+Red feeds: osm_overpass_main, ingest_reddit. Fallbacks may keep the model running, but redundancy is degraded.
 
 **Suggested action:** Check `pipeline/check_feeds.py` probe URLs and the latest refresh logs for source-specific failures.
 
-### 🔴 3. Published-data freshness gate found 2 issue(s)
+### 🔴 3. Published-data freshness gate found 1 issue(s)
 
-Freshness/completeness failures: kd490:layer_date_stale, swell5d:summary_day_sparse.
+Freshness/completeness failures: kd490:layer_date_stale.
 
 **Suggested action:** Open `pipeline/validation/data/freshness_health.json`; fix the failing fetcher or rerun the matching workflow before trusting the deploy.
 
@@ -26,17 +26,17 @@ Freshness/completeness failures: kd490:layer_date_stale, swell5d:summary_day_spa
 
 | Zone | n | RMSE (ft) | Bias (ft) | Calibration | Pearson r |
 |---|---|---|---|---|---|
-| `bight_islands` | 2 | 18.11 | +18.11 | 0% | — |
-| `bight_nearshore` | 2 | 11.58 | +6.79 | 50% | 1.00 |
-| `central_nearshore` | 1 | 6.28 | +6.28 | 0% | — |
+| `bight_islands` | 2 | 22.48 | +22.48 | 0% | — |
+| `bight_nearshore` | 2 | 12.75 | +8.86 | 50% | 1.00 |
+| `central_nearshore` | 1 | 6.12 | +6.12 | 0% | — |
 
 ## Per-source bias (informational)
 
 | Source | n | Mean residual (predicted − observed) |
 |---|---|---|
-| `cencoos` | 1 | +6.28 ft |
-| `dive-shop-diveviz` | 1 | -2.58 ft |
-| `dive-shop-justgetwet` | 3 | +17.46 ft |
+| `cencoos` | 1 | +6.12 ft |
+| `dive-shop-diveviz` | 1 | -0.31 ft |
+| `dive-shop-justgetwet` | 3 | +21.00 ft |
 
 ## How to act on this issue
 
