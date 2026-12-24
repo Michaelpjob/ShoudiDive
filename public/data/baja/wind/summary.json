@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-24T22:05:43Z",
+  "generated_at": "2026-12-24T23:06:13Z",
   "tz": "America/Los_Angeles",
   "anchor_date": "2026-12-24",
   "hrrr_cycle": "2026-12-24T18:00:00Z",
-  "gfs_cycle": "2026-12-24T12:00:00Z",
+  "gfs_cycle": "2026-12-24T18:00:00Z",
   "buckets_def": [
     {
       "name": "predawn",
@@ -80,8 +80,7 @@
           "day": 0,
           "bucket": "evening",
           "hours": [
-            19,
-            20
+            19
           ],
           "mean_kt": 17.0,
           "min_kt": 17.0,
@@ -104,29 +103,14 @@
       "buckets": [
         {
           "day": 1,
-          "bucket": "predawn",
-          "hours": [
-            4
-          ],
-          "mean_kt": 15.7,
-          "min_kt": 15.7,
-          "max_kt": 15.7,
-          "mean_dir_deg": 3.0,
-          "uv_url": "/data/wind/buckets/d1_predawn_uv.png",
-          "sources": [
-            "hrrr"
-          ]
-        },
-        {
-          "day": 1,
           "bucket": "afternoon",
           "hours": [
-            14
+            15
           ],
-          "mean_kt": 13.3,
-          "min_kt": 13.3,
-          "max_kt": 13.3,
-          "mean_dir_deg": 353.0,
+          "mean_kt": 13.4,
+          "min_kt": 13.4,
+          "max_kt": 13.4,
+          "mean_dir_deg": 352.0,
           "uv_url": "/data/wind/buckets/d1_afternoon_uv.png",
           "sources": [
             "hrrr"
@@ -150,7 +134,23 @@
       "label": "+3",
       "weekday": "Sunday",
       "confidence": "medium",
-      "buckets": [],
+      "buckets": [
+        {
+          "day": 3,
+          "bucket": "afternoon",
+          "hours": [
+            15
+          ],
+          "mean_kt": 12.3,
+          "min_kt": 12.3,
+          "max_kt": 12.3,
+          "mean_dir_deg": 351.0,
+          "uv_url": "/data/wind/buckets/d3_afternoon_uv.png",
+          "sources": [
+            "gfs"
+          ]
+        }
+      ],
       "hourly_url_template": "/data/wind/hourly/d3_h{HH}_uv.png"
     },
     {
@@ -182,9 +182,9 @@
     }
   ],
   "best_window": {
-    "day": 1,
+    "day": 3,
     "bucket": "afternoon",
-    "mean_kt": 13.3
+    "mean_kt": 12.3
   },
   "speed_range": [
     0.0,
