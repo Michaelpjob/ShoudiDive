@@ -1,30 +1,30 @@
-# Validation watchdog — 2026-12-25T18:13Z
+# Validation watchdog — 2026-12-26T06:17Z
 
 **4 finding(s)** flagged across the gated rules. Each finding includes a suggested action; the watchdog never modifies coefficients itself.
 
 ## Findings
 
-### 🔴 1. Only 16 observations in the last 24h (floor: 50)
+### 🔴 1. Only 14 observations in the last 24h (floor: 50)
 
 Multiple scrapers may be silently broken.
 
 **Suggested action:** Open the latest hourly ingest workflow run; look for `FAILED` lines per scraper.
 
-### 🔴 2. 1 critical external feed(s) are red
+### 🔴 2. Required source `ndbc-buoy` has been silent for >24h
 
-A required upstream data source failed the latest feed-health probe.
+Expected `ndbc-buoy` to contribute at least one observation per cron. None seen in the recent window.
 
-**Suggested action:** Inspect `pipeline/validation/data/feed_health.json`, then retry the affected fetch workflow after confirming the upstream feed recovered.
+**Suggested action:** Inspect `pipeline/validation/ingest/ndbc.py` and the latest ingest cron's log.
 
-### ⚠️ 3. 4 non-critical external feed(s) are red
+### ⚠️ 3. 2 non-critical external feed(s) are red
 
-Red feeds: chl_climo_modis_pfeg, cdip, cpc_precip_psl, ingest_reddit. Fallbacks may keep the model running, but redundancy is degraded.
+Red feeds: cpc_precip_psl, ingest_reddit. Fallbacks may keep the model running, but redundancy is degraded.
 
 **Suggested action:** Check `pipeline/check_feeds.py` probe URLs and the latest refresh logs for source-specific failures.
 
 ### 🔴 4. Published-data freshness gate found 3 issue(s)
 
-Freshness/completeness failures: kd490:layer_date_stale, precip:layer_date_stale, sst:sst_source_query_failed.
+Freshness/completeness failures: kd490:layer_date_stale, precip:layer_date_stale, swell5d:summary_day_sparse.
 
 **Suggested action:** Open `pipeline/validation/data/freshness_health.json`; fix the failing fetcher or rerun the matching workflow before trusting the deploy.
 
@@ -32,17 +32,17 @@ Freshness/completeness failures: kd490:layer_date_stale, precip:layer_date_stale
 
 | Zone | n | RMSE (ft) | Bias (ft) | Calibration | Pearson r |
 |---|---|---|---|---|---|
-| `bight_islands` | 2 | 22.58 | +22.58 | 0% | — |
-| `bight_nearshore` | 1 | 1.83 | -1.83 | 100% | — |
-| `central_nearshore` | 1 | 4.71 | +4.71 | 0% | — |
+| `bight_islands` | 1 | 18.49 | +18.49 | 0% | — |
+| `bight_nearshore` | 1 | 5.24 | -5.24 | 0% | — |
+| `central_nearshore` | 1 | 3.84 | +3.84 | 0% | — |
 
 ## Per-source bias (informational)
 
 | Source | n | Mean residual (predicted − observed) |
 |---|---|---|
-| `cencoos` | 1 | +4.71 ft |
-| `dive-shop-diveviz` | 1 | -1.83 ft |
-| `dive-shop-justgetwet` | 2 | +22.58 ft |
+| `cencoos` | 1 | +3.84 ft |
+| `dive-shop-diveviz` | 1 | -5.24 ft |
+| `dive-shop-justgetwet` | 1 | +18.49 ft |
 
 ## How to act on this issue
 
