@@ -1,6 +1,6 @@
-# Validation watchdog — 2026-12-29T06:21Z
+# Validation watchdog — 2026-12-29T18:14Z
 
-**4 finding(s)** flagged across the gated rules. Each finding includes a suggested action; the watchdog never modifies coefficients itself.
+**3 finding(s)** flagged across the gated rules. Each finding includes a suggested action; the watchdog never modifies coefficients itself.
 
 ## Findings
 
@@ -10,21 +10,15 @@ Multiple scrapers may be silently broken.
 
 **Suggested action:** Open the latest hourly ingest workflow run; look for `FAILED` lines per scraper.
 
-### 🔴 2. 1 critical external feed(s) are red
+### ⚠️ 2. 3 non-critical external feed(s) are red
 
-A required upstream data source failed the latest feed-health probe.
-
-**Suggested action:** Inspect `pipeline/validation/data/feed_health.json`, then retry the affected fetch workflow after confirming the upstream feed recovered.
-
-### ⚠️ 3. 3 non-critical external feed(s) are red
-
-Red feeds: chl_climo_modis_pfeg, cpc_precip_psl, ingest_reddit. Fallbacks may keep the model running, but redundancy is degraded.
+Red feeds: cdip, cpc_precip_psl, ingest_reddit. Fallbacks may keep the model running, but redundancy is degraded.
 
 **Suggested action:** Check `pipeline/check_feeds.py` probe URLs and the latest refresh logs for source-specific failures.
 
-### 🔴 4. Published-data freshness gate found 4 issue(s)
+### 🔴 3. Published-data freshness gate found 2 issue(s)
 
-Freshness/completeness failures: kd490:layer_date_stale, precip:layer_date_stale, swell5d:summary_day_sparse, sst:sst_source_query_failed.
+Freshness/completeness failures: kd490:layer_date_stale, precip:layer_date_stale.
 
 **Suggested action:** Open `pipeline/validation/data/freshness_health.json`; fix the failing fetcher or rerun the matching workflow before trusting the deploy.
 
@@ -32,15 +26,15 @@ Freshness/completeness failures: kd490:layer_date_stale, precip:layer_date_stale
 
 | Zone | n | RMSE (ft) | Bias (ft) | Calibration | Pearson r |
 |---|---|---|---|---|---|
-| `bight_nearshore` | 1 | 2.55 | -2.55 | 100% | — |
-| `central_nearshore` | 1 | 0.85 | -0.85 | 100% | — |
+| `bight_nearshore` | 1 | 1.85 | -1.85 | 100% | — |
+| `central_nearshore` | 1 | 0.50 | -0.50 | 100% | — |
 
 ## Per-source bias (informational)
 
 | Source | n | Mean residual (predicted − observed) |
 |---|---|---|
-| `cencoos` | 1 | -0.85 ft |
-| `dive-shop-diveviz` | 1 | -2.55 ft |
+| `cencoos` | 1 | -0.50 ft |
+| `dive-shop-diveviz` | 1 | -1.85 ft |
 
 ## How to act on this issue
 
