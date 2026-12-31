@@ -1,9 +1,9 @@
 {
-  "computed_at": "2026-12-31T06:16:35Z",
+  "computed_at": "2026-12-31T06:30:40Z",
   "total": 23,
-  "green": 17,
+  "green": 16,
   "yellow": 2,
-  "red": 4,
+  "red": 5,
   "skipped": 0,
   "results": [
     {
@@ -11,7 +11,7 @@
       "category": "satellite",
       "status": "red",
       "http_status": null,
-      "duration_ms": 31437,
+      "duration_ms": 20263,
       "bytes_seen": null,
       "error": "ReadTimeout: HTTPSConnectionPool(host='coastwatch.pfeg.noaa.gov', port=443): Read timed out. (read timeout=20)",
       "notes": "MUR L4 1km gap-filled SST. PFEG mirror."
@@ -21,7 +21,7 @@
       "category": "satellite",
       "status": "green",
       "http_status": 200,
-      "duration_ms": 102,
+      "duration_ms": 180,
       "bytes_seen": 80134,
       "error": null,
       "notes": "VIIRS S-NPP+N20 DINEOF NRT 4km. Fallback when NASA OB.DAAC tokens unset."
@@ -30,9 +30,9 @@
       "feed_id": "chl_dineof_sci_9km",
       "category": "satellite",
       "status": "green",
-      "http_status": 206,
-      "duration_ms": 113,
-      "bytes_seen": 12230,
+      "http_status": 200,
+      "duration_ms": 97,
+      "bytes_seen": 95192,
       "error": null,
       "notes": "DINEOF Science-Quality 9km. ~12 day publication lag."
     },
@@ -41,7 +41,7 @@
       "category": "satellite",
       "status": "green",
       "http_status": 200,
-      "duration_ms": 55,
+      "duration_ms": 70,
       "bytes_seen": 95052,
       "error": null,
       "notes": "Multi-sensor Kd_490. Direct viz proxy. Sole source \u2014 no fallback."
@@ -51,7 +51,7 @@
       "category": "satellite",
       "status": "green",
       "http_status": 200,
-      "duration_ms": 89,
+      "duration_ms": 68,
       "bytes_seen": 0,
       "error": null,
       "notes": "NASA OB.DAAC. Bearer token required for actual download; we just check reachability."
@@ -61,9 +61,9 @@
       "category": "satellite",
       "status": "red",
       "http_status": null,
-      "duration_ms": 24268,
+      "duration_ms": 20011,
       "bytes_seen": null,
-      "error": "ReadTimeout: HTTPSConnectionPool(host='coastwatch.pfeg.noaa.gov', port=443): Read timed out. (read timeout=20)",
+      "error": "ConnectTimeout: HTTPSConnectionPool(host='coastwatch.pfeg.noaa.gov', port=443): Max retries exceeded with url: /erddap/griddap/erdMWchla1day.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='coastwatch.pfeg.noaa.gov', port=443) at 0x7f72c7437e10>, 'Connection to coastwatch.pfeg.noaa.gov timed out. (connect timeout=20)'))",
       "notes": "MODIS Aqua W-US (lng 0..360\u00b0). Used for monthly chl climatology."
     },
     {
@@ -71,7 +71,7 @@
       "category": "model",
       "status": "green",
       "http_status": 206,
-      "duration_ms": 369,
+      "duration_ms": 263,
       "bytes_seen": 2303,
       "error": null,
       "notes": "3km HRRR conus. Updates every 6h; we use 00/06/12/18z runs."
@@ -81,7 +81,7 @@
       "category": "model",
       "status": "green",
       "http_status": 206,
-      "duration_ms": 104,
+      "duration_ms": 186,
       "bytes_seen": 3719,
       "error": null,
       "notes": "0.25\u00b0 GFS atmos. Used for wind history + days 5-7 forecast."
@@ -91,7 +91,7 @@
       "category": "model",
       "status": "green",
       "http_status": 206,
-      "duration_ms": 94,
+      "duration_ms": 127,
       "bytes_seen": 3719,
       "error": null,
       "notes": "WaveWatch III packaged in GFS. wcoast 0.16\u00b0 subdomain."
@@ -101,7 +101,7 @@
       "category": "model",
       "status": "green",
       "http_status": 200,
-      "duration_ms": 1781,
+      "duration_ms": 1043,
       "bytes_seen": 40101,
       "error": null,
       "notes": "IOOS/NDBC HFRNet U.S. West Coast 6 km near-real-time surface currents."
@@ -111,8 +111,8 @@
       "category": "point_obs",
       "status": "green",
       "http_status": 206,
-      "duration_ms": 448,
-      "bytes_seen": 3884,
+      "duration_ms": 369,
+      "bytes_seen": 3805,
       "error": null,
       "notes": "Scripps CDIP justdar parameter table. Buoy 201 = La Jolla nearshore."
     },
@@ -121,7 +121,7 @@
       "category": "point_obs",
       "status": "green",
       "http_status": 200,
-      "duration_ms": 244,
+      "duration_ms": 129,
       "bytes_seen": 0,
       "error": null,
       "notes": "NOAA NDBC realtime2 plain text. 46086 = San Clemente Basin."
@@ -131,37 +131,37 @@
       "category": "point_obs",
       "status": "yellow",
       "http_status": 200,
-      "duration_ms": 5404,
+      "duration_ms": 5374,
       "bytes_seen": 0,
       "error": null,
-      "notes": "USGS NWIS instantaneous values. Site 11023340 = San Diego River. \u2014 slow (5404 ms)"
+      "notes": "USGS NWIS instantaneous values. Site 11023340 = San Diego River. \u2014 slow (5374 ms)"
     },
     {
       "feed_id": "usgs_nwis_stat",
       "category": "point_obs",
       "status": "yellow",
       "http_status": 200,
-      "duration_ms": 5611,
+      "duration_ms": 10541,
       "bytes_seen": 0,
       "error": null,
-      "notes": "USGS NWIS multi-decade monthly statistics. \u2014 slow (5611 ms)"
+      "notes": "USGS NWIS multi-decade monthly statistics. \u2014 slow (10541 ms)"
     },
     {
       "feed_id": "coops_predictions",
       "category": "point_obs",
-      "status": "green",
-      "http_status": 200,
-      "duration_ms": 243,
-      "bytes_seen": 224,
+      "status": "red",
+      "http_status": 504,
+      "duration_ms": 10226,
+      "bytes_seen": 132,
       "error": null,
-      "notes": "NOAA CO-OPS Tides & Currents. Station 9410230 = La Jolla."
+      "notes": "NOAA CO-OPS Tides & Currents. Station 9410230 = La Jolla. \u2014 unexpected http 504; body missing 'predictions'"
     },
     {
       "feed_id": "cpc_precip_psl",
       "category": "point_obs",
       "status": "red",
       "http_status": null,
-      "duration_ms": 20122,
+      "duration_ms": 20115,
       "bytes_seen": null,
       "error": "ReadTimeout: HTTPSConnectionPool(host='psl.noaa.gov', port=443): Read timed out. (read timeout=20)",
       "notes": "NOAA PSL THREDDS \u2014 CPC US Unified Daily Precip RT."
@@ -171,7 +171,7 @@
       "category": "static",
       "status": "green",
       "http_status": 200,
-      "duration_ms": 183,
+      "duration_ms": 38,
       "bytes_seen": 0,
       "error": null,
       "notes": "GMRT (Lamont-Doherty). Probe via homepage; GridServer probe was triggering slow server-side build."
@@ -181,7 +181,7 @@
       "category": "static",
       "status": "green",
       "http_status": 200,
-      "duration_ms": 357,
+      "duration_ms": 301,
       "bytes_seen": 173,
       "error": null,
       "notes": "OpenStreetMap Overpass API \u2014 primary mirror. Has fallbacks."
@@ -191,7 +191,7 @@
       "category": "static",
       "status": "green",
       "http_status": 200,
-      "duration_ms": 844,
+      "duration_ms": 878,
       "bytes_seen": 0,
       "error": null,
       "notes": "CDFW ArcGIS Open Data \u2014 California MPAs."
@@ -201,7 +201,7 @@
       "category": "ingest",
       "status": "green",
       "http_status": 200,
-      "duration_ms": 316,
+      "duration_ms": 191,
       "bytes_seen": 0,
       "error": null,
       "notes": "Just Get Wet (Shopify dive shop blog)."
@@ -211,7 +211,7 @@
       "category": "ingest",
       "status": "green",
       "http_status": 200,
-      "duration_ms": 333,
+      "duration_ms": 226,
       "bytes_seen": 0,
       "error": null,
       "notes": "DiveViz (LLM-extracted, requires ANTHROPIC_API_KEY)."
@@ -221,7 +221,7 @@
       "category": "ingest",
       "status": "green",
       "http_status": 200,
-      "duration_ms": 246,
+      "duration_ms": 225,
       "bytes_seen": 0,
       "error": null,
       "notes": "BD Outdoors XenForo RSS (4 sub-forums)."
@@ -231,7 +231,7 @@
       "category": "ingest",
       "status": "red",
       "http_status": 404,
-      "duration_ms": 52,
+      "duration_ms": 96,
       "bytes_seen": 0,
       "error": null,
       "notes": "Reddit Atom feeds (.rss path; .json blocked from CI IPs). \u2014 unexpected http 404"
