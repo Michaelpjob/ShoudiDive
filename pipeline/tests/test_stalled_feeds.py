@@ -125,3 +125,15 @@ def test_psl_joins_years_when_new_file_is_missing_or_short(monkeypatch):
     monkeypatch.setattr(fp.xr, "open_dataset", only_old)
     arr, lats, _, days = fp.fetch_psl(date(2027, 1, 2))
     assert days[-1] == date(2026, 12, 31) and len(days) == 7 and lats[0] < lats[-1]
+
+
+# ---- kd490 must not silently start driving viz --------------------------
+
+def test_new_kd490_source_is_held_out_of_the_viz_blend():
+    import fetch_visibility as fv
+    def usable(src):
+        return fv.kd490_usable_for_viz({"layers": {"kd490": {"source": src}}})
+    assert not usable(KD["source_label"])
+    assert usable(KD["fallbacks"][0]["source_label"])
+    assert usable("noaacwNPPN20S3AkdSCIDINEOFDaily"), "label already on disk in prod"
+    assert not usable(None) and not fv.kd490_usable_for_viz({})
