@@ -452,6 +452,20 @@ def encode_quality_png(quality_str_arr, out_path):
 
 # ---- Orchestrator ---------------------------------------------------------
 
+# Kd490 products the viz blend (KD_BLEND_* in viz_predict/config.py) may use.
+# Copernicus GlobColour is deliberately absent. On 2027-01-01, the first day it
+# was tried, the blend moved La Jolla from 37 to 77 ft and Malibu from 31 to
+# 76 ft after a week of heavy rain: at 1 day old it gets a 0.57 weight, and its
+# gap-filled nearshore cells read like open ocean. Add it only after scoring
+# predictions made with it against observations.
+VIZ_KD490_SOURCES = ("DINEOF",)
+
+
+def kd490_usable_for_viz(manifest: dict) -> bool:
+    source = ((manifest.get("layers") or {}).get("kd490") or {}).get("source") or ""
+    return any(name in source for name in VIZ_KD490_SOURCES)
+
+
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -876,7 +890,14 @@ def main():
     # missing kd490_1d.png is a graceful no-op, not an error.
     kd490_path = OUT_DIR / "kd490_1d.png"
     kd490_age_path = OUT_DIR / "kd490_1d_age_days.png"
-    if kd490_path.exists() and kd490_age_path.exists():
+    kd_manifest_path = OUT_DIR / "manifest.json"
+    kd_usable = kd_manifest_path.exists() and kd490_usable_for_viz(
+        json.loads(kd_manifest_path.read_text()))
+    if not kd_usable:
+        print("  kd490: source not validated for the viz blend - using the chl-only model path")
+        kd490_obs_today = None
+        kd490_age_days = None
+    elif kd490_path.exists() and kd490_age_path.exists():
         kd_src = decode_log10_png(kd490_path, 0.02, 10.0)
         kd_grid = bilinear_sample(kd_src, kd_src.shape[1], kd_src.shape[0], lng_grid, lat_grid)
         # Same sentinel-safe resample as chl; 999 wherever Kd itself is NaN.
