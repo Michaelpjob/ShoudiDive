@@ -530,18 +530,34 @@ CHL_SOURCES: list[ChlSource] = [
         fetcher=_make_cmems_fetcher("cmems_obs-oc_glo_bgc-plankton_nrt_l4-gapfree-multi-4km_P1D"),
         requires_cmems=True,
     ),
+    # Direct (not gap-filled) Sentinel-3A from NOAA CoastWatch, no login.
+    # Added 2027-01-01: NASA's Aqua files had 0% valid CA pixels for a week,
+    # its SNPP and S3A files had stopped, and the observed-only chl map was
+    # blank. Agreed with Copernicus on shared cells (median ratio 1.03).
+    #
+    # NOAA-20 (noaacwN20VIIRSchlaDaily) has more coverage but is left out: in
+    # the same check it read 0.43-0.51x Copernicus, with a 10th percentile
+    # near 0.05x. Shown to a diver that is false clear water.
+    ChlSource(
+        id="s3a_olci_noaa",
+        label="Sentinel-3A OLCI chl-a NRT 4km (NOAA CoastWatch)",
+        priority=7,
+        max_back=NOAA_NRT_MAX_BACK,
+        fetcher=_make_noaa_erddap_fetcher(
+            "https://coastwatch.noaa.gov/erddap/griddap", "noaacwS3AOLCIchlaDaily"),
+    ),
     ChlSource(
         # Truly-last-resort, no-auth fallback on a THIRD host. NASA primaries
         # (1-3) need EARTHDATA; the DINEOF primaries (4-5) live on
         # coastwatch.noaa.gov (down for days in the 2026-06 outage). This raw
         # VIIRS-SNPP product is the original Bob-Simons CoastWatch ERDDAP at
         # upwell.pfeg.noaa.gov — a distinct host, no-auth, ~2-day lag. NOT
-        # gap-filled (cloudier), so priority 7 keeps it last, behind the
+        # gap-filled (cloudier), so priority 8 keeps it last, behind the
         # gap-free CMEMS backstop; source_fallback flags it so the UI shows
         # lower confidence. Live-but-patchy > frozen.
         id="viirs_upwell_nrt",
         label="VIIRS-SNPP chl-a NRT (raw, upwell fallback)",
-        priority=7,
+        priority=8,
         max_back=NOAA_NRT_MAX_BACK,
         fetcher=_make_noaa_erddap_fetcher(
             "https://upwell.pfeg.noaa.gov/erddap/griddap",
@@ -624,11 +640,42 @@ def _walk_source(source: ChlSource, end: date, want: int) -> _SourceResult:
 
 # ---- Blending ----------------------------------------------------------
 
+# Products whose cells are filled from neighbours, and how recent a direct
+# retrieval must be to win over them. Both must match the app's observed-only
+# gate (GAP_FILL_SOURCE_CODES and OBSERVED_FRESH_DAYS in scalarPng.js).
+GAP_FILL_PRIORITIES = frozenset({4, 5, 6})
+DIRECT_FRESH_DAYS = 3
+
+
+def _blend_entries(per_source: list[_SourceResult], end: date, want_frames: int):
+    """Yield (source result, grid, freshest age, oldest age, frames used).
+
+    A direct sensor sees different cloud gaps each day, so for the 1-day view
+    each of its recent frames competes on its own, with its own age. Gap-free
+    products cover everything daily and keep one entry."""
+    def age(d):
+        return max(0, min(254, (end - d).days))
+    for ps in per_source:
+        if not ps.frames:
+            continue
+        if want_frames == 1 and ps.source.priority not in GAP_FILL_PRIORITIES:
+            for i, (frame, d) in enumerate(zip(ps.frames, ps.dates)):
+                if i == 0 or age(d) <= DIRECT_FRESH_DAYS:
+                    yield ps, frame.astype(np.float32), age(d), age(d), 1
+            continue
+        take, dates = ps.frames[:want_frames], ps.dates[:want_frames]
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            grid = np.nanmean(np.stack(take), axis=0).astype(np.float32)
+        yield ps, grid, age(dates[0]), age(dates[-1]), len(take)
+
+
 def _blend_freshest(per_source: list[_SourceResult], end: date,
                     want_frames: int) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict]:
-    """Walk every source's first `want_frames` frames; per cell take the
-    freshest non-NaN value. Tie-break by source priority (lower priority
-    int wins ties).
+    """Per cell, a direct retrieval up to DIRECT_FRESH_DAYS old beats any
+    gap-filled value: a real look two days ago says more than yesterday's
+    interpolation, and the app hides gap-fill. Otherwise freshest wins, and
+    ties go to the source listed first.
 
     Returns:
       blended  — (OUT_H, OUT_W) float, NaN where no source had data
@@ -648,53 +695,31 @@ def _blend_freshest(per_source: list[_SourceResult], end: date,
     blend_ages = np.full((OUT_H, OUT_W), 255, dtype=np.uint8)
     stats: dict[str, dict] = {}
 
-    # For "smoothed" composites (want_frames > 1), per-source nanmean across
-    # its own most-recent N frames before the cross-source blend. That keeps
-    # provenance simple ("source X contributed this cell") while letting
-    # 2d/3d smooth out cloud-edge noise within each sensor.
-    for ps in per_source:
-        if not ps.frames:
-            continue
-        take = ps.frames[: want_frames]
-        take_dates = ps.dates[: want_frames]
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore", RuntimeWarning)
-            src_grid = np.nanmean(np.stack(take), axis=0).astype(np.float32)
-        # Per-source effective age = age of the FRESHEST contributing frame
-        src_age = max(0, min(254, (end - ps.dates[0]).days))
-        # ...and the OLDEST one, for the honesty sidecar (dates are
-        # newest-first, so the last taken date is the oldest).
-        src_oldest_age = max(0, min(254, (end - take_dates[-1]).days))
-
-        # Blend rule: take this source's value if (a) the cell is currently
-        # empty OR (b) this source has lower priority (= more trusted) AND
-        # the cell's existing source has the same or older age. The age
-        # check enforces "freshest wins"; the priority tie-break keeps the
-        # high-trust sources owning cells they cover.
+    fresh_direct = np.zeros((OUT_H, OUT_W), dtype=bool)
+    for ps, src_grid, src_age, src_oldest_age, n_used in _blend_entries(per_source, end, want_frames):
         valid = np.isfinite(src_grid)
         empty = sources == 0
-        replace = empty & valid
-        # Same-age cells held by lower-priority sources get upgraded.
-        upgrade = (
-            ~empty
-            & valid
-            & (src_age < blend_ages.astype(np.int16))
-        )
-        take_mask = replace | upgrade
+        fresher = src_age < blend_ages.astype(np.int16)
+        if ps.source.priority not in GAP_FILL_PRIORITIES and src_oldest_age <= DIRECT_FRESH_DAYS:
+            take_mask = valid & (~fresh_direct | fresher)
+            fresh_direct |= take_mask
+        else:
+            take_mask = valid & ~fresh_direct & (empty | fresher)
 
         blended[take_mask] = src_grid[take_mask]
         blend_ages[take_mask] = src_age
         ages[take_mask] = src_oldest_age
         sources[take_mask] = ps.source.priority
 
-        stats[ps.source.id] = {
+        st = stats.setdefault(ps.source.id, {
             "label": ps.source.label,
             "priority": ps.source.priority,
             "freshest_date": ps.dates[0].isoformat(),
             "age_days": src_age,
-            "frames_used": len(take),
+            "frames_used": 0,
             "valid_cells_in_source": int(valid.sum()),
-        }
+        })
+        st["frames_used"] += n_used
 
     # Walk back to fill cell counts AFTER all sources processed. Each
     # source's "cells_owned" is "this priority value present in `sources`".
