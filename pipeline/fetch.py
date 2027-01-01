@@ -61,6 +61,7 @@ except ModuleNotFoundError:
 # `python -m pipeline.fetch` (sys.path = repo root).
 try:
     from pipeline.lib.http import http_get
+    from pipeline.lib import cmems
     from pipeline.lib.encode import (
         encode_age_sidecar_png,
         encode_linear_png,
@@ -68,6 +69,7 @@ try:
     )
 except ModuleNotFoundError:
     from lib.http import http_get
+    from lib import cmems
     from lib.encode import (
         encode_age_sidecar_png,
         encode_linear_png,
@@ -242,7 +244,13 @@ LAYERS: dict[str, dict] = {
         # (Phase 2) blends Secchi = 1.7/Kd_490 against the chl-derived path,
         # giving Kd priority weight when fresh.
         #
-        # Source: NOAA CoastWatch ERDDAP — DINEOF-gap-filled multi-sensor
+        # Primary since 2027-01-01: Copernicus GlobColour gap-free Kd490,
+        # 4 km, ~1 day lag. NOAA's DINEOF product below stopped updating at
+        # 2026-11-05 with no fallback, which froze this layer for 57 days and
+        # kept every CA refresh red. It stays as the no-login backup. Both
+        # products are gap-filled, so neither is a cloud-free observation.
+        #
+        # Backup: NOAA CoastWatch ERDDAP — DINEOF-gap-filled multi-sensor
         # (S-NPP + NOAA-20 VIIRS + Copernicus S-3A OLCI), 9 km global daily.
         # Same dimensions order as our chl product. We tried the NRT VIIRS-only
         # product (`noaacwNPPVIIRSkd490Daily`, 4 km, ~7 day lag) first; on a
@@ -262,13 +270,22 @@ LAYERS: dict[str, dict] = {
         # which drops our bbox grid from ~563×491 to ~140×122. The manifest
         # publishes the real grid, so the clients resample honestly rather
         # than implying detail the source no longer has.
-        "host":    "https://coastwatch.noaa.gov/erddap/griddap",
-        "dataset": "noaacwNPPN20S3AkdSCIDINEOFDaily",
-        "variable": "kd_490",
-        # 9 km native resolution gives ~140×122 pixels over our bbox.
+        "kind": "cmems",
+        "dataset": "cmems_obs-oc_glo_bgc-transp_nrt_l4-gapfree-multi-4km_P1D",
+        "variable": "KD490",
+        "source_label": "Copernicus GlobColour Kd490 L4 (4 km, gap-free)",
         "stride": 1,
-        # Same altitude length-1 axis as VIIRS chl.
-        "pre_xy_dims": "[0]",
+        "fallbacks": [{
+            "kind": "erddap",
+            "host":    "https://coastwatch.noaa.gov/erddap/griddap",
+            "dataset": "noaacwNPPN20S3AkdSCIDINEOFDaily",
+            "variable": "kd_490",
+            "source_label": "NOAA DINEOF Kd490 (9 km, gap-filled)",
+            # 9 km native resolution gives ~140×122 pixels over our bbox.
+            "stride": 1,
+            # Same altitude length-1 axis as VIIRS chl.
+            "pre_xy_dims": "[0]",
+        }],
         # SQ DINEOF product publishes ~11 days behind today; widen age-walk
         # to 14 so a single bad fortnight doesn't blank the layer.
         "max_back": 14,
@@ -330,35 +347,42 @@ def fetch_day(
         source_stride = int(source_cfg.get("stride", stride))
         source_key = _source_key(source_cfg)
         suffix = "" if i == 0 else f" via {source_key}"
-        nc_path = CACHE_DIR / f"{layer}_{source_key}_{d.isoformat()}_s{source_stride}.nc"
-        if not nc_path.exists():
-            url = erddap_url(source_cfg, d, source_stride)
-            print(f"  GET {layer} {d}{suffix}", flush=True)
-            # Shared http_get adds exponential-backoff retries on transient
-            # transport failures + 5xx/429; 4xx returns without retry. Uses
-            # the tightened ERDDAP budget (90 s + 1 retry) so a slow-503 or
-            # dead source fails fast instead of grinding the whole day-walk
-            # — the host-fallback above + the coverage guard handle the rest.
-            r = http_get(url, timeout=ERDDAP_TIMEOUT, retries=ERDDAP_RETRIES)
-            if r is None:
-                # http_get returns None when every retry attempt raised
-                # a transport exception. Match the legacy log line so
-                # check_published.py's grep doesn't shift.
-                print(f"  {layer} {d}{suffix}: RequestException - skipping", flush=True)
+        if source_cfg.get("kind") == "cmems":
+            arr = cmems.fetch_day(source_cfg["dataset"], source_cfg["variable"], BBOX, d)
+            units = ""
+            if arr is None:
+                print(f"  {layer} {d}{suffix}: no {source_key} data - skipping", flush=True)
                 continue
-            if r.status_code != 200:
-                print(f"  {layer} {d}{suffix}: HTTP {r.status_code} - skipping", flush=True)
-                continue
-            nc_path.write_bytes(r.content)
+        else:
+            nc_path = CACHE_DIR / f"{layer}_{source_key}_{d.isoformat()}_s{source_stride}.nc"
+            if not nc_path.exists():
+                url = erddap_url(source_cfg, d, source_stride)
+                print(f"  GET {layer} {d}{suffix}", flush=True)
+                # Shared http_get adds exponential-backoff retries on transient
+                # transport failures + 5xx/429; 4xx returns without retry. Uses
+                # the tightened ERDDAP budget (90 s + 1 retry) so a slow-503 or
+                # dead source fails fast instead of grinding the whole day-walk
+                # — the host-fallback above + the coverage guard handle the rest.
+                r = http_get(url, timeout=ERDDAP_TIMEOUT, retries=ERDDAP_RETRIES)
+                if r is None:
+                    # http_get returns None when every retry attempt raised
+                    # a transport exception. Match the legacy log line so
+                    # check_published.py's grep doesn't shift.
+                    print(f"  {layer} {d}{suffix}: RequestException - skipping", flush=True)
+                    continue
+                if r.status_code != 200:
+                    print(f"  {layer} {d}{suffix}: HTTP {r.status_code} - skipping", flush=True)
+                    continue
+                nc_path.write_bytes(r.content)
 
-        with xr.open_dataset(nc_path) as ds:
-            var = ds[source_cfg["variable"]]
-            # Some ERDDAP date-range queries return >1 time slice; just take the
-            # last (most recent) and drop length-1 axes.
-            if "time" in var.dims and var.sizes["time"] > 1:
-                var = var.isel(time=-1)
-            arr = np.asarray(var.values).squeeze()
-            units = (var.attrs.get("units") or "").lower()
+            with xr.open_dataset(nc_path) as ds:
+                var = ds[source_cfg["variable"]]
+                # Some ERDDAP date-range queries return >1 time slice; just take the
+                # last (most recent) and drop length-1 axes.
+                if "time" in var.dims and var.sizes["time"] > 1:
+                    var = var.isel(time=-1)
+                arr = np.asarray(var.values).squeeze()
+                units = (var.attrs.get("units") or "").lower()
 
         if arr.ndim != 2:
             print(f"  {layer} {d}{suffix}: unexpected shape {arr.shape}", flush=True)
