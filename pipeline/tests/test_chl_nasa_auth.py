@@ -277,3 +277,29 @@ def test_getfile_probe_yellow_when_no_file_to_test_and_skipped_without_token(mon
     assert res.status == "yellow" and "token untested" in res.error
     monkeypatch.delenv("EARTHDATA_TOKEN", raising=False)
     assert cf._probe(_spec()).status == "skipped"
+
+
+# ---- early warning + the workflow that turns it into an issue -------------
+
+def _jwt(days):
+    import base64, json, time
+    body = base64.urlsafe_b64encode(json.dumps({"exp": time.time() + days * 86400}).encode()).decode().rstrip("=")
+    return f"h.{body}.s"
+
+
+@pytest.mark.parametrize("token,status", [(_jwt(5.5), "yellow"), (_jwt(40), "green"), ("not-a-jwt", "green")])
+def test_getfile_probe_warns_a_week_before_expiry(monkeypatch, token, status):
+    monkeypatch.setenv("EARTHDATA_TOKEN", token)
+    _wire(monkeypatch, _StreamResp(status=200, url="https://oceandata.sci.gsfc.nasa.gov/ob/getfile/x.nc",
+                                   ctype="application/x-netcdf", body=b"\x89HDF\r\n\x1a\n"))
+    res = cf._probe(_spec())
+    assert res.status == status
+    if status == "yellow":
+        assert res.error.startswith("EARTHDATA_TOKEN expires in 5 days")
+        assert token not in res.error
+
+
+def test_health_check_opens_an_issue_for_the_token():
+    yml = (ROOT.parent / ".github/workflows/health-check.yml").read_text(encoding="utf-8")
+    assert 'startswith("EARTHDATA_TOKEN")' in yml
+    assert '[ "$TOKEN_ALERT" = "1" ]; then' in yml

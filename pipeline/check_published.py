@@ -291,10 +291,10 @@ SST_MIN_ACTIVE_ANCHORS = 1
 # chl sources the app actually SHOWS. The observed-only gate
 # (src/lib/scalarPng.js) blanks every cell owned by a gap-filled product
 # (DINEOF 4/5, GlobColour 6), so only direct retrievals — NASA OB.DAAC L3m
-# (1-3) and raw VIIRS (7) — ever paint. When none of them own a cell the
+# (1-3) and direct NOAA feeds (7 and up) — ever paint. When none of them own a cell the
 # chl map is BLANK in the app while the manifest still reads 60% coverage,
 # 1-day-old data: healthy-looking, and invisible to every other check.
-CHL_DIRECT_SOURCE_PRIORITIES = {1, 2, 3, 7}
+CHL_GAP_FILL_PRIORITIES = {4, 5, 6}
 
 
 def check_chl_provenance(manifest: dict) -> list[Finding]:
@@ -330,7 +330,7 @@ def check_chl_provenance(manifest: dict) -> list[Finding]:
     if isinstance(sources, dict) and sources:
         direct = {
             sid: st for sid, st in sources.items()
-            if isinstance(st, dict) and int(st.get("priority") or 0) in CHL_DIRECT_SOURCE_PRIORITIES
+            if isinstance(st, dict) and int(st.get("priority") or 4) not in CHL_GAP_FILL_PRIORITIES
         }
         direct_owned = sum(int(st.get("cells_owned") or 0) for st in direct.values())
         if direct_owned == 0:
@@ -345,7 +345,7 @@ def check_chl_provenance(manifest: dict) -> list[Finding]:
                 code="chl_no_direct_observation",
                 title="chl blend has no direct satellite retrievals — the app's chl map is blank",
                 detail=(
-                    "No source with priority 1-3 (NASA OB.DAAC) or 7 (raw VIIRS) owns a cell, "
+                    "No direct satellite source (anything but priorities 4-6) owns a cell, "
                     "so the observed-only chl view has nothing to paint (gap-fill is hidden by "
                     f"design). 1d sources: {roster or 'none'}."
                 ),

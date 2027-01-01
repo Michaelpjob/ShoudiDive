@@ -24,6 +24,7 @@ authoritative state; a non-zero exit here would block the deploy.
 """
 from __future__ import annotations
 
+import base64
 import json
 import os
 import socket
@@ -379,6 +380,20 @@ EARTHDATA_TOKEN_HELP = (
 )
 
 
+TOKEN_WARN_DAYS = 7
+
+
+def _token_days_left(token: str) -> Optional[float]:
+    """Days until an Earthdata token expires, read from its own (JWT) expiry
+    claim. None when the token isn't a readable JWT. Never logs the token."""
+    try:
+        payload = token.strip().split(".")[1]
+        claims = json.loads(base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4)))
+        return (float(claims["exp"]) - time.time()) / 86400
+    except (IndexError, KeyError, ValueError, TypeError):
+        return None
+
+
 def _probe_nasa_getfile(spec: FeedSpec) -> FeedResult:
     """Authenticated download probe for NASA OB.DAAC.
 
@@ -436,6 +451,11 @@ def _probe_nasa_getfile(spec: FeedSpec) -> FeedResult:
     final_host = (urlparse(r.url or "").hostname or "").lower()
     ctype = str(r.headers.get("Content-Type", "")).lower()
     if r.status_code == 200 and head.startswith(NASA_NETCDF_MAGIC):
+        left = _token_days_left(os.environ.get("EARTHDATA_TOKEN", ""))
+        if left is not None and left <= TOKEN_WARN_DAYS:
+            # health-check.yml opens an issue on any error starting EARTHDATA_TOKEN.
+            return _done("yellow", http_status=r.status_code, bytes_seen=len(head),
+                         error=f"EARTHDATA_TOKEN expires in {max(0, int(left))} days. {EARTHDATA_TOKEN_HELP}")
         return _done("green", http_status=r.status_code, bytes_seen=len(head))
     if final_host.endswith(EARTHDATA_LOGIN_HOST) or "text/html" in ctype:
         return _done(

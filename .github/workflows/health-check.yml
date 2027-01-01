@@ -92,6 +92,21 @@ jobs:
           EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
         run: python pipeline/check_feeds.py
 
+      - name: Check the NASA token
+        # A rejected or nearly expired token needs a human, so unlike other
+        # feed problems it opens the issue by itself. The 2026-08-23 expiry
+        # went unnoticed for 69 days.
+        id: token
+        if: always()
+        run: |
+          msg=$(jq -r '.results[]? | select(.feed_id=="nasa_obdaac_getfile") | .error // ""
+                       | select(startswith("EARTHDATA_TOKEN"))' \
+                pipeline/validation/data/feed_health.json || true)
+          if [ -n "$msg" ]; then
+            echo "::warning title=NASA token::$msg"
+            echo "alert=1" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build issue body from JSON reports
         # Compose a markdown summary the issue-sync step will use for
         # the issue body. Done in jq + bash rather than a Python helper
@@ -153,6 +168,8 @@ jobs:
                 (.red|tostring) + " red / " +
                 (.skipped|tostring) + " skipped"
               ' "$feeds"
+              jq -r '.results[] | select(.feed_id=="nasa_obdaac_getfile" and .status=="yellow") |
+                "\n**NASA token:** " + (.error // "")' "$feeds"
               red_count=$(jq '.red' "$feeds")
               if [ "$red_count" != "0" ]; then
                 echo
@@ -197,6 +214,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PUBLISHED_EXIT: ${{ steps.published.outputs.exit_code }}
+          TOKEN_ALERT: ${{ steps.token.outputs.alert }}
           BODY_FILE: ${{ steps.build_body.outputs.summary_path }}
           BODY_TITLE: ${{ steps.build_body.outputs.title }}
         run: |
@@ -212,7 +230,11 @@ jobs:
             --json number \
             --jq '.[0].number // empty' || true)
 
-          if [ "$PUBLISHED_EXIT" != "0" ]; then
+          if [ "$TOKEN_ALERT" = "1" ]; then
+            BODY_TITLE="Renew the NASA token ($BODY_TITLE)"
+          fi
+
+          if [ "$PUBLISHED_EXIT" != "0" ] || [ "$TOKEN_ALERT" = "1" ]; then
             if [ -n "$existing" ]; then
               gh issue edit "$existing" \
                 --title "$BODY_TITLE" \
