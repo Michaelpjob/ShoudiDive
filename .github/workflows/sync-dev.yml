@@ -189,8 +189,31 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           set -o pipefail
+          # The beta refreshes and morning report push to dev too. When one
+          # lands between our checkout and this push, take its commits in
+          # (theirs wins: it is newer) and try again.
+          push_dev() {
+            for attempt in 1 2 3; do
+              git push origin dev 2>push.log && return 0
+              grep -qE "fetch first|non-fast-forward" push.log || return 1
+              echo "dev moved during the sync (attempt $attempt) - merging it in"
+              git fetch origin dev
+              git merge FETCH_HEAD --no-edit -X theirs \
+                -m "sync(auto): take in dev commits pushed during sync" || return 1
+              # Same rule as the coherence pass above: main-owned data moves
+              # as one set. Beta regions keep the copy dev just received.
+              git checkout origin/main -- public/data/
+              for sub in pnw tropical; do
+                git checkout FETCH_HEAD -- "public/data/$sub/" 2>/dev/null || true
+              done
+              git checkout HEAD -- public/data/bathy-features.geojson
+              git diff --cached --quiet || git commit -m \
+                "sync(auto): align main-owned data with main (atomic manifest+PNG set)"
+            done
+            return 1
+          }
           # Happy path: push everything (data + code + workflow files).
-          if git push origin dev 2>push.log; then
+          if push_dev; then
             cat push.log
             echo "Synced dev (full push)."
             # Recovered: clear any open degraded-mode tracking Issue.
