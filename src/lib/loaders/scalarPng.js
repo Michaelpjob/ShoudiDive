@@ -19,7 +19,7 @@ import { decodePng, decodeRawPng } from "./decoders.js";
 // product" (chl_1d_source.png stores the winning source priority per cell):
 // 4/5 = NOAA DINEOF, 6 = Copernicus GlobColour "gap-free". Those values are
 // derived from NEIGHBOURING cells, not a retrieval at the cell itself.
-// Priorities 1-3 (NASA MODIS/VIIRS/OLCI direct) and 7 (raw VIIRS) ARE direct
+// Priorities 1-3 (NASA) and 7-8 (NOAA Sentinel-3A, raw SNPP) ARE direct
 // retrievals.
 const GAP_FILL_SOURCE_CODES = new Set([4, 5, 6]);
 

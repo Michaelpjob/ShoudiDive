@@ -381,6 +381,12 @@ def fetch_day(
                 # last (most recent) and drop length-1 axes.
                 if "time" in var.dims and var.sizes["time"] > 1:
                     var = var.isel(time=-1)
+                # Some datasets store latitude north-first (NOAA's DINEOF ones
+                # do) and some south-first (MUR). Normalize by the coordinate:
+                # assuming south-first published kd490 upside down.
+                lat = next((c for c in ("latitude", "lat") if c in var.dims), None)
+                if lat:
+                    var = var.sortby(lat)
                 arr = np.asarray(var.values).squeeze()
                 units = (var.attrs.get("units") or "").lower()
 
@@ -388,7 +394,7 @@ def fetch_day(
             print(f"  {layer} {d}{suffix}: unexpected shape {arr.shape}", flush=True)
             continue
 
-        # PNG image rows go top->bottom = lat_max->lat_min; ERDDAP returns lat ascending.
+        # PNG image rows go top->bottom = lat_max->lat_min; arr is south-first here.
         arr = np.flipud(arr)
 
         # MUR analysed_sst is documented as Kelvin but this ERDDAP serves degree_C.

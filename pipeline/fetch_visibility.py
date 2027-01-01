@@ -458,7 +458,9 @@ def encode_quality_png(quality_str_arr, out_path):
 # 76 ft after a week of heavy rain: at 1 day old it gets a 0.57 weight, and its
 # gap-filled nearshore cells read like open ocean. Add it only after scoring
 # predictions made with it against observations.
-VIZ_KD490_SOURCES = ("DINEOF",)
+# The bare dataset id "noaacwNPPN20S3AkdSCIDINEOFDaily" is absent too: files
+# labelled that way were written upside down.
+VIZ_KD490_SOURCES = ("NOAA DINEOF Kd490",)
 
 
 def kd490_usable_for_viz(manifest: dict) -> bool:

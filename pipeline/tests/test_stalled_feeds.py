@@ -135,5 +135,28 @@ def test_new_kd490_source_is_held_out_of_the_viz_blend():
         return fv.kd490_usable_for_viz({"layers": {"kd490": {"source": src}}})
     assert not usable(KD["source_label"])
     assert usable(KD["fallbacks"][0]["source_label"])
-    assert usable("noaacwNPPN20S3AkdSCIDINEOFDaily"), "label already on disk in prod"
+    assert not usable("noaacwNPPN20S3AkdSCIDINEOFDaily"), "written upside down before 2027-01-01"
     assert not usable(None) and not fv.kd490_usable_for_viz({})
+
+
+# ---- north is up whichever way the file stores latitude ------------------
+
+@pytest.mark.parametrize("lats", [[31.8, 36.9, 42.0], [42.0, 36.9, 31.8]])
+def test_erddap_grids_are_north_up_for_both_latitude_orders(tmp_path, monkeypatch, lats):
+    import chl_blend as cb
+    d = date(2026, 11, 5)
+    vals = np.repeat(np.array(lats)[:, None], 3, axis=1)[None, None]
+    def write(name, var):
+        xr.Dataset({var: (("time", "altitude", "latitude", "longitude"), vals)},
+                   coords={"time": np.array(["2026-11-05"], "datetime64[ns]"), "altitude": [0.0],
+                           "latitude": lats, "longitude": [-128.5, -122.0, -116.8]}).to_netcdf(tmp_path / name)
+    noaa = KD["fallbacks"][0]
+    write(f"kd490_{noaa['dataset']}_{d}_s1.nc", "kd_490")
+    write(f"chlblend_ds_{d}.nc", "chlor_a")
+    monkeypatch.setattr(fetch, "CACHE_DIR", tmp_path)
+    monkeypatch.setattr(cb, "CACHE_DIR", tmp_path)
+    monkeypatch.setattr(fetch.cmems, "fetch_day", lambda *a, **k: None)
+    kd = fetch.fetch_day("kd490", KD, d, 1)
+    chl = cb._make_noaa_erddap_fetcher("h", "ds")(d)
+    assert kd[0, 0] == pytest.approx(42.0) and kd[-1, 0] == pytest.approx(31.8)
+    assert chl[0, 0] > chl[-1, 0]
