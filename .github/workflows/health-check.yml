@@ -230,20 +230,21 @@ jobs:
             --json number \
             --jq '.[0].number // empty' || true)
 
+          title="$BODY_TITLE"
           if [ "$TOKEN_ALERT" = "1" ]; then
-            BODY_TITLE="Renew the NASA token ($BODY_TITLE)"
+            title="Renew the NASA token ($BODY_TITLE)"
           fi
 
           if [ "$PUBLISHED_EXIT" != "0" ] || [ "$TOKEN_ALERT" = "1" ]; then
             if [ -n "$existing" ]; then
               gh issue edit "$existing" \
-                --title "$BODY_TITLE" \
+                --title "$title" \
                 --body-file "$BODY_FILE"
               echo "Updated data-health issue #$existing"
             else
               gh issue create \
                 --label data-health \
-                --title "$BODY_TITLE" \
+                --title "$title" \
                 --body-file "$BODY_FILE"
               echo "Opened new data-health issue"
             fi
