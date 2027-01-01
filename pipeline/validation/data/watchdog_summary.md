@@ -1,6 +1,6 @@
-# Validation watchdog — 2026-10-30T18:12Z
+# Validation watchdog — 2027-01-01T21:46Z
 
-**2 finding(s)** flagged across the gated rules. Each finding includes a suggested action; the watchdog never modifies coefficients itself.
+**3 finding(s)** flagged across the gated rules. Each finding includes a suggested action; the watchdog never modifies coefficients itself.
 
 ## Findings
 
@@ -10,26 +10,31 @@ Multiple scrapers may be silently broken.
 
 **Suggested action:** Open the latest hourly ingest workflow run; look for `FAILED` lines per scraper.
 
-### ⚠️ 2. 1 non-critical external feed(s) are red
+### ⚠️ 2. 6 non-critical external feed(s) are red
 
-Red feeds: osm_overpass_main. Fallbacks may keep the model running, but redundancy is degraded.
+Red feeds: chl_dineof_nrt_4km, chl_dineof_sci_9km, kd490_dineof_9km, cpc_precip_psl, cdfw_mpa, ingest_reddit. Fallbacks may keep the model running, but redundancy is degraded.
 
 **Suggested action:** Check `pipeline/check_feeds.py` probe URLs and the latest refresh logs for source-specific failures.
+
+### 🔴 3. Published-data freshness gate found 3 issue(s)
+
+Freshness/completeness failures: kd490:layer_date_stale, precip:layer_date_stale, swell5d:summary_day_sparse.
+
+**Suggested action:** Open `pipeline/validation/data/freshness_health.json`; fix the failing fetcher or rerun the matching workflow before trusting the deploy.
 
 ## Per-zone metrics
 
 | Zone | n | RMSE (ft) | Bias (ft) | Calibration | Pearson r |
 |---|---|---|---|---|---|
-| `bight_nearshore` | 3 | 4.25 | +2.56 | 67% | 0.50 |
-| `central_nearshore` | 1 | 7.54 | +7.54 | 0% | — |
+| `bight_nearshore` | 1 | 1.44 | +1.44 | 100% | — |
+| `central_nearshore` | 1 | 7.47 | +7.47 | 0% | — |
 
 ## Per-source bias (informational)
 
 | Source | n | Mean residual (predicted − observed) |
 |---|---|---|
-| `cencoos` | 1 | +7.54 ft |
-| `dive-shop-diveviz` | 1 | +0.48 ft |
-| `dive-shop-justgetwet` | 2 | +3.60 ft |
+| `cencoos` | 1 | +7.47 ft |
+| `dive-shop-diveviz` | 1 | +1.44 ft |
 
 ## How to act on this issue
 
