@@ -15,6 +15,39 @@
 
 export const CHANGELOG = [
   {
+    id: "2026-11-04-2",
+    date: "November 4, 2026",
+    title: "Fleet Tracks: browse every boat by what it is",
+    items: [
+      {
+        type: "new",
+        text:
+          "Click into Fleet Tracks' Find box without typing to browse every " +
+          "boat the SoCal receivers heard, grouped by what it is: research " +
+          "ships, government and rescue boats, dive and charter boats, " +
+          "commercial fishing, possible sportfishers and more. Each group " +
+          "shows on the map where its boats are now, and every boat says why " +
+          "it sits in its group.",
+      },
+    ],
+  },
+  {
+    id: "2026-11-04",
+    date: "November 4, 2026",
+    title: "Fleet Tracks: find any boat by name or MMSI",
+    items: [
+      {
+        type: "new",
+        text:
+          "Fleet Tracks has a Find box. Type a boat's name or its 9-digit " +
+          "MMSI: fleet boats open their season of trips, and any other boat " +
+          "with AIS that the SoCal shore receivers hear (private boats, " +
+          "six-packs, commercial boats) shows where it has been over the last " +
+          "day, two days or week, where it stopped, and where it is now.",
+      },
+    ],
+  },
+  {
     id: "2026-10-20",
     date: "October 20, 2026",
     title: "Navy closures are current again",
@@ -28,6 +61,28 @@ export const CHANGELOG = [
           "areas (SHOBA, TA-1 to TA-6, SOAR and others) on the days they are " +
           "active. If the schedule ever can't be refreshed, the strip says so " +
           "and links to scisland.org instead of showing an old day as today.",
+      },
+    ],
+  },
+  {
+    id: "2026-10-07-2",
+    date: "October 7, 2026",
+    title: "Offshore banks and reefs are now where they really are",
+    items: [
+      {
+        type: "fixed",
+        text:
+          "We checked every named bank, reef and numbered spot on the map " +
+          "against seafloor depth data, the U.S. Coast Pilot, and the federal " +
+          "place-names database. Many offshore pins were in the wrong place: " +
+          "Potato Bank sat in deep water between San Nicolas and Catalina " +
+          "instead of west of San Nicolas, the Footprint sat north of Anacapa " +
+          "instead of inside its own marine reserve, and the numbered San Diego " +
+          "spots (the 43, 209, 277, 302 and others) were in the wrong places " +
+          "entirely. They now sit on the right water in Fleet Tracks and the " +
+          "paddy finder too, and spots named for a chart depth (the 302 is a " +
+          "302-fathom sounding) now show that depth. A few labels we could not confirm from any source were " +
+          "removed rather than guessed.",
       },
     ],
   },

@@ -56,7 +56,11 @@ const sstForecast = readJson(sstForecastPath);
 assert.equal(sstForecast.beta, true, "sst5d summary must be explicitly marked beta");
 assert.equal(Array.isArray(sstForecast.days), true, "sst5d summary must have days[]");
 assert.ok(sstForecast.days.length >= 5, `sst5d must retain at least 5 days, got ${sstForecast.days.length}`);
-assert.equal(sstForecast.default_slot, "f0", "sst5d must default to the freshest forecast anchor");
+// f0 is the newest observed day, which usually trails today. The timeline opens
+// on today, so the default is today's slot, or f0 when today is out of range.
+const sstToday = sstForecast.generated_at.slice(0, 10);
+const sstTodaySlot = sstForecast.days.find((day) => day.date === sstToday)?.slot ?? "f0";
+assert.equal(sstForecast.default_slot, sstTodaySlot, "sst5d must default to today's forecast slot");
 
 for (const day of sstForecast.days) {
   assert.match(day.slot, /^f\d+$/, "sst5d day must use forecast slot keys");
