@@ -405,15 +405,19 @@ def _make_noaa_erddap_fetcher(host: str, dataset: str, has_altitude: bool = True
                     var = ds[variable]
                     if "time" in var.dims and var.sizes["time"] > 1:
                         var = var.isel(time=-1)
-                    arr = np.asarray(var.values).squeeze()
+                    # NOAA's DINEOF files are north-first, others south-first.
+                    # Order by the coordinate so row 0 = lat_max either way.
+                    lat = next((c for c in ("latitude", "lat") if c in var.dims), None)
+                    if lat is None:
+                        print(f"  noaa-open {cache_path.name}: no latitude axis", flush=True)
+                        return None
+                    arr = np.asarray(var.sortby(lat, ascending=False).values).squeeze()
         except Exception as exc:  # noqa: BLE001
             print(f"  noaa-open {cache_path.name}: {exc.__class__.__name__}", flush=True)
             return None
 
         if arr.ndim != 2:
             return None
-        # ERDDAP returns lat ascending; flip so row 0 = lat_max.
-        arr = np.flipud(arr)
         # Resample to canonical 71×87 if needed (e.g. SCI 2km is finer).
         if arr.shape != (OUT_H, OUT_W):
             arr = _resize_nan(arr, OUT_H, OUT_W)

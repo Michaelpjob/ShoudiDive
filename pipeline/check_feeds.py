@@ -139,7 +139,7 @@ FEEDS: list[FeedSpec] = [
         probe_url="https://coastwatch.noaa.gov/erddap/griddap/noaacwNPPN20S3AkdSCIDINEOFDaily.html",
         method="GET",
         critical=False,
-        notes="Multi-sensor Kd_490. Direct viz proxy. Sole source — no fallback.",
+        notes="Backup for kd490; the primary is Copernicus GlobColour. This page stays up even when the data stops advancing.",
     ),
     FeedSpec(
         feed_id="nasa_obdaac_search",
@@ -274,9 +274,19 @@ FEEDS: list[FeedSpec] = [
         notes="NOAA CO-OPS Tides & Currents. Station 9410230 = La Jolla.",
     ),
     FeedSpec(
+        feed_id="cpc_precip_direct",
+        category="point_obs",
+        consumer="fetch_precip.py → precip_7d.png (primary)",
+        probe_url="https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_GLB/DOCU/",
+        method="GET",
+        critical=False,
+        body_substring="PRCP_CU_GAUGE",
+        notes="NOAA CPC Global Unified Daily Precip, origin server.",
+    ),
+    FeedSpec(
         feed_id="cpc_precip_psl",
         category="point_obs",
-        consumer="fetch_precip.py → precip_7d.png",
+        consumer="fetch_precip.py → precip_7d.png (backup)",
         # OPeNDAP catalog page (HTML)
         probe_url="https://psl.noaa.gov/thredds/catalog/Datasets/cpc_us_precip/RT/catalog.html",
         method="GET",

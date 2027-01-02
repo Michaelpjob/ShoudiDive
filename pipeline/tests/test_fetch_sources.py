@@ -74,6 +74,9 @@ def test_sst_oisst_fallback_uses_a_live_dataset_with_offset():
 # ---- fetch_day source recording ----------------------------------------
 
 class _FakeVar:
+    def sortby(self, _name):
+        return self
+
     def __init__(self, arr):
         self._a = arr
         self.dims = ("latitude", "longitude")
