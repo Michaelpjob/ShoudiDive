@@ -101,3 +101,11 @@ def test_dev_refreshes_use_the_script():
         text = (ROOT / f".github/workflows/refresh-{region}-data.yml").read_text(encoding="utf-8")
         assert "scripts/push-data-commit.sh" in text
         assert "pull --rebase" not in text
+
+
+def test_code_merge_refreshes_baja_on_main():
+    """The Baja workflow's `branch` input defaults to dev, so a dispatch that
+    omits it refreshes dev and leaves production on the old data."""
+    text = (ROOT / ".github/workflows/refresh-on-code-merge.yml").read_text(encoding="utf-8")
+    line = next(ln for ln in text.splitlines() if "gh workflow run refresh-baja-data.yml" in ln)
+    assert "-f branch=main" in line
