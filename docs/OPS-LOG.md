@@ -11,26 +11,40 @@ name the owner action when one exists. Status words: `open`, `fix-ready`
 
 | # | Item | Status | Owner | Next action | Links |
 |---|------|--------|-------|-------------|-------|
-| 1 | `EARTHDATA_TOKEN` expired 2026-08-23; NASA chl (sources 1-3) dead; chl map blank in the app since then | fixed 2026-11-01 | Michael | Rotated 21:32Z; refresh run 41352491458 logged 3 frames from each NASA sensor; live overlay paints 246 direct cells at 21:44Z. Next rotation due 2026-12-31 | [#444](https://github.com/Michaelpjob/ShoudiDive/pull/444) |
+| 1 | `EARTHDATA_TOKEN` expired 2026-08-23; NASA chl (sources 1-3) dead; chl map blank in the app since then | fixed 2026-11-01 | Michael | Rotated 21:32Z; refresh run 41352491458 logged 3 frames from each NASA sensor; live overlay paints 246 direct cells at 21:44Z. Superseded by the 2027-01-01 rotation (item 7) | [#444](https://github.com/Michaelpjob/ShoudiDive/pull/444) |
 | 6 | Data PNGs reached browsers up to 4 h late: the zone's Cloudflare "Browser Cache TTL" (default 4 hours) raised `/data/*.png` from the 300 s set in `public/_headers` to `max-age=14400`; JSON was unaffected (not edge-cached) | fixed 2026-11-02 | Michael | Zone setting changed to "Respect Existing Headers" (`browser_cache_ttl` = 0) at 03:35Z through the Cloudflare API; live `/data/chl_1d.png` and `sst_1d.png` now answer `max-age=300`. Nothing to merge | observed 2026-11-01 21:41Z |
 | 2 | Timelines opened on the oldest day of the window (sst5d anchor, 3 days back) instead of today | fix-ready | Michael | Merge [#443](https://github.com/Michaelpjob/ShoudiDive/pull/443) (verified on dev 2026-10-30) | [#443](https://github.com/Michaelpjob/ShoudiDive/pull/443) |
-| 3 | Token expiry was invisible: refresh green, feed probe green, manifest healthy-looking | fix-ready | Michael | Merge [#444](https://github.com/Michaelpjob/ShoudiDive/pull/444) (login-page detection, authenticated feed probe, data-health findings) | [#444](https://github.com/Michaelpjob/ShoudiDive/pull/444) |
+| 3 | Token expiry was invisible: refresh green, feed probe green, manifest healthy-looking | fixed 2027-01-01 | agent | [#444](https://github.com/Michaelpjob/ShoudiDive/pull/444) merged. The health check opens the data-health issue 7 days before expiry, or if NASA rejects the token | [#444](https://github.com/Michaelpjob/ShoudiDive/pull/444) |
 | 4 | `dev-checks` red on `dev` all of 2026-10-30 (`tests/reefLocations.test.js`, 13 failures); auto `deploy-dev` blocked, previews dispatched by hand | fixed 2026-11-01 | agent | [#446](https://github.com/Michaelpjob/ShoudiDive/pull/446) (sync-dev keeps the hand-curated layers) and [#448](https://github.com/Michaelpjob/ShoudiDive/pull/448) (reef locations re-cut) merged 20:47Z and 21:02Z; `dev-checks` green on `dev` on every run since 20:52Z (run 41349070294 onward) | run 41136424417 |
 | 5 | `osm_overpass_main` feed probe red (HTTP 502) in the 2026-10-30 18Z health check | watching | agent | Re-check on the next health run; static feed, no user-facing effect seen | run 41103952478 |
+| 7 | `EARTHDATA_TOKEN` expired 2026-12-31 | fixed 2027-01-01 | Michael | Rotated. NASA accepts it (health check run 53233003844, `nasa_obdaac_getfile` OK). Expires 2027-03-02 | |
+| 8 | kd490 frozen at 2026-11-05 and drawn upside down; rain frozen at 2026-12-22 | fixed 2027-01-01 | agent | [#465](https://github.com/Michaelpjob/ShoudiDive/pull/465): Copernicus kd490, rain direct from NOAA CPC, rows ordered by latitude | run 53232605531 |
+| 9 | Copernicus kd490 is displayed but held out of the viz prediction (it raised CA viz by about 40 ft, unvalidated) | open | agent | Score it against observations before adding it to `VIZ_KD490_SOURCES` | [#465](https://github.com/Michaelpjob/ShoudiDive/pull/465) |
+| 10 | Ground-truth intake below its floor (24 observations in 24 h, floor 50); the Reddit source returns 404 | open | agent | Repair or replace the Reddit source | run 53232605531 |
+| 11 | CA chl map has no direct satellite cells: no usable Aqua pixels over CA, and `coastwatch.noaa.gov` (Sentinel-3A) timed out on 2027-01-02 from both the runner and the dev box | watching | agent | Re-check after the next scheduled refresh; look for `[s3a_olci_noaa] N frames` in the log | run 53234603132 |
 
 ## Recurring deadlines
 
 | What | Cadence | Last done | Next due | How |
 |------|---------|-----------|----------|-----|
-| `EARTHDATA_TOKEN` (NASA Earthdata Login user token, powers chl sources 1-3) | every 60 days (token lifetime) | 2026-11-01 (previous 2026-06-23, expired 2026-08-23) | 2026-12-31 16:15 EST (calendar reminder 2026-12-26) | `bash scripts/rotate-earthdata-token.sh`; the script prints the next due date |
+| `EARTHDATA_TOKEN` (NASA Earthdata Login user token, powers chl sources 1-3) | every 60 days (token lifetime) | 2027-01-01 (previous 2026-11-01, expired 2026-12-31) | 2027-03-02 (the health check opens an issue from 2027-02-23) | `scripts/rotate-earthdata-token.sh`; copy the token, then pass it in `$EARTHDATA_TOKEN` (the hidden prompt may refuse a paste) |
 | `COPERNICUSMARINE_SERVICE_*` (CMEMS GlobColour chl backstop) | no known expiry | 2026-06-19 | n/a | `gh secret set` if CMEMS ever starts rejecting |
 | GitHub PAT used by workflows (`BOT_PUSH_TOKEN`) | depends on how it was created | unknown | verify in repo settings | repo Settings, Secrets and variables |
 
 ## Log
 
+### 2027-01-01, stalled feeds, expired token, red refreshes
+
+- **Symptom:** repeated error alerts. The token had expired the day before, but most alerts were older: NOAA's DINEOF kd490 stopped at 2026-11-05 and the PSL rain server stopped answering.
+- **Found on the way:** NOAA's DINEOF grids run north to south and were encoded as if south first, so the kd490 map was upside down (65% coastline match as published, 94% flipped). After the fix the live CA map matches at 99.6%.
+- **Fix:** #465 (sources and row order), #466 (Sentinel-3A chl through NOAA CoastWatch, no login), #444 (token alert), #467 (dev refreshes survive a sync landing mid-run).
+- **Side effect:** live CA predicted visibility fell 2.6 ft on average (at most 12 ft), all of it downward and largest in the north, where the newly current rain data shows the heaviest rain.
+- **Baja:** the post-merge refresh defaulted to dev, so Baja's production maps stayed old after #465. Fixed in #466 and verified live: kd490 and rain dated 2026-12-31, coastline match 98.5%, and 979 chl cells direct from Aqua.
+- **#467 in use:** PNW run 53234936530 met two push collisions and still saved its data.
+
 ### 2026-11-02, Browser Cache TTL now respects origin headers (item 6)
 
-- The zone `shouldidive.com` lives in the `Michael.job.gb@gmail.com` Cloudflare account (Free plan), not in the litus.com accounts that Michael's Chrome is signed in to, so the dashboard route was a dead end; the `CLOUDFLARE_API_TOKEN` the local wrangler uses has zone-settings access, and `PATCH /zones/<zone>/settings/browser_cache_ttl {"value": 0}` succeeded at 03:35:10Z (previous value 14400).
+- The zone `shouldidive.com` is on a different Cloudflare account from the one usually signed in to the dashboard; the `CLOUDFLARE_API_TOKEN` the local wrangler uses has zone-settings access, and `PATCH /zones/<zone>/settings/browser_cache_ttl {"value": 0}` succeeded at 03:35:10Z (previous value 14400).
 - **Verified live** right after: `/data/chl_1d.png`, `sst_1d.png` and `chl_1d.sources.png` answer `Cache-Control: public, max-age=300, must-revalidate`; `/apple-touch-icon.png` keeps its 86400, so origin values are honoured in both directions. A browser now picks up a refreshed layer within 5 minutes of the deploy instead of up to 4 hours.
 - Noted, not changed: `/data/manifest.json` carries two `Cache-Control` values (`max-age=60` from its own rule plus `max-age=300` from `/data/*.json`, because Pages merges every matching `_headers` rule). Harmless today because the clients fetch the manifest with `cache: "no-cache"`; tidy up if that rule is ever touched.
 
