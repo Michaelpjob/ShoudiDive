@@ -1,4 +1,4 @@
-# Validation watchdog — 2027-01-02T02:35Z
+# Validation watchdog — 2027-01-02T02:50Z
 
 **2 finding(s)** flagged across the gated rules. Each finding includes a suggested action; the watchdog never modifies coefficients itself.
 
@@ -10,9 +10,9 @@ Multiple scrapers may be silently broken.
 
 **Suggested action:** Open the latest hourly ingest workflow run; look for `FAILED` lines per scraper.
 
-### ⚠️ 2. 7 non-critical external feed(s) are red
+### ⚠️ 2. 5 non-critical external feed(s) are red
 
-Red feeds: chl_dineof_nrt_4km, chl_dineof_sci_9km, kd490_dineof_9km, coops_predictions, cpc_precip_psl, cdfw_mpa, ingest_reddit. Fallbacks may keep the model running, but redundancy is degraded.
+Red feeds: chl_dineof_nrt_4km, chl_dineof_sci_9km, kd490_dineof_9km, cpc_precip_psl, ingest_reddit. Fallbacks may keep the model running, but redundancy is degraded.
 
 **Suggested action:** Check `pipeline/check_feeds.py` probe URLs and the latest refresh logs for source-specific failures.
 
@@ -20,15 +20,15 @@ Red feeds: chl_dineof_nrt_4km, chl_dineof_sci_9km, kd490_dineof_9km, coops_predi
 
 | Zone | n | RMSE (ft) | Bias (ft) | Calibration | Pearson r |
 |---|---|---|---|---|---|
-| `bight_nearshore` | 1 | 10.50 | -10.50 | 0% | — |
-| `central_nearshore` | 1 | 6.93 | +6.93 | 0% | — |
+| `bight_nearshore` | 1 | 10.54 | -10.54 | 0% | — |
+| `central_nearshore` | 1 | 6.65 | +6.65 | 0% | — |
 
 ## Per-source bias (informational)
 
 | Source | n | Mean residual (predicted − observed) |
 |---|---|---|
-| `cencoos` | 1 | +6.93 ft |
-| `dive-shop-diveviz` | 1 | -10.50 ft |
+| `cencoos` | 1 | +6.65 ft |
+| `dive-shop-diveviz` | 1 | -10.54 ft |
 
 ## How to act on this issue
 
