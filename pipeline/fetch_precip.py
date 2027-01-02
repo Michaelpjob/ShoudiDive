@@ -4,8 +4,11 @@ Source: NOAA CPC Global Unified Daily Precipitation V1.0. Replaces the
 US-only `cpc_us_precip` product (2026-05-18) which returned ~0 mm for
 any cell in baja / tropical bboxes, silently zeroing the runoff_idx
 driver in viz_predict for those regions. The global version covers
-everywhere at 0.5° (~50 km), updated daily, hosted on the same NOAA
-PSL THREDDS server — no auth needed.
+everywhere at 0.5° (~50 km), updated daily, no auth needed.
+
+2027-01-01: read from CPC itself first, with PSL's THREDDS mirror as the
+backup. PSL went down around 2026-12-24 and froze this layer; the old code
+also asked only for the current year's file, which breaks every January.
 
 Earlier (2026-05-18) attempt to use NASA GPM IMERG V07B was reverted
 because GES DISC's bearer-token auth requires an explicit GES DISC
@@ -31,8 +34,10 @@ import xarray as xr
 from PIL import Image
 
 try:
+    from pipeline.lib.http import http_get
     from pipeline.regions import active_region
 except ModuleNotFoundError:
+    from lib.http import http_get
     from regions import active_region
 
 BBOX = active_region().bbox
@@ -48,17 +53,13 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = active_region().data_output_dir(ROOT)
 
 
-def latest_url() -> str:
-    """NOAA CPC Global Unified Precipitation Analysis V1.0 — current year file.
-
-    Global 0.5° daily. Same THREDDS server pattern we used for the
-    US-only product, just with a different dataset path. No auth.
-    """
-    year = datetime.now(timezone.utc).year
-    return (
-        f"https://psl.noaa.gov/thredds/dodsC/Datasets/"
-        f"cpc_global_precip/precip.{year}.nc"
-    )
+CPC_DIRECT = "https://ftp.cpc.ncep.noaa.gov/precip/CPC_UNI_PRCP/GAUGE_GLB/RT"
+PSL_OPENDAP = "https://psl.noaa.gov/thredds/dodsC/Datasets/cpc_global_precip"
+WINDOW_DAYS = 7
+# CPC posts day D around 17:30 UTC on D+1, so the newest file is normally 1-2
+# days back. Beyond this we would rather fail than publish an old week.
+MAX_LAG_DAYS = 5
+NLAT, NLON = 360, 720
 
 
 def pdt(t):
@@ -66,64 +67,90 @@ def pdt(t):
     return date(*[int(x) for x in str(t)[:10].split("-")])
 
 
-def fetch_7day_sum() -> tuple[np.ndarray, np.ndarray, np.ndarray, list[date]]:
-    """Open the CPC dataset over OPeNDAP, slice the last 7 days × bbox,
-    return (sum_mm[H, W], lats, lngs, day_list)."""
-    url = latest_url()
-    print(f"OPeNDAP {url}")
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        ds = xr.open_dataset(url)
+def parse_cpc_grid(raw: bytes) -> np.ndarray:
+    """One CPC daily file → rain in mm, (360, 720), lat -89.75 → 89.75,
+    lon 0.25 → 359.75. Layout per the .ctl beside the files: little-endian
+    float32, record 1 = rain in 0.1 mm/day, record 2 = gauge count,
+    missing = -999."""
+    want = NLAT * NLON * 4 * 2
+    if len(raw) != want:
+        raise ValueError(f"CPC file is {len(raw)} bytes, expected {want}")
+    rain = np.frombuffer(raw, dtype="<f4", count=NLAT * NLON).reshape(NLAT, NLON)
+    return np.where(rain < 0, np.nan, rain / 10.0).astype(np.float32)
 
-    # 2026-05-21: sortby('lat') before slicing. The CPC global precip
-    # dataset stores lats in DESCENDING order (89.75 → -89.75).
-    # xarray's .sel(lat=slice(lo, hi)) requires the slice direction to
-    # match the coordinate's order — with `lat_min < lat_max` against
-    # a descending dim, the result is an empty slice and the downstream
-    # `if lats[0] < lats[-1]` raises IndexError. Surface change in
-    # late May 2026 (the dataset has worked unchanged before — likely
-    # an xarray version bump tightened slice-direction tolerance).
-    # Sorting first normalizes both dims so the slice always works.
-    if "lat" in ds.coords:
-        ds = ds.sortby("lat")
-    if "lon" in ds.coords:
-        ds = ds.sortby("lon")
 
-    sub = ds.sel(
-        lat=slice(BBOX["lat_min"] - 0.5, BBOX["lat_max"] + 0.5),
-        lon=slice(CPC_LON_MIN - 0.5, CPC_LON_MAX + 0.5),
-    )
-    sub = sub.isel(time=slice(-7, None))
+def _get_cpc_day(d: date) -> np.ndarray | None:
+    url = f"{CPC_DIRECT}/{d.year}/PRCP_CU_GAUGE_V1.0GLB_0.50deg.lnx.{d:%Y%m%d}.RT"
+    r = http_get(url, timeout=30, retries=1)
+    if r is None or r.status_code != 200:
+        print(f"  CPC {d}: {'no response' if r is None else f'HTTP {r.status_code}'}")
+        return None
+    return parse_cpc_grid(r.content)
 
-    # Defence-in-depth: surface a clean error if the slice still came back
-    # empty (e.g. NOAA renamed coords, dataset moved). The IndexError on
-    # the next line is unreadable; this is.
-    if sub.lat.size == 0 or sub.lon.size == 0:
-        raise RuntimeError(
-            f"CPC slice empty after sortby: "
-            f"lat range {ds.lat.values.min():.2f}..{ds.lat.values.max():.2f}, "
-            f"lon range {ds.lon.values.min():.2f}..{ds.lon.values.max():.2f}, "
-            f"asked lat {BBOX['lat_min']}..{BBOX['lat_max']} lon "
-            f"{CPC_LON_MIN}..{CPC_LON_MAX}. Source URL: {url}"
-        )
 
-    days = [pdt(t) for t in sub.time.values]
+def fetch_cpc_direct(today: date):
+    """Seven consecutive days from CPC, the producer of this dataset. A hole
+    in the week raises: a 7-day total with a missing day reads as dry."""
+    for lag in range(1, MAX_LAG_DAYS + 1):
+        end = today - timedelta(days=lag)
+        newest = _get_cpc_day(end)
+        if newest is not None:
+            break
+    else:
+        raise RuntimeError(f"no CPC file in the last {MAX_LAG_DAYS} days")
+    days = [end - timedelta(days=i) for i in range(WINDOW_DAYS - 1, -1, -1)]
+    grids = [_get_cpc_day(d) for d in days[:-1]] + [newest]
+    missing = [str(d) for d, g in zip(days, grids) if g is None]
+    if missing:
+        raise RuntimeError(f"CPC week has gaps: {missing}")
+    lats = -89.75 + 0.5 * np.arange(NLAT)
+    lons = 0.25 + 0.5 * np.arange(NLON)
+    return np.stack(grids), lats, lons, days
+
+
+def fetch_psl(today: date):
+    """Same dataset via PSL's yearly OPeNDAP files. In the first week of
+    January the window spans two files, and the new one may not exist yet."""
+    parts = []
+    for year in sorted({today.year, (today - timedelta(days=WINDOW_DAYS + MAX_LAG_DAYS)).year}):
+        url = f"{PSL_OPENDAP}/precip.{year}.nc"
+        print(f"OPeNDAP {url}")
+        try:
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                with xr.open_dataset(url) as ds:
+                    parts.append(ds[["precip"]].isel(time=slice(-WINDOW_DAYS, None)).load())
+        except Exception as exc:  # noqa: BLE001
+            print(f"  PSL {year}: {exc.__class__.__name__}")
+    if not parts:
+        raise RuntimeError("PSL served no yearly file")
+    ds = xr.concat(parts, dim="time") if len(parts) > 1 else parts[0]
+    # PSL stores lat descending; normalize both axes to ascending.
+    ds = ds.sortby("time").isel(time=slice(-WINDOW_DAYS, None)).sortby("lat").sortby("lon")
+    days = [pdt(t) for t in ds.time.values]
+    if len(days) != WINDOW_DAYS or (days[-1] - days[0]).days != WINDOW_DAYS - 1:
+        raise RuntimeError(f"PSL week has gaps: {days}")
+    if (today - days[-1]).days > MAX_LAG_DAYS:
+        raise RuntimeError(f"PSL newest day is {days[-1]}")
+    return ds["precip"].values, ds.lat.values, ds.lon.values, days
+
+
+def fetch_7day_sum(today: date | None = None):
+    """Return (sum_mm[H, W] north→south, lats, lngs, day_list) over the bbox."""
+    today = today or datetime.now(timezone.utc).date()
+    try:
+        arr, lats, lons, days = fetch_cpc_direct(today)
+    except Exception as exc:  # noqa: BLE001
+        print(f"  CPC direct failed ({exc}) - trying PSL")
+        arr, lats, lons, days = fetch_psl(today)
     print(f"  using days: {days[0]} -> {days[-1]} ({len(days)} days)")
 
-    arr = sub["precip"].values  # (T, lat, lon)
-    arr = np.where(np.isfinite(arr), arr, 0.0)
-    summed = arr.sum(axis=0)
-    lats = sub.lat.values
-    lngs = ((sub.lon.values + 180.0) % 360.0) - 180.0
-    ds.close()
-
-    if lats[0] < lats[-1]:
-        lats = lats[::-1]
-        summed = summed[::-1, :]
-    order = np.argsort(lngs)
-    lngs = lngs[order]
-    summed = summed[:, order]
-    return summed.astype(np.float32), lats, lngs, days
+    yi = (lats >= BBOX["lat_min"] - 0.5) & (lats <= BBOX["lat_max"] + 0.5)
+    xi = (lons >= CPC_LON_MIN - 0.5) & (lons <= CPC_LON_MAX + 0.5)
+    sub = arr[:, yi][:, :, xi]
+    summed = np.where(np.isfinite(sub), sub, 0.0).sum(axis=0)[::-1]
+    lngs = ((lons[xi] + 180.0) % 360.0) - 180.0
+    return summed.astype(np.float32), lats[yi][::-1], lngs, days
 
 
 def regrid_to_bbox(src_arr, src_lats, src_lngs):
