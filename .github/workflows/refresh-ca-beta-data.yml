@@ -181,11 +181,11 @@ jobs:
             echo "No CA-beta data changes to commit."
           else
             git commit -m "data: refresh ca-beta $(date -u +%Y-%m-%d)"
-            for attempt in 1 2 3; do
-              if git push; then break; fi
-              echo "push failed (attempt $attempt) — rebasing"
-              git pull --rebase --autostash origin "$(git rev-parse --abbrev-ref HEAD)"
-            done
+            bash scripts/push-data-commit.sh public/data/ \
+              ':(exclude)public/data/baja' ':(exclude)public/data/pnw' \
+              ':(exclude)public/data/tropical' ':(exclude)public/data/reports' \
+              ':(exclude)public/data/spots' \
+              ':(exclude)public/data/bathy-features.geojson'
           fi
 
       - name: Trigger ca-beta deploy
