@@ -55,4 +55,4 @@ jobs:
           set -e
           echo "Encoder-affecting merge ${GITHUB_SHA} — dispatching data refreshes"
           gh workflow run refresh-ca-data.yml --ref main --repo "$REPO"
-          gh workflow run refresh-baja-data.yml --ref main --repo "$REPO"
+          gh workflow run refresh-baja-data.yml --ref main -f branch=main --repo "$REPO"
