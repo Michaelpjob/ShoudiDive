@@ -2,8 +2,8 @@
  "schema": "shoudidive.report/v2",
  "date": "2027-01-01",
  "date_label": "Friday, January 1, 2027",
- "generated_utc": "2027-01-01T22:05Z",
- "generated_local": "2:05 PM PST",
+ "generated_utc": "2027-01-02T00:17Z",
+ "generated_local": "4:17 PM PST",
  "days": [
   {
    "key": "today",
@@ -28,8 +28,8 @@
     "days": {
      "today": {
       "level": "outside",
-      "exposure": "lee",
-      "swell_from_deg": 210,
+      "exposure": "oblique",
+      "swell_from_deg": 280,
       "factors": [
        {
         "key": "headlines",
@@ -44,8 +44,8 @@
        {
         "key": "rip",
         "label": "Rip current risk",
-        "level": "marginal",
-        "value": "High (county forecast); lowered one level because the entry is in the swell's lee",
+        "level": "outside",
+        "value": "High (county forecast)",
         "rule": "Low is within, moderate marginal, high outside (NWS Surf Zone Forecast).",
         "source": "srf_sgx",
         "tag": "Rule",
@@ -55,7 +55,7 @@
         "key": "surf",
         "label": "Surf at the entry",
         "level": "outside",
-        "value": "CDIP MOP at this entry's 10 m line: 5.8 ft at 14 s from 330°, so sets about 7.3 ft",
+        "value": "CDIP MOP at this entry's 10 m line: 5.6 ft at 15 s from 329°, so sets about 7.1 ft",
         "rule": "Set height (1.27 x the modeled significant height, the mean of the highest tenth of waves): under 2.5 ft within, under 4.5 ft marginal, otherwise outside.",
         "source": "mop_D0482",
         "tag": "Modeled",
@@ -65,7 +65,7 @@
         "key": "onshore_wind",
         "label": "Wind into the entry",
         "level": "within",
-        "value": "S up to 35 kt (not onshore here)",
+        "value": "SW/W up to 30 kt (not onshore here)",
         "rule": "Wind from within 60° of the entry's facing: 15 kt marginal, 20 kt outside.",
         "source": "cwf_sgx",
         "tag": "Rule",
@@ -74,8 +74,8 @@
        {
         "key": "thunder",
         "label": "Thunderstorms",
-        "level": "outside",
-        "value": "Chance",
+        "level": "within",
+        "value": "None expected",
         "rule": "Any thunder is outside.",
         "source": "srf_sgx",
         "tag": "Rule",
@@ -84,8 +84,8 @@
        {
         "key": "rain",
         "label": "Rain in the last 72 hours",
-        "level": "outside",
-        "value": "1.83 in at the gauge",
+        "level": "unknown",
+        "value": "rain gauge unavailable",
         "rule": "San Diego County: avoid ocean contact for 72 hours after rain (0.2 in or more).",
         "source": "rain",
         "tag": "Observed",
@@ -93,8 +93,8 @@
        }
       ],
       "label": "Outside our thresholds",
-      "why": "NWS beach headlines: High Surf Advisory. Surf at the entry: CDIP MOP at this entry's 10 m line: 5.8 ft at 14 s from 330°, so sets about 7.3 ft. Thunderstorms: Chance.",
-      "period": "TODAY",
+      "why": "NWS beach headlines: High Surf Advisory. Rip current risk: High (county forecast). Surf at the entry: CDIP MOP at this entry's 10 m line: 5.6 ft at 15 s from 329°, so sets about 7.1 ft.",
+      "period": "THIS AFTERNOON THROUGH SATURDAY",
       "period_fallback": false,
       "evidence": [
        {
@@ -103,10 +103,6 @@
         "tag": "Modeled",
         "source": "mop_D0482",
         "rows": [
-         {
-          "time": "4 PM",
-          "text": "5.8 ft at 14 s from 330°"
-         },
          {
           "time": "7 PM",
           "text": "5.6 ft at 15 s from 329°"
@@ -118,28 +114,28 @@
         "label": "NWS surf zone forecast for the county",
         "tag": "Rule",
         "source": "srf_sgx",
-        "text": "Surf 7 to 9 feet with sets to 12 feet; rip current risk High; swell from 210°."
+        "text": "Surf 7 to 11 feet with local sets to 14 feet; rip current risk High; swell from 280°."
        },
        {
         "kind": "text",
         "label": "NWS High Surf Advisory, in the agency's words",
         "tag": "Rule",
         "source": "alerts",
-        "text": "* WHAT...For the High Surf Advisory, large breaking waves of 5- 8 ft, with sets of 10 to 12 ft. Highest surf in Orange County on Friday and San Diego County on Saturday. For the Coastal Flood Advisory, minor coastal flooding expected with morning high tides.  * WHERE...San Diego County Coastal Areas and Orange County Coastal Areas.  * WHEN...For the Coastal Flood Advisory, until 10 AM PST Saturday. For the High Surf Advisory, until 4 PM PST Saturday.  * IMPACTS...Flooding of lots, parks, and roads with only isolated road closures expected. Dangerous swimming and surfing conditions and localized beach erosion.  * ADDITIONAL DETAILS...Large swells of 10 to 14 feet from the southwest and northwest will arrive Friday into Saturday, with the potential to produce surf 10 to 12 ft and very strong rip currents. The combination of surf and astronomical high tides could produce coastal flooding th"
+        "text": "* WHAT...For the High Surf Advisory, large breaking waves of 5- 8 ft, with sets of 10 to 12 ft. Highest surf in Orange County today and San Diego County on Saturday. For the Coastal Flood Advisory, minor coastal flooding expected with morning high tides.  * WHERE...San Diego County Coastal Areas and Orange County Coastal Areas.  * WHEN...For the Coastal Flood Advisory, until 10 AM PST Saturday. For the High Surf Advisory, until 4 PM PST Saturday.  * IMPACTS...Flooding of lots, parks, and roads with only isolated road closures expected. Dangerous swimming and surfing conditions and localized beach erosion.  * ADDITIONAL DETAILS...Large swells of 10 to 14 feet from the southwest and northwest will arrive Friday into Saturday, with the potential to produce surf 10 to 12 ft and very strong rip currents. The combination of surf and astronomical high tides could produce coastal flooding this m"
        },
        {
         "kind": "obs",
-        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 1:26 PM",
+        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 3:26 PM",
         "tag": "Observed",
         "source": "buoy_46254",
-        "text": "waves 5.9 ft, swell 3.0 ft at 15 s WNW, wind waves 4.9 ft at 8 s, water 68.2°F"
+        "text": "waves 5.6 ft, swell 3.0 ft at 11 s WNW, wind waves 4.6 ft at 8 s, water 67.8°F"
        }
       ]
      },
      "tomorrow": {
       "level": "outside",
       "exposure": "into",
-      "swell_from_deg": 290,
+      "swell_from_deg": 280,
       "factors": [
        {
         "key": "headlines",
@@ -175,7 +171,7 @@
         "key": "onshore_wind",
         "label": "Wind into the entry",
         "level": "within",
-        "value": "NW up to 25 kt (not onshore here)",
+        "value": "W up to 30 kt (not onshore here)",
         "rule": "Wind from within 60° of the entry's facing: 15 kt marginal, 20 kt outside.",
         "source": "cwf_sgx",
         "tag": "Rule",
@@ -194,8 +190,8 @@
        {
         "key": "rain",
         "label": "Rain in the last 72 hours",
-        "level": "outside",
-        "value": "1.83 in at the gauge",
+        "level": "unknown",
+        "value": "rain gauge unavailable",
         "rule": "San Diego County: avoid ocean contact for 72 hours after rain (0.2 in or more).",
         "source": "rain",
         "tag": "Observed",
@@ -204,7 +200,7 @@
       ],
       "label": "Outside our thresholds",
       "why": "NWS beach headlines: High Surf Advisory. Rip current risk: High (county forecast). Surf at the entry: CDIP MOP at this entry's 10 m line: 8.5 ft at 9 s from 317°, so sets about 10.8 ft.",
-      "period": "SATURDAY",
+      "period": "THIS AFTERNOON THROUGH SATURDAY",
       "period_fallback": false,
       "evidence": [
        {
@@ -240,21 +236,21 @@
         "label": "NWS surf zone forecast for the county",
         "tag": "Rule",
         "source": "srf_sgx",
-        "text": "Surf 7 to 11 feet with local sets to 14 feet; rip current risk High; swell from 290°."
+        "text": "Surf 7 to 11 feet with local sets to 14 feet; rip current risk High; swell from 280°."
        },
        {
         "kind": "text",
         "label": "NWS High Surf Advisory, in the agency's words",
         "tag": "Rule",
         "source": "alerts",
-        "text": "* WHAT...For the High Surf Advisory, large breaking waves of 5- 8 ft, with sets of 10 to 12 ft. Highest surf in Orange County on Friday and San Diego County on Saturday. For the Coastal Flood Advisory, minor coastal flooding expected with morning high tides.  * WHERE...San Diego County Coastal Areas and Orange County Coastal Areas.  * WHEN...For the Coastal Flood Advisory, until 10 AM PST Saturday. For the High Surf Advisory, until 4 PM PST Saturday.  * IMPACTS...Flooding of lots, parks, and roads with only isolated road closures expected. Dangerous swimming and surfing conditions and localized beach erosion.  * ADDITIONAL DETAILS...Large swells of 10 to 14 feet from the southwest and northwest will arrive Friday into Saturday, with the potential to produce surf 10 to 12 ft and very strong rip currents. The combination of surf and astronomical high tides could produce coastal flooding th"
+        "text": "* WHAT...For the High Surf Advisory, large breaking waves of 5- 8 ft, with sets of 10 to 12 ft. Highest surf in Orange County today and San Diego County on Saturday. For the Coastal Flood Advisory, minor coastal flooding expected with morning high tides.  * WHERE...San Diego County Coastal Areas and Orange County Coastal Areas.  * WHEN...For the Coastal Flood Advisory, until 10 AM PST Saturday. For the High Surf Advisory, until 4 PM PST Saturday.  * IMPACTS...Flooding of lots, parks, and roads with only isolated road closures expected. Dangerous swimming and surfing conditions and localized beach erosion.  * ADDITIONAL DETAILS...Large swells of 10 to 14 feet from the southwest and northwest will arrive Friday into Saturday, with the potential to produce surf 10 to 12 ft and very strong rip currents. The combination of surf and astronomical high tides could produce coastal flooding this m"
        },
        {
         "kind": "obs",
-        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 1:26 PM",
+        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 3:26 PM",
         "tag": "Observed",
         "source": "buoy_46254",
-        "text": "waves 5.9 ft, swell 3.0 ft at 15 s WNW, wind waves 4.9 ft at 8 s, water 68.2°F"
+        "text": "waves 5.6 ft, swell 3.0 ft at 11 s WNW, wind waves 4.6 ft at 8 s, water 67.8°F"
        }
       ]
      }
@@ -271,7 +267,7 @@
      "today": {
       "level": "outside",
       "exposure": "lee",
-      "swell_from_deg": 210,
+      "swell_from_deg": 280,
       "factors": [
        {
         "key": "headlines",
@@ -297,7 +293,7 @@
         "key": "surf",
         "label": "Surf at the entry",
         "level": "marginal",
-        "value": "CDIP MOP at this entry's 10 m line: 2.9 ft at 8 s from 262°, so sets about 3.6 ft",
+        "value": "CDIP MOP at this entry's 10 m line: 2.8 ft at 8 s from 261°, so sets about 3.5 ft",
         "rule": "Set height (1.27 x the modeled significant height, the mean of the highest tenth of waves): under 2.5 ft within, under 4.5 ft marginal, otherwise outside.",
         "source": "mop_D0500",
         "tag": "Modeled",
@@ -306,8 +302,8 @@
        {
         "key": "onshore_wind",
         "label": "Wind into the entry",
-        "level": "within",
-        "value": "S up to 35 kt (not onshore here)",
+        "level": "outside",
+        "value": "SW/W up to 30 kt (onshore here)",
         "rule": "Wind from within 60° of the entry's facing: 15 kt marginal, 20 kt outside.",
         "source": "cwf_sgx",
         "tag": "Rule",
@@ -316,8 +312,8 @@
        {
         "key": "thunder",
         "label": "Thunderstorms",
-        "level": "outside",
-        "value": "Chance",
+        "level": "within",
+        "value": "None expected",
         "rule": "Any thunder is outside.",
         "source": "srf_sgx",
         "tag": "Rule",
@@ -326,8 +322,8 @@
        {
         "key": "rain",
         "label": "Rain in the last 72 hours",
-        "level": "outside",
-        "value": "1.83 in at the gauge",
+        "level": "unknown",
+        "value": "rain gauge unavailable",
         "rule": "San Diego County: avoid ocean contact for 72 hours after rain (0.2 in or more).",
         "source": "rain",
         "tag": "Observed",
@@ -335,8 +331,8 @@
        }
       ],
       "label": "Outside our thresholds",
-      "why": "NWS beach headlines: High Surf Advisory. Thunderstorms: Chance. Rain in the last 72 hours: 1.83 in at the gauge.",
-      "period": "TODAY",
+      "why": "NWS beach headlines: High Surf Advisory. Wind into the entry: SW/W up to 30 kt (onshore here). Rip current risk: High (county forecast); lowered one level because the entry is in the swell's lee.",
+      "period": "THIS AFTERNOON THROUGH SATURDAY",
       "period_fallback": false,
       "evidence": [
        {
@@ -345,10 +341,6 @@
         "tag": "Modeled",
         "source": "mop_D0500",
         "rows": [
-         {
-          "time": "4 PM",
-          "text": "2.9 ft at 8 s from 262°"
-         },
          {
           "time": "7 PM",
           "text": "2.8 ft at 8 s from 261°"
@@ -360,28 +352,28 @@
         "label": "NWS surf zone forecast for the county",
         "tag": "Rule",
         "source": "srf_sgx",
-        "text": "Surf 7 to 9 feet with sets to 12 feet; rip current risk High; swell from 210°."
+        "text": "Surf 7 to 11 feet with local sets to 14 feet; rip current risk High; swell from 280°."
        },
        {
         "kind": "text",
         "label": "NWS High Surf Advisory, in the agency's words",
         "tag": "Rule",
         "source": "alerts",
-        "text": "* WHAT...For the High Surf Advisory, large breaking waves of 5- 8 ft, with sets of 10 to 12 ft. Highest surf in Orange County on Friday and San Diego County on Saturday. For the Coastal Flood Advisory, minor coastal flooding expected with morning high tides.  * WHERE...San Diego County Coastal Areas and Orange County Coastal Areas.  * WHEN...For the Coastal Flood Advisory, until 10 AM PST Saturday. For the High Surf Advisory, until 4 PM PST Saturday.  * IMPACTS...Flooding of lots, parks, and roads with only isolated road closures expected. Dangerous swimming and surfing conditions and localized beach erosion.  * ADDITIONAL DETAILS...Large swells of 10 to 14 feet from the southwest and northwest will arrive Friday into Saturday, with the potential to produce surf 10 to 12 ft and very strong rip currents. The combination of surf and astronomical high tides could produce coastal flooding th"
+        "text": "* WHAT...For the High Surf Advisory, large breaking waves of 5- 8 ft, with sets of 10 to 12 ft. Highest surf in Orange County today and San Diego County on Saturday. For the Coastal Flood Advisory, minor coastal flooding expected with morning high tides.  * WHERE...San Diego County Coastal Areas and Orange County Coastal Areas.  * WHEN...For the Coastal Flood Advisory, until 10 AM PST Saturday. For the High Surf Advisory, until 4 PM PST Saturday.  * IMPACTS...Flooding of lots, parks, and roads with only isolated road closures expected. Dangerous swimming and surfing conditions and localized beach erosion.  * ADDITIONAL DETAILS...Large swells of 10 to 14 feet from the southwest and northwest will arrive Friday into Saturday, with the potential to produce surf 10 to 12 ft and very strong rip currents. The combination of surf and astronomical high tides could produce coastal flooding this m"
        },
        {
         "kind": "obs",
-        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 1:26 PM",
+        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 3:26 PM",
         "tag": "Observed",
         "source": "buoy_46254",
-        "text": "waves 5.9 ft, swell 3.0 ft at 15 s WNW, wind waves 4.9 ft at 8 s, water 68.2°F"
+        "text": "waves 5.6 ft, swell 3.0 ft at 11 s WNW, wind waves 4.6 ft at 8 s, water 67.8°F"
        }
       ]
      },
      "tomorrow": {
       "level": "outside",
       "exposure": "into",
-      "swell_from_deg": 290,
+      "swell_from_deg": 280,
       "factors": [
        {
         "key": "headlines",
@@ -417,7 +409,7 @@
         "key": "onshore_wind",
         "label": "Wind into the entry",
         "level": "outside",
-        "value": "NW up to 25 kt (onshore here)",
+        "value": "W up to 30 kt (onshore here)",
         "rule": "Wind from within 60° of the entry's facing: 15 kt marginal, 20 kt outside.",
         "source": "cwf_sgx",
         "tag": "Rule",
@@ -436,8 +428,8 @@
        {
         "key": "rain",
         "label": "Rain in the last 72 hours",
-        "level": "outside",
-        "value": "1.83 in at the gauge",
+        "level": "unknown",
+        "value": "rain gauge unavailable",
         "rule": "San Diego County: avoid ocean contact for 72 hours after rain (0.2 in or more).",
         "source": "rain",
         "tag": "Observed",
@@ -446,7 +438,7 @@
       ],
       "label": "Outside our thresholds",
       "why": "NWS beach headlines: High Surf Advisory. Rip current risk: High (county forecast). Surf at the entry: CDIP MOP at this entry's 10 m line: 7.2 ft at 8 s from 273°, so sets about 9.2 ft.",
-      "period": "SATURDAY",
+      "period": "THIS AFTERNOON THROUGH SATURDAY",
       "period_fallback": false,
       "evidence": [
        {
@@ -482,21 +474,21 @@
         "label": "NWS surf zone forecast for the county",
         "tag": "Rule",
         "source": "srf_sgx",
-        "text": "Surf 7 to 11 feet with local sets to 14 feet; rip current risk High; swell from 290°."
+        "text": "Surf 7 to 11 feet with local sets to 14 feet; rip current risk High; swell from 280°."
        },
        {
         "kind": "text",
         "label": "NWS High Surf Advisory, in the agency's words",
         "tag": "Rule",
         "source": "alerts",
-        "text": "* WHAT...For the High Surf Advisory, large breaking waves of 5- 8 ft, with sets of 10 to 12 ft. Highest surf in Orange County on Friday and San Diego County on Saturday. For the Coastal Flood Advisory, minor coastal flooding expected with morning high tides.  * WHERE...San Diego County Coastal Areas and Orange County Coastal Areas.  * WHEN...For the Coastal Flood Advisory, until 10 AM PST Saturday. For the High Surf Advisory, until 4 PM PST Saturday.  * IMPACTS...Flooding of lots, parks, and roads with only isolated road closures expected. Dangerous swimming and surfing conditions and localized beach erosion.  * ADDITIONAL DETAILS...Large swells of 10 to 14 feet from the southwest and northwest will arrive Friday into Saturday, with the potential to produce surf 10 to 12 ft and very strong rip currents. The combination of surf and astronomical high tides could produce coastal flooding th"
+        "text": "* WHAT...For the High Surf Advisory, large breaking waves of 5- 8 ft, with sets of 10 to 12 ft. Highest surf in Orange County today and San Diego County on Saturday. For the Coastal Flood Advisory, minor coastal flooding expected with morning high tides.  * WHERE...San Diego County Coastal Areas and Orange County Coastal Areas.  * WHEN...For the Coastal Flood Advisory, until 10 AM PST Saturday. For the High Surf Advisory, until 4 PM PST Saturday.  * IMPACTS...Flooding of lots, parks, and roads with only isolated road closures expected. Dangerous swimming and surfing conditions and localized beach erosion.  * ADDITIONAL DETAILS...Large swells of 10 to 14 feet from the southwest and northwest will arrive Friday into Saturday, with the potential to produce surf 10 to 12 ft and very strong rip currents. The combination of surf and astronomical high tides could produce coastal flooding this m"
        },
        {
         "kind": "obs",
-        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 1:26 PM",
+        "label": "Buoy 46254 Scripps Nearshore (La Jolla), 3:26 PM",
         "tag": "Observed",
         "source": "buoy_46254",
-        "text": "waves 5.9 ft, swell 3.0 ft at 15 s WNW, wind waves 4.9 ft at 8 s, water 68.2°F"
+        "text": "waves 5.6 ft, swell 3.0 ft at 11 s WNW, wind waves 4.6 ft at 8 s, water 67.8°F"
        }
       ]
      }
@@ -513,7 +505,7 @@
      "today": {
       "level": "outside",
       "exposure": "into",
-      "swell_from_deg": 210,
+      "swell_from_deg": 280,
       "factors": [
        {
         "key": "headlines",
@@ -529,7 +521,7 @@
         "key": "surf",
         "label": "Surf at the entry",
         "level": "outside",
-        "value": "CDIP MOP at this entry's 10 m line: 7.8 ft at 14 s from 271°, so sets about 9.9 ft",
+        "value": "CDIP MOP at this entry's 10 m line: 7.4 ft at 15 s from 270°, so sets about 9.5 ft",
         "rule": "Set height (1.27 x the modeled significant height, the mean of the highest tenth of waves): under 2.5 ft within, under 4.5 ft marginal, otherwise outside.",
         "source": "mop_D0324",
         "tag": "Modeled",
@@ -538,8 +530,8 @@
        {
         "key": "onshore_wind",
         "label": "Wind into the entry",
-        "level": "within",
-        "value": "S up to 35 kt (not onshore here)",
+        "level": "outside",
+        "value": "SW/W up to 30 kt (onshore here)",
         "rule": "Wind from within 60° of the entry's facing: 15 kt marginal, 20 kt outside.",
         "source": "cwf_sgx",
         "tag": "Rule",
@@ -548,8 +540,8 @@
        {
         "key": "thunder",
         "label": "Thunderstorms",
-        "level": "outside",
-        "value": "Chance",
+        "level": "within",
+        "value": "None expected",
         "rule": "Any thunder is outside.",
         "source": "srf_sgx",
         "tag": "Rule",
@@ -558,8 +550,8 @@
        {
         "key": "rain",
         "label": "Rain in the last 72 hours",
-        "level": "outside",
-        "value": "1.83 in at the gauge",
+        "level": "unknown",
+        "value": "rain gauge unavailable",
         "rule": "San Diego County: avoid ocean contact for 72 hours after rain (0.2 in or more).",
         "source": "rain",
         "tag": "Observed",
@@ -567,8 +559,8 @@
        }
       ],
       "label": "Outside our thresholds",
-      "why": "NWS beach headlines: High Surf Advisory. Surf at the entry: CDIP MOP at this entry's 10 m line: 7.8 ft at 14 s from 271°, so sets about 9.9 ft. Thunderstorms: Chance.",
-      "period": "TODAY",
+      "why": "NWS beach headlines: High Surf Advisory. Surf at the entry: CDIP MOP at this entry's 10 m line: 7.4 ft at 15 s from 270°, so sets about 9.5 ft. Wind into the entry: SW/W up to 30 kt (onshore here).",
+      "period": "THIS AFTERNOON THROUGH SATURDAY",
       "period_fallback": false,
       "evidence": [
        {
@@ -577,10 +569,6 @@
         "tag": "Modeled",
         "source": "mop_D0324",
         "rows": [
-         {
-          "time": "4 PM",
-          "text": "7.8 ft at 14 s from 271°"
-         },
          {
           "time": "7 PM",
           "text": "7.4 ft at 15 s from 270°"
@@ -592,28 +580,28 @@
         "label": "NWS surf zone forecast for the county",
         "tag": "Rule",
         "source": "srf_sgx",
-        "text": "Surf 7 to 9 feet with sets to 12 feet; rip current risk High; swell from 210°."
+        "text": "Surf 7 to 11 feet with local sets to 14 feet; rip current risk High; swell from 280°."
        },
        {
         "kind": "text",
         "label": "NWS High Surf Advisory, in the agency's words",
         "tag": "Rule",
         "source": "alerts",
-        "text": "* WHAT...For the High Surf Advisory, large breaking waves of 5- 8 ft, with sets of 10 to 12 ft. Highest surf in Orange County on Friday and San Diego County on Saturday. For the Coastal Flood Advisory, minor coastal flooding expected with morning high tides.  * WHERE...San Diego County Coastal Areas and Orange County Coastal Areas.  * WHEN...For the Coastal Flood Advisory, until 10 AM PST Saturday. For the High Surf Advisory, until 4 PM PST Saturday.  * IMPACTS...Flooding of lots, parks, and roads with only isolated road closures expected. Dangerous swimming and surfing conditions and localized beach erosion.  * ADDITIONAL DETAILS...Large swells of 10 to 14 feet from the southwest and northwest will arrive Friday into Saturday, with the potential to produce surf 10 to 12 ft and very strong rip currents. The combination of surf and astronomical high tides could produce coastal flooding th"
+        "text": "* WHAT...For the High Surf Advisory, large breaking waves of 5- 8 ft, with sets of 10 to 12 ft. Highest surf in Orange County today and San Diego County on Saturday. For the Coastal Flood Advisory, minor coastal flooding expected with morning high tides.  * WHERE...San Diego County Coastal Areas and Orange County Coastal Areas.  * WHEN...For the Coastal Flood Advisory, until 10 AM PST Saturday. For the High Surf Advisory, until 4 PM PST Saturday.  * IMPACTS...Flooding of lots, parks, and roads with only isolated road closures expected. Dangerous swimming and surfing conditions and localized beach erosion.  * ADDITIONAL DETAILS...Large swells of 10 to 14 feet from the southwest and northwest will arrive Friday into Saturday, with the potential to produce surf 10 to 12 ft and very strong rip currents. The combination of surf and astronomical high tides could produce coastal flooding this m"
        },
        {
         "kind": "obs",
-        "label": "Buoy 46232 Point Loma South, 1:26 PM",
+        "label": "Buoy 46232 Point Loma South, 3:56 PM",
         "tag": "Observed",
         "source": "buoy_46232",
-        "text": "waves 13.1 ft, swell 7.9 ft at 17 s WNW, wind waves 10.5 ft at 8 s, water 68.4°F"
+        "text": "waves 12.5 ft, swell 7.9 ft at 15 s WNW, wind waves 9.5 ft at 8 s, water 68.5°F"
        }
       ]
      },
      "tomorrow": {
       "level": "outside",
       "exposure": "into",
-      "swell_from_deg": 290,
+      "swell_from_deg": 280,
       "factors": [
        {
         "key": "headlines",
@@ -639,7 +627,7 @@
         "key": "onshore_wind",
         "label": "Wind into the entry",
         "level": "outside",
-        "value": "NW up to 25 kt (onshore here)",
+        "value": "W up to 30 kt (onshore here)",
         "rule": "Wind from within 60° of the entry's facing: 15 kt marginal, 20 kt outside.",
         "source": "cwf_sgx",
         "tag": "Rule",
@@ -658,8 +646,8 @@
        {
         "key": "rain",
         "label": "Rain in the last 72 hours",
-        "level": "outside",
-        "value": "1.83 in at the gauge",
+        "level": "unknown",
+        "value": "rain gauge unavailable",
         "rule": "San Diego County: avoid ocean contact for 72 hours after rain (0.2 in or more).",
         "source": "rain",
         "tag": "Observed",
@@ -667,8 +655,8 @@
        }
       ],
       "label": "Outside our thresholds",
-      "why": "NWS beach headlines: High Surf Advisory. Surf at the entry: CDIP MOP at this entry's 10 m line: 11.0 ft at 8 s from 272°, so sets about 14.0 ft. Wind into the entry: NW up to 25 kt (onshore here).",
-      "period": "SATURDAY",
+      "why": "NWS beach headlines: High Surf Advisory. Surf at the entry: CDIP MOP at this entry's 10 m line: 11.0 ft at 8 s from 272°, so sets about 14.0 ft. Wind into the entry: W up to 30 kt (onshore here).",
+      "period": "THIS AFTERNOON THROUGH SATURDAY",
       "period_fallback": false,
       "evidence": [
        {
@@ -704,21 +692,21 @@
         "label": "NWS surf zone forecast for the county",
         "tag": "Rule",
         "source": "srf_sgx",
-        "text": "Surf 7 to 11 feet with local sets to 14 feet; rip current risk High; swell from 290°."
+        "text": "Surf 7 to 11 feet with local sets to 14 feet; rip current risk High; swell from 280°."
        },
        {
         "kind": "text",
         "label": "NWS High Surf Advisory, in the agency's words",
         "tag": "Rule",
         "source": "alerts",
-        "text": "* WHAT...For the High Surf Advisory, large breaking waves of 5- 8 ft, with sets of 10 to 12 ft. Highest surf in Orange County on Friday and San Diego County on Saturday. For the Coastal Flood Advisory, minor coastal flooding expected with morning high tides.  * WHERE...San Diego County Coastal Areas and Orange County Coastal Areas.  * WHEN...For the Coastal Flood Advisory, until 10 AM PST Saturday. For the High Surf Advisory, until 4 PM PST Saturday.  * IMPACTS...Flooding of lots, parks, and roads with only isolated road closures expected. Dangerous swimming and surfing conditions and localized beach erosion.  * ADDITIONAL DETAILS...Large swells of 10 to 14 feet from the southwest and northwest will arrive Friday into Saturday, with the potential to produce surf 10 to 12 ft and very strong rip currents. The combination of surf and astronomical high tides could produce coastal flooding th"
+        "text": "* WHAT...For the High Surf Advisory, large breaking waves of 5- 8 ft, with sets of 10 to 12 ft. Highest surf in Orange County today and San Diego County on Saturday. For the Coastal Flood Advisory, minor coastal flooding expected with morning high tides.  * WHERE...San Diego County Coastal Areas and Orange County Coastal Areas.  * WHEN...For the Coastal Flood Advisory, until 10 AM PST Saturday. For the High Surf Advisory, until 4 PM PST Saturday.  * IMPACTS...Flooding of lots, parks, and roads with only isolated road closures expected. Dangerous swimming and surfing conditions and localized beach erosion.  * ADDITIONAL DETAILS...Large swells of 10 to 14 feet from the southwest and northwest will arrive Friday into Saturday, with the potential to produce surf 10 to 12 ft and very strong rip currents. The combination of surf and astronomical high tides could produce coastal flooding this m"
        },
        {
         "kind": "obs",
-        "label": "Buoy 46232 Point Loma South, 1:26 PM",
+        "label": "Buoy 46232 Point Loma South, 3:56 PM",
         "tag": "Observed",
         "source": "buoy_46232",
-        "text": "waves 13.1 ft, swell 7.9 ft at 17 s WNW, wind waves 10.5 ft at 8 s, water 68.4°F"
+        "text": "waves 12.5 ft, swell 7.9 ft at 15 s WNW, wind waves 9.5 ft at 8 s, water 68.5°F"
        }
       ]
      }
@@ -734,8 +722,8 @@
     "days": {
      "today": {
       "level": "outside",
-      "exposure": "into",
-      "swell_from_deg": 190,
+      "exposure": "oblique",
+      "swell_from_deg": 280,
       "factors": [
        {
         "key": "headlines",
@@ -761,7 +749,7 @@
         "key": "surf",
         "label": "Surf at the entry",
         "level": "outside",
-        "value": "CDIP MOP at this entry's 10 m line: 6.5 ft at 8 s from 198°, so sets about 8.3 ft",
+        "value": "CDIP MOP at this entry's 10 m line: 5.5 ft at 8 s from 197°, so sets about 7.0 ft",
         "rule": "Set height (1.27 x the modeled significant height, the mean of the highest tenth of waves): under 2.5 ft within, under 4.5 ft marginal, otherwise outside.",
         "source": "mop_OC283",
         "tag": "Modeled",
@@ -770,8 +758,8 @@
        {
         "key": "onshore_wind",
         "label": "Wind into the entry",
-        "level": "outside",
-        "value": "S up to 40 kt (onshore here)",
+        "level": "within",
+        "value": "W/NW up to 35 kt (not onshore here)",
         "rule": "Wind from within 60° of the entry's facing: 15 kt marginal, 20 kt outside.",
         "source": "cwf_lox",
         "tag": "Rule",
@@ -780,8 +768,8 @@
        {
         "key": "thunder",
         "label": "Thunderstorms",
-        "level": "outside",
-        "value": "Chance",
+        "level": "within",
+        "value": "None expected",
         "rule": "Any thunder is outside.",
         "source": "srf_sgx",
         "tag": "Rule",
@@ -790,8 +778,8 @@
        {
         "key": "rain",
         "label": "Rain in the last 72 hours",
-        "level": "outside",
-        "value": "1.83 in at the gauge",
+        "level": "unknown",
+        "value": "rain gauge unavailable",
         "rule": "San Diego County: avoid ocean contact for 72 hours after rain (0.2 in or more).",
         "source": "rain",
         "tag": "Observed",
@@ -799,8 +787,8 @@
        }
       ],
       "label": "Outside our thresholds",
-      "why": "NWS beach headlines: High Surf Advisory. Rip current risk: High (county forecast). Surf at the entry: CDIP MOP at this entry's 10 m line: 6.5 ft at 8 s from 198°, so sets about 8.3 ft.",
-      "period": "TODAY",
+      "why": "NWS beach headlines: High Surf Advisory. Rip current risk: High (county forecast). Surf at the entry: CDIP MOP at this entry's 10 m line: 5.5 ft at 8 s from 197°, so sets about 7.0 ft.",
+      "period": "THIS AFTERNOON THROUGH SATURDAY",
       "period_fallback": false,
       "evidence": [
        {
@@ -809,10 +797,6 @@
         "tag": "Modeled",
         "source": "mop_OC283",
         "rows": [
-         {
-          "time": "4 PM",
-          "text": "6.5 ft at 8 s from 198°"
-         },
          {
           "time": "7 PM",
           "text": "5.5 ft at 8 s from 197°"
@@ -824,21 +808,21 @@
         "label": "NWS surf zone forecast for the county",
         "tag": "Rule",
         "source": "srf_sgx",
-        "text": "Surf 7 to 9 feet with sets to 12 feet; rip current risk High; swell from 190°."
+        "text": "Surf 7 to 9 feet with sets to 12 feet; rip current risk High; swell from 280°."
        },
        {
         "kind": "text",
         "label": "NWS High Surf Advisory, in the agency's words",
         "tag": "Rule",
         "source": "alerts",
-        "text": "* WHAT...For the High Surf Advisory, large breaking waves of 5- 8 ft, with sets of 10 to 12 ft. Highest surf in Orange County on Friday and San Diego County on Saturday. For the Coastal Flood Advisory, minor coastal flooding expected with morning high tides.  * WHERE...San Diego County Coastal Areas and Orange County Coastal Areas.  * WHEN...For the Coastal Flood Advisory, until 10 AM PST Saturday. For the High Surf Advisory, until 4 PM PST Saturday.  * IMPACTS...Flooding of lots, parks, and roads with only isolated road closures expected. Dangerous swimming and surfing conditions and localized beach erosion.  * ADDITIONAL DETAILS...Large swells of 10 to 14 feet from the southwest and northwest will arrive Friday into Saturday, with the potential to produce surf 10 to 12 ft and very strong rip currents. The combination of surf and astronomical high tides could produce coastal flooding th"
+        "text": "* WHAT...For the High Surf Advisory, large breaking waves of 5- 8 ft, with sets of 10 to 12 ft. Highest surf in Orange County today and San Diego County on Saturday. For the Coastal Flood Advisory, minor coastal flooding expected with morning high tides.  * WHERE...San Diego County Coastal Areas and Orange County Coastal Areas.  * WHEN...For the Coastal Flood Advisory, until 10 AM PST Saturday. For the High Surf Advisory, until 4 PM PST Saturday.  * IMPACTS...Flooding of lots, parks, and roads with only isolated road closures expected. Dangerous swimming and surfing conditions and localized beach erosion.  * ADDITIONAL DETAILS...Large swells of 10 to 14 feet from the southwest and northwest will arrive Friday into Saturday, with the potential to produce surf 10 to 12 ft and very strong rip currents. The combination of surf and astronomical high tides could produce coastal flooding this m"
        },
        {
         "kind": "obs",
-        "label": "Buoy 46253 San Pedro South, 1:26 PM",
+        "label": "Buoy 46253 San Pedro South, 3:26 PM",
         "tag": "Observed",
         "source": "buoy_46253",
-        "text": "waves 9.2 ft, swell 3.9 ft at 13 s W, wind waves 8.2 ft at 8 s, water 68.7°F"
+        "text": "waves 8.2 ft, swell 3.0 ft at 13 s W, wind waves 7.5 ft at 8 s, water 68.7°F"
        }
       ]
      },
@@ -881,7 +865,7 @@
         "key": "onshore_wind",
         "label": "Wind into the entry",
         "level": "within",
-        "value": "NW up to 30 kt (not onshore here)",
+        "value": "NW up to 35 kt (not onshore here)",
         "rule": "Wind from within 60° of the entry's facing: 15 kt marginal, 20 kt outside.",
         "source": "cwf_lox",
         "tag": "Rule",
@@ -900,8 +884,8 @@
        {
         "key": "rain",
         "label": "Rain in the last 72 hours",
-        "level": "outside",
-        "value": "1.83 in at the gauge",
+        "level": "unknown",
+        "value": "rain gauge unavailable",
         "rule": "San Diego County: avoid ocean contact for 72 hours after rain (0.2 in or more).",
         "source": "rain",
         "tag": "Observed",
@@ -910,7 +894,7 @@
       ],
       "label": "Outside our thresholds",
       "why": "NWS beach headlines: High Surf Advisory. Rip current risk: High (county forecast). Surf at the entry: CDIP MOP at this entry's 10 m line: 5.7 ft at 8 s from 233°, so sets about 7.2 ft.",
-      "period": "SATURDAY",
+      "period": "THIS AFTERNOON THROUGH SATURDAY",
       "period_fallback": false,
       "evidence": [
        {
@@ -946,21 +930,21 @@
         "label": "NWS surf zone forecast for the county",
         "tag": "Rule",
         "source": "srf_sgx",
-        "text": "Surf 6 to 10 feet; rip current risk High; swell from 280°."
+        "text": "Surf 7 to 9 feet with sets to 12 feet; rip current risk High; swell from 280°."
        },
        {
         "kind": "text",
         "label": "NWS High Surf Advisory, in the agency's words",
         "tag": "Rule",
         "source": "alerts",
-        "text": "* WHAT...For the High Surf Advisory, large breaking waves of 5- 8 ft, with sets of 10 to 12 ft. Highest surf in Orange County on Friday and San Diego County on Saturday. For the Coastal Flood Advisory, minor coastal flooding expected with morning high tides.  * WHERE...San Diego County Coastal Areas and Orange County Coastal Areas.  * WHEN...For the Coastal Flood Advisory, until 10 AM PST Saturday. For the High Surf Advisory, until 4 PM PST Saturday.  * IMPACTS...Flooding of lots, parks, and roads with only isolated road closures expected. Dangerous swimming and surfing conditions and localized beach erosion.  * ADDITIONAL DETAILS...Large swells of 10 to 14 feet from the southwest and northwest will arrive Friday into Saturday, with the potential to produce surf 10 to 12 ft and very strong rip currents. The combination of surf and astronomical high tides could produce coastal flooding th"
+        "text": "* WHAT...For the High Surf Advisory, large breaking waves of 5- 8 ft, with sets of 10 to 12 ft. Highest surf in Orange County today and San Diego County on Saturday. For the Coastal Flood Advisory, minor coastal flooding expected with morning high tides.  * WHERE...San Diego County Coastal Areas and Orange County Coastal Areas.  * WHEN...For the Coastal Flood Advisory, until 10 AM PST Saturday. For the High Surf Advisory, until 4 PM PST Saturday.  * IMPACTS...Flooding of lots, parks, and roads with only isolated road closures expected. Dangerous swimming and surfing conditions and localized beach erosion.  * ADDITIONAL DETAILS...Large swells of 10 to 14 feet from the southwest and northwest will arrive Friday into Saturday, with the potential to produce surf 10 to 12 ft and very strong rip currents. The combination of surf and astronomical high tides could produce coastal flooding this m"
        },
        {
         "kind": "obs",
-        "label": "Buoy 46253 San Pedro South, 1:26 PM",
+        "label": "Buoy 46253 San Pedro South, 3:26 PM",
         "tag": "Observed",
         "source": "buoy_46253",
-        "text": "waves 9.2 ft, swell 3.9 ft at 13 s W, wind waves 8.2 ft at 8 s, water 68.7°F"
+        "text": "waves 8.2 ft, swell 3.0 ft at 13 s W, wind waves 7.5 ft at 8 s, water 68.7°F"
        }
       ]
      }
@@ -993,7 +977,7 @@
         "key": "wind",
         "label": "Wind",
         "level": "outside",
-        "value": "S up to 35 kt, gusts 45 kt",
+        "value": "SW/W up to 30 kt",
         "rule": "Sustained 15 kt or less within, up to 20 kt marginal; gusts 30 kt+ outside.",
         "source": "cwf_sgx",
         "tag": "Rule",
@@ -1003,7 +987,7 @@
         "key": "seas",
         "label": "Seas",
         "level": "outside",
-        "value": "9 to 12 ft",
+        "value": "11 to 14 ft",
         "rule": "Combined seas 5 ft or less within, up to 7 ft marginal.",
         "source": "cwf_sgx",
         "tag": "Rule",
@@ -1012,21 +996,21 @@
        {
         "key": "steepness",
         "label": "Wave steepness",
-        "level": "unknown",
-        "value": "no wave detail",
-        "rule": "",
+        "level": "outside",
+        "value": "SW 12 ft at 9 s, W 8 ft at 9 s (steepest: 12 ft at 9 s)",
+        "rule": "NWS San Diego steepness rule: seas of 6-10 ft with height (ft) at or above period (s), or 11 ft+, is outside; any train with period under twice its height is marginal (short, steep chop).",
         "source": "cwf_sgx",
         "tag": "Rule",
-        "required": false
+        "required": true
        }
       ],
       "zones": [
        "PZZ740"
       ],
-      "period": "TODAY",
-      "period_fallback": false,
+      "period": "TONIGHT",
+      "period_fallback": true,
       "label": "Outside our thresholds",
-      "why": "NWS marine headlines: Gale Warning. Wind: S up to 35 kt, gusts 45 kt. Seas: 9 to 12 ft.",
+      "why": "NWS marine headlines: Gale Warning. Wind: SW/W up to 30 kt. Seas: 11 to 14 ft.",
       "evidence": [
        {
         "kind": "series",
@@ -1117,7 +1101,7 @@
         "label": "NWS forecaster's synopsis",
         "tag": "Rule",
         "source": "cwf_sgx",
-        "text": "At 1 AM, a 1008 mb low was over western Nevada and a 1003 mb low was about 490 miles west of Point Conception, with a cold front extending to the southwest across Los Angeles County. A 1017 mb high was off the coast of southern Baja California and a 1023 mb high was over northern New Mexico. The cold front will move to the the southeast across Southern California later this morning through this evening. Combined seas near 10 ft in the outer waters with steep waves are expected through Saturday afternoon. Winds will continue to strengthen, gusting 35-45 kts today and Saturday along with combined seas of 12-15 ft and steep waves this evening through late Saturday night. Additionally, there is the threat of thunderstorms and waterspouts through Saturday. The greatest chance for thunderstorms will be later this morning through tonight. Please continue to monitor the forecast in the coming days for the latest information."
+        "text": "At 3 PM, a 997 mb low was over Point Conception and a 1027 mb low was over southern Colorado. Combined seas near 10 ft in the outer waters with steep waves are expected through Saturday afternoon. Winds are expected to gust 35-45 kts into Saturday along with combined seas of 12-15 ft and steep waves this evening through late Saturday night. Winds and seas will gradually diminish Saturday into Sunday."
        },
        {
         "kind": "text",
@@ -1128,10 +1112,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46232 Point Loma South, 1:26 PM",
+        "label": "Buoy 46232 Point Loma South, 3:56 PM",
         "tag": "Observed",
         "source": "buoy_46232",
-        "text": "waves 13.1 ft, swell 7.9 ft at 17 s WNW, wind waves 10.5 ft at 8 s, water 68.4°F"
+        "text": "waves 12.5 ft, swell 7.9 ft at 15 s WNW, wind waves 9.5 ft at 8 s, water 68.5°F"
        }
       ]
      },
@@ -1152,7 +1136,7 @@
         "key": "wind",
         "label": "Wind",
         "level": "outside",
-        "value": "NW up to 25 kt, gusts 30 kt",
+        "value": "W up to 30 kt",
         "rule": "Sustained 15 kt or less within, up to 20 kt marginal; gusts 30 kt+ outside.",
         "source": "cwf_sgx",
         "tag": "Rule",
@@ -1162,7 +1146,7 @@
         "key": "seas",
         "label": "Seas",
         "level": "outside",
-        "value": "8 to 10 ft",
+        "value": "12 to 15 ft",
         "rule": "Combined seas 5 ft or less within, up to 7 ft marginal.",
         "source": "cwf_sgx",
         "tag": "Rule",
@@ -1171,12 +1155,12 @@
        {
         "key": "steepness",
         "label": "Wave steepness",
-        "level": "unknown",
-        "value": "no wave detail",
-        "rule": "",
+        "level": "outside",
+        "value": "W 11 ft at 9 s, SW 7 ft at 9 s (steepest: 11 ft at 9 s)",
+        "rule": "NWS San Diego steepness rule: seas of 6-10 ft with height (ft) at or above period (s), or 11 ft+, is outside; any train with period under twice its height is marginal (short, steep chop).",
         "source": "cwf_sgx",
         "tag": "Rule",
-        "required": false
+        "required": true
        }
       ],
       "zones": [
@@ -1185,7 +1169,7 @@
       "period": "SAT",
       "period_fallback": false,
       "label": "Outside our thresholds",
-      "why": "NWS marine headlines: Gale Warning. Wind: NW up to 25 kt, gusts 30 kt. Seas: 8 to 10 ft.",
+      "why": "NWS marine headlines: Gale Warning. Wind: W up to 30 kt. Seas: 12 to 15 ft.",
       "evidence": [
        {
         "kind": "series",
@@ -1276,7 +1260,7 @@
         "label": "NWS forecaster's synopsis",
         "tag": "Rule",
         "source": "cwf_sgx",
-        "text": "At 1 AM, a 1008 mb low was over western Nevada and a 1003 mb low was about 490 miles west of Point Conception, with a cold front extending to the southwest across Los Angeles County. A 1017 mb high was off the coast of southern Baja California and a 1023 mb high was over northern New Mexico. The cold front will move to the the southeast across Southern California later this morning through this evening. Combined seas near 10 ft in the outer waters with steep waves are expected through Saturday afternoon. Winds will continue to strengthen, gusting 35-45 kts today and Saturday along with combined seas of 12-15 ft and steep waves this evening through late Saturday night. Additionally, there is the threat of thunderstorms and waterspouts through Saturday. The greatest chance for thunderstorms will be later this morning through tonight. Please continue to monitor the forecast in the coming days for the latest information."
+        "text": "At 3 PM, a 997 mb low was over Point Conception and a 1027 mb low was over southern Colorado. Combined seas near 10 ft in the outer waters with steep waves are expected through Saturday afternoon. Winds are expected to gust 35-45 kts into Saturday along with combined seas of 12-15 ft and steep waves this evening through late Saturday night. Winds and seas will gradually diminish Saturday into Sunday."
        },
        {
         "kind": "text",
@@ -1287,10 +1271,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46232 Point Loma South, 1:26 PM",
+        "label": "Buoy 46232 Point Loma South, 3:56 PM",
         "tag": "Observed",
         "source": "buoy_46232",
-        "text": "waves 13.1 ft, swell 7.9 ft at 17 s WNW, wind waves 10.5 ft at 8 s, water 68.4°F"
+        "text": "waves 12.5 ft, swell 7.9 ft at 15 s WNW, wind waves 9.5 ft at 8 s, water 68.5°F"
        }
       ]
      }
@@ -1448,7 +1432,7 @@
         "label": "NWS forecaster's synopsis",
         "tag": "Rule",
         "source": "cwf_sgx",
-        "text": "At 1 AM, a 1008 mb low was over western Nevada and a 1003 mb low was about 490 miles west of Point Conception, with a cold front extending to the southwest across Los Angeles County. A 1017 mb high was off the coast of southern Baja California and a 1023 mb high was over northern New Mexico. The cold front will move to the the southeast across Southern California later this morning through this evening. Combined seas near 10 ft in the outer waters with steep waves are expected through Saturday afternoon. Winds will continue to strengthen, gusting 35-45 kts today and Saturday along with combined seas of 12-15 ft and steep waves this evening through late Saturday night. Additionally, there is the threat of thunderstorms and waterspouts through Saturday. The greatest chance for thunderstorms will be later this morning through tonight. Please continue to monitor the forecast in the coming days for the latest information."
+        "text": "At 3 PM, a 997 mb low was over Point Conception and a 1027 mb low was over southern Colorado. Combined seas near 10 ft in the outer waters with steep waves are expected through Saturday afternoon. Winds are expected to gust 35-45 kts into Saturday along with combined seas of 12-15 ft and steep waves this evening through late Saturday night. Winds and seas will gradually diminish Saturday into Sunday."
        },
        {
         "kind": "text",
@@ -1459,10 +1443,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46232 Point Loma South, 1:26 PM",
+        "label": "Buoy 46232 Point Loma South, 3:56 PM",
         "tag": "Observed",
         "source": "buoy_46232",
-        "text": "waves 13.1 ft, swell 7.9 ft at 17 s WNW, wind waves 10.5 ft at 8 s, water 68.4°F"
+        "text": "waves 12.5 ft, swell 7.9 ft at 15 s WNW, wind waves 9.5 ft at 8 s, water 68.5°F"
        }
       ]
      },
@@ -1608,7 +1592,7 @@
         "label": "NWS forecaster's synopsis",
         "tag": "Rule",
         "source": "cwf_sgx",
-        "text": "At 1 AM, a 1008 mb low was over western Nevada and a 1003 mb low was about 490 miles west of Point Conception, with a cold front extending to the southwest across Los Angeles County. A 1017 mb high was off the coast of southern Baja California and a 1023 mb high was over northern New Mexico. The cold front will move to the the southeast across Southern California later this morning through this evening. Combined seas near 10 ft in the outer waters with steep waves are expected through Saturday afternoon. Winds will continue to strengthen, gusting 35-45 kts today and Saturday along with combined seas of 12-15 ft and steep waves this evening through late Saturday night. Additionally, there is the threat of thunderstorms and waterspouts through Saturday. The greatest chance for thunderstorms will be later this morning through tonight. Please continue to monitor the forecast in the coming days for the latest information."
+        "text": "At 3 PM, a 997 mb low was over Point Conception and a 1027 mb low was over southern Colorado. Combined seas near 10 ft in the outer waters with steep waves are expected through Saturday afternoon. Winds are expected to gust 35-45 kts into Saturday along with combined seas of 12-15 ft and steep waves this evening through late Saturday night. Winds and seas will gradually diminish Saturday into Sunday."
        },
        {
         "kind": "text",
@@ -1619,10 +1603,10 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46232 Point Loma South, 1:26 PM",
+        "label": "Buoy 46232 Point Loma South, 3:56 PM",
         "tag": "Observed",
         "source": "buoy_46232",
-        "text": "waves 13.1 ft, swell 7.9 ft at 17 s WNW, wind waves 10.5 ft at 8 s, water 68.4°F"
+        "text": "waves 12.5 ft, swell 7.9 ft at 15 s WNW, wind waves 9.5 ft at 8 s, water 68.5°F"
        }
       ]
      }
@@ -1655,7 +1639,7 @@
         "key": "wind",
         "label": "Wind",
         "level": "outside",
-        "value": "S up to 30 kt, gusts 45 kt",
+        "value": "SW/W up to 30 kt",
         "rule": "Sustained 15 kt or less within, up to 20 kt marginal; gusts 25 kt+ outside.",
         "source": "cwf_sgx",
         "tag": "Rule",
@@ -1665,7 +1649,7 @@
         "key": "seas",
         "label": "Seas",
         "level": "outside",
-        "value": "12 to 15 ft",
+        "value": "11 to 14 ft",
         "rule": "Combined seas 4 ft or less within, up to 7 ft marginal.",
         "source": "cwf_sgx",
         "tag": "Rule",
@@ -1675,21 +1659,21 @@
         "key": "steepness",
         "label": "Wave steepness",
         "level": "outside",
-        "value": "S 11 ft at 9 s, W 7 ft at 16 s (steepest: 11 ft at 9 s)",
+        "value": "SW 12 ft at 9 s, W 8 ft at 9 s (steepest: 12 ft at 9 s) (San Diego inshore waters, on the way)",
         "rule": "NWS San Diego steepness rule: seas of 6-10 ft with height (ft) at or above period (s), or 11 ft+, is outside; any train with period under twice its height is marginal (short, steep chop).",
         "source": "cwf_sgx",
         "tag": "Rule",
-        "required": true
+        "required": false
        }
       ],
       "zones": [
        "PZZ745",
        "PZZ740"
       ],
-      "period": "TODAY",
-      "period_fallback": false,
+      "period": "TONIGHT",
+      "period_fallback": true,
       "label": "Outside our thresholds",
-      "why": "NWS marine headlines: Gale Warning. Wind: S up to 30 kt, gusts 45 kt. Seas: 12 to 15 ft.",
+      "why": "NWS marine headlines: Gale Warning. Wind: SW/W up to 30 kt. Seas: 11 to 14 ft.",
       "evidence": [
        {
         "kind": "series",
@@ -1780,7 +1764,7 @@
         "label": "NWS forecaster's synopsis",
         "tag": "Rule",
         "source": "cwf_sgx",
-        "text": "At 1 AM, a 1008 mb low was over western Nevada and a 1003 mb low was about 490 miles west of Point Conception, with a cold front extending to the southwest across Los Angeles County. A 1017 mb high was off the coast of southern Baja California and a 1023 mb high was over northern New Mexico. The cold front will move to the the southeast across Southern California later this morning through this evening. Combined seas near 10 ft in the outer waters with steep waves are expected through Saturday afternoon. Winds will continue to strengthen, gusting 35-45 kts today and Saturday along with combined seas of 12-15 ft and steep waves this evening through late Saturday night. Additionally, there is the threat of thunderstorms and waterspouts through Saturday. The greatest chance for thunderstorms will be later this morning through tonight. Please continue to monitor the forecast in the coming days for the latest information."
+        "text": "At 3 PM, a 997 mb low was over Point Conception and a 1027 mb low was over southern Colorado. Combined seas near 10 ft in the outer waters with steep waves are expected through Saturday afternoon. Winds are expected to gust 35-45 kts into Saturday along with combined seas of 12-15 ft and steep waves this evening through late Saturday night. Winds and seas will gradually diminish Saturday into Sunday."
        },
        {
         "kind": "text",
@@ -1791,17 +1775,17 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46258 Mission Bay West, 1:26 PM",
+        "label": "Buoy 46258 Mission Bay West, 3:56 PM",
         "tag": "Observed",
         "source": "buoy_46258",
-        "text": "waves 12.8 ft, swell 6.9 ft at 15 s W, wind waves 10.8 ft at 8 s, water 68.7°F"
+        "text": "waves 11.5 ft, swell 6.9 ft at 17 s W, wind waves 8.9 ft at 8 s, water 68.7°F"
        },
        {
         "kind": "obs",
-        "label": "Buoy 46086 San Clemente Basin, 1:20 PM",
+        "label": "Buoy 46086 San Clemente Basin, 3:50 PM",
         "tag": "Observed",
         "source": "buoy_46086",
-        "text": "waves 13.1 ft, swell 11.5 ft at 8 s SW, wind waves 6.6 ft at 6 s, wind 16 kt from SW, gusts 21, water 67.3°F"
+        "text": "waves 13.1 ft, swell 12.8 ft at 16 s W, wind waves 3.9 ft at 5 s, wind 14 kt from SSW, gusts 19, water 67.3°F"
        }
       ]
      },
@@ -1832,7 +1816,7 @@
         "key": "seas",
         "label": "Seas",
         "level": "outside",
-        "value": "9 to 11 ft",
+        "value": "12 to 15 ft",
         "rule": "Combined seas 4 ft or less within, up to 7 ft marginal.",
         "source": "cwf_sgx",
         "tag": "Rule",
@@ -1841,12 +1825,12 @@
        {
         "key": "steepness",
         "label": "Wave steepness",
-        "level": "unknown",
-        "value": "no wave detail",
-        "rule": "",
+        "level": "outside",
+        "value": "W 12 ft at 9 s, S 6 ft at 9 s (steepest: 12 ft at 9 s)",
+        "rule": "NWS San Diego steepness rule: seas of 6-10 ft with height (ft) at or above period (s), or 11 ft+, is outside; any train with period under twice its height is marginal (short, steep chop).",
         "source": "cwf_sgx",
         "tag": "Rule",
-        "required": false
+        "required": true
        }
       ],
       "zones": [
@@ -1856,7 +1840,7 @@
       "period": "SAT",
       "period_fallback": false,
       "label": "Outside our thresholds",
-      "why": "NWS marine headlines: Gale Warning. Wind: NW up to 30 kt. Seas: 9 to 11 ft.",
+      "why": "NWS marine headlines: Gale Warning. Wind: NW up to 30 kt. Seas: 12 to 15 ft.",
       "evidence": [
        {
         "kind": "series",
@@ -1954,7 +1938,7 @@
         "label": "NWS forecaster's synopsis",
         "tag": "Rule",
         "source": "cwf_sgx",
-        "text": "At 1 AM, a 1008 mb low was over western Nevada and a 1003 mb low was about 490 miles west of Point Conception, with a cold front extending to the southwest across Los Angeles County. A 1017 mb high was off the coast of southern Baja California and a 1023 mb high was over northern New Mexico. The cold front will move to the the southeast across Southern California later this morning through this evening. Combined seas near 10 ft in the outer waters with steep waves are expected through Saturday afternoon. Winds will continue to strengthen, gusting 35-45 kts today and Saturday along with combined seas of 12-15 ft and steep waves this evening through late Saturday night. Additionally, there is the threat of thunderstorms and waterspouts through Saturday. The greatest chance for thunderstorms will be later this morning through tonight. Please continue to monitor the forecast in the coming days for the latest information."
+        "text": "At 3 PM, a 997 mb low was over Point Conception and a 1027 mb low was over southern Colorado. Combined seas near 10 ft in the outer waters with steep waves are expected through Saturday afternoon. Winds are expected to gust 35-45 kts into Saturday along with combined seas of 12-15 ft and steep waves this evening through late Saturday night. Winds and seas will gradually diminish Saturday into Sunday."
        },
        {
         "kind": "text",
@@ -1965,17 +1949,17 @@
        },
        {
         "kind": "obs",
-        "label": "Buoy 46258 Mission Bay West, 1:26 PM",
+        "label": "Buoy 46258 Mission Bay West, 3:56 PM",
         "tag": "Observed",
         "source": "buoy_46258",
-        "text": "waves 12.8 ft, swell 6.9 ft at 15 s W, wind waves 10.8 ft at 8 s, water 68.7°F"
+        "text": "waves 11.5 ft, swell 6.9 ft at 17 s W, wind waves 8.9 ft at 8 s, water 68.7°F"
        },
        {
         "kind": "obs",
-        "label": "Buoy 46086 San Clemente Basin, 1:20 PM",
+        "label": "Buoy 46086 San Clemente Basin, 3:50 PM",
         "tag": "Observed",
         "source": "buoy_46086",
-        "text": "waves 13.1 ft, swell 11.5 ft at 8 s SW, wind waves 6.6 ft at 6 s, wind 16 kt from SW, gusts 21, water 67.3°F"
+        "text": "waves 13.1 ft, swell 12.8 ft at 16 s W, wind waves 3.9 ft at 5 s, wind 14 kt from SSW, gusts 19, water 67.3°F"
        }
       ]
      }
@@ -1996,7 +1980,7 @@
         "key": "headlines",
         "label": "NWS marine headlines",
         "level": "outside",
-        "value": "Special Marine Warning, Gale Warning",
+        "value": "Gale Warning",
         "rule": "Any advisory or warning in a zone crossed is outside; a gale or storm watch is outside for crossings, marginal otherwise.",
         "source": "alerts",
         "tag": "Rule",
@@ -2006,7 +1990,7 @@
         "key": "wind",
         "label": "Wind",
         "level": "outside",
-        "value": "S up to 40 kt",
+        "value": "W/NW up to 35 kt",
         "rule": "Sustained 15 kt or less within, up to 20 kt marginal; gusts 25 kt+ outside.",
         "source": "cwf_lox",
         "tag": "Rule",
@@ -2016,7 +2000,7 @@
         "key": "seas",
         "label": "Seas",
         "level": "outside",
-        "value": "9 to 11 ft",
+        "value": "7 to 9 ft",
         "rule": "Combined seas 4 ft or less within, up to 7 ft marginal.",
         "source": "cwf_lox",
         "tag": "Rule",
@@ -2025,8 +2009,8 @@
        {
         "key": "steepness",
         "label": "Wave steepness",
-        "level": "outside",
-        "value": "S 9 ft at 7 s, W 6 ft at 15 s (steepest: 9 ft at 7 s)",
+        "level": "marginal",
+        "value": "NW 7 ft at 8 s, W 6 ft at 15 s (steepest: 7 ft at 8 s)",
         "rule": "NWS San Diego steepness rule: seas of 6-10 ft with height (ft) at or above period (s), or 11 ft+, is outside; any train with period under twice its height is marginal (short, steep chop).",
         "source": "cwf_lox",
         "tag": "Rule",
@@ -2036,10 +2020,10 @@
       "zones": [
        "PZZ655"
       ],
-      "period": "TODAY",
-      "period_fallback": false,
+      "period": "TONIGHT",
+      "period_fallback": true,
       "label": "Outside our thresholds",
-      "why": "NWS marine headlines: Special Marine Warning, Gale Warning. Wind: S up to 40 kt. Seas: 9 to 11 ft.",
+      "why": "NWS marine headlines: Gale Warning. Wind: W/NW up to 35 kt. Seas: 7 to 9 ft.",
       "evidence": [
        {
         "kind": "series",
@@ -2126,39 +2110,25 @@
         ]
        },
        {
-        "kind": "note",
-        "tag": "Modeled",
-        "source": "model_frames",
-        "label": "NWS and our model disagree on wind",
-        "text": "NWS forecasts up to 40 kt in this zone; our model at one point peaks at 30 kt. NWS is higher. NWS covers the whole zone, our point does not, and the verdict follows NWS."
-       },
-       {
         "kind": "text",
         "label": "NWS forecaster's synopsis",
         "tag": "Rule",
         "source": "cwf_lox",
-        "text": "At 15Z or 7 AM PST, a 997 mb low was near Point Conception with a cold front extending to the south. A strong atmospheric river storm will continue to impact the coastal waters through early Saturday. There is a chance of thunderstorms, including a risk of waterspouts, large and hazardous seas, and widespread Gale Force winds during this time."
-       },
-       {
-        "kind": "text",
-        "label": "NWS Special Marine Warning, in the agency's words",
-        "tag": "Rule",
-        "source": "alerts",
-        "text": "SMWLOX  The National Weather Service in Los Angeles/Oxnard has issued a  * Special Marine Warning for... Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands... Outer waters from Santa Cruz Island to San Clemente Island to 60 NM offshore including San Nicolas and Santa Barbara Islands...  * Until 245 PM PST.  * At 1244 PM PST, Strong storms capable of producing thunder and waterspouts was located 7 NM northeast of Avalon, moving north at 25 knots.  HAZARD...Wind gusts to 40 knots. Waterspouts possible.  SOURCE...Radar indicated.  IMPACT...Waterspouts can easily overturn boats and create locally hazardous seas. Small craft could be damaged in briefly higher winds and suddenly higher waves.  * Locations impacted include... Avalon, Catalina Island, Two Harbors, Los Angeles Harbor, Port of Los Angeles, Rancho Palos Verdes, Newport Harbor, North San Cl"
+        "text": "At 21Z or 1 PM PST, a 997 mb low was near Point Conception with a cold front extending to the south. A strong atmospheric river storm will continue to impact the coastal waters through early Saturday. There is a chance of thunderstorms, including a risk of waterspouts, large and hazardous seas, and widespread Gale Force winds during this time."
        },
        {
         "kind": "text",
         "label": "NWS Gale Warning, in the agency's words",
         "tag": "Rule",
         "source": "alerts",
-        "text": "* WHAT...West winds 25 to 35 kt with gusts up to 40 kt and combined seas 8 to 13 ft when conditions are worst.  * WHERE...Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands.  * WHEN...Until 9 PM PST Saturday.  * IMPACTS...Strong winds will create dangerous sea conditions which could capsize or damage small and large vessels.  * ADDITIONAL DETAILS...See the Coastal Waters Forecast (CWFLOX) for more."
+        "text": "* WHAT...West winds 20 to 30 kt with gusts up to 35 kt and combined seas 6 to 11 ft when conditions are worst.  * WHERE...Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands.  * WHEN...Until 3 PM PST Saturday.  * IMPACTS...Strong winds will create dangerous sea conditions which could capsize or damage small and large vessels.  * ADDITIONAL DETAILS...See the Coastal Waters Forecast (CWFLOX) for more."
        },
        {
         "kind": "obs",
-        "label": "Buoy 46253 San Pedro South, 1:26 PM",
+        "label": "Buoy 46253 San Pedro South, 3:26 PM",
         "tag": "Observed",
         "source": "buoy_46253",
-        "text": "waves 9.2 ft, swell 3.9 ft at 13 s W, wind waves 8.2 ft at 8 s, water 68.7°F"
+        "text": "waves 8.2 ft, swell 3.0 ft at 13 s W, wind waves 7.5 ft at 8 s, water 68.7°F"
        }
       ]
      },
@@ -2179,7 +2149,7 @@
         "key": "wind",
         "label": "Wind",
         "level": "outside",
-        "value": "NW up to 30 kt, gusts 40 kt",
+        "value": "NW up to 35 kt",
         "rule": "Sustained 15 kt or less within, up to 20 kt marginal; gusts 25 kt+ outside.",
         "source": "cwf_lox",
         "tag": "Rule",
@@ -2189,7 +2159,7 @@
         "key": "seas",
         "label": "Seas",
         "level": "outside",
-        "value": "9 to 12 ft",
+        "value": "8 to 11 ft",
         "rule": "Combined seas 4 ft or less within, up to 7 ft marginal.",
         "source": "cwf_lox",
         "tag": "Rule",
@@ -2199,7 +2169,7 @@
         "key": "steepness",
         "label": "Wave steepness",
         "level": "outside",
-        "value": "NW 11 ft at 8 s, W 4 ft at 15 s (steepest: 11 ft at 8 s)",
+        "value": "NW 9 ft at 8 s, W 5 ft at 15 s (steepest: 9 ft at 8 s)",
         "rule": "NWS San Diego steepness rule: seas of 6-10 ft with height (ft) at or above period (s), or 11 ft+, is outside; any train with period under twice its height is marginal (short, steep chop).",
         "source": "cwf_lox",
         "tag": "Rule",
@@ -2212,7 +2182,7 @@
       "period": "SAT",
       "period_fallback": false,
       "label": "Outside our thresholds",
-      "why": "NWS marine headlines: Gale Warning. Wind: NW up to 30 kt, gusts 40 kt. Seas: 9 to 12 ft.",
+      "why": "NWS marine headlines: Gale Warning. Wind: NW up to 35 kt. Seas: 8 to 11 ft.",
       "evidence": [
        {
         "kind": "series",
@@ -2279,7 +2249,7 @@
          {
           "time": "4 PM",
           "level": "outside",
-          "text": "wind 25 kt from NW, waves 6.8 ft at 8 s"
+          "text": "wind 25 kt from NW, waves 6.6 ft at 8 s"
          },
          {
           "time": "5 PM",
@@ -2303,21 +2273,21 @@
         "label": "NWS forecaster's synopsis",
         "tag": "Rule",
         "source": "cwf_lox",
-        "text": "At 15Z or 7 AM PST, a 997 mb low was near Point Conception with a cold front extending to the south. A strong atmospheric river storm will continue to impact the coastal waters through early Saturday. There is a chance of thunderstorms, including a risk of waterspouts, large and hazardous seas, and widespread Gale Force winds during this time."
+        "text": "At 21Z or 1 PM PST, a 997 mb low was near Point Conception with a cold front extending to the south. A strong atmospheric river storm will continue to impact the coastal waters through early Saturday. There is a chance of thunderstorms, including a risk of waterspouts, large and hazardous seas, and widespread Gale Force winds during this time."
        },
        {
         "kind": "text",
         "label": "NWS Gale Warning, in the agency's words",
         "tag": "Rule",
         "source": "alerts",
-        "text": "* WHAT...West winds 25 to 35 kt with gusts up to 40 kt and combined seas 8 to 13 ft when conditions are worst.  * WHERE...Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands.  * WHEN...Until 9 PM PST Saturday.  * IMPACTS...Strong winds will create dangerous sea conditions which could capsize or damage small and large vessels.  * ADDITIONAL DETAILS...See the Coastal Waters Forecast (CWFLOX) for more."
+        "text": "* WHAT...West winds 20 to 30 kt with gusts up to 35 kt and combined seas 6 to 11 ft when conditions are worst.  * WHERE...Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands.  * WHEN...Until 3 PM PST Saturday.  * IMPACTS...Strong winds will create dangerous sea conditions which could capsize or damage small and large vessels.  * ADDITIONAL DETAILS...See the Coastal Waters Forecast (CWFLOX) for more."
        },
        {
         "kind": "obs",
-        "label": "Buoy 46253 San Pedro South, 1:26 PM",
+        "label": "Buoy 46253 San Pedro South, 3:26 PM",
         "tag": "Observed",
         "source": "buoy_46253",
-        "text": "waves 9.2 ft, swell 3.9 ft at 13 s W, wind waves 8.2 ft at 8 s, water 68.7°F"
+        "text": "waves 8.2 ft, swell 3.0 ft at 13 s W, wind waves 7.5 ft at 8 s, water 68.7°F"
        }
       ]
      }
@@ -2340,7 +2310,7 @@
         "key": "headlines",
         "label": "NWS marine headlines",
         "level": "outside",
-        "value": "Special Marine Warning, Gale Warning",
+        "value": "Gale Warning",
         "rule": "Any advisory or warning in a zone crossed is outside; a gale or storm watch is outside for crossings, marginal otherwise.",
         "source": "alerts",
         "tag": "Rule",
@@ -2350,7 +2320,7 @@
         "key": "wind",
         "label": "Wind",
         "level": "outside",
-        "value": "S/SW up to 35 kt",
+        "value": "W/NW up to 35 kt",
         "rule": "Sustained 15 kt or less within, up to 20 kt marginal; gusts 25 kt+ outside.",
         "source": "cwf_lox",
         "tag": "Rule",
@@ -2360,7 +2330,7 @@
         "key": "seas",
         "label": "Seas",
         "level": "outside",
-        "value": "11 to 15 ft",
+        "value": "10 to 14 ft",
         "rule": "Combined seas 4 ft or less within, up to 7 ft marginal.",
         "source": "cwf_lox",
         "tag": "Rule",
@@ -2370,7 +2340,7 @@
         "key": "steepness",
         "label": "Wave steepness",
         "level": "outside",
-        "value": "S 8 ft at 7 s, W 12 ft at 16 s (steepest: 12 ft at 16 s)",
+        "value": "NW 9 ft at 8 s, W 12 ft at 16 s (steepest: 12 ft at 16 s)",
         "rule": "NWS San Diego steepness rule: seas of 6-10 ft with height (ft) at or above period (s), or 11 ft+, is outside; any train with period under twice its height is marginal (short, steep chop).",
         "source": "cwf_lox",
         "tag": "Rule",
@@ -2381,10 +2351,10 @@
        "PZZ676",
        "PZZ745"
       ],
-      "period": "TODAY",
-      "period_fallback": false,
+      "period": "TONIGHT",
+      "period_fallback": true,
       "label": "Outside our thresholds",
-      "why": "NWS marine headlines: Special Marine Warning, Gale Warning. Wind: S/SW up to 35 kt. Seas: 11 to 15 ft.",
+      "why": "NWS marine headlines: Gale Warning. Wind: W/NW up to 35 kt. Seas: 10 to 14 ft.",
       "evidence": [
        {
         "kind": "series",
@@ -2475,21 +2445,7 @@
         "label": "NWS forecaster's synopsis",
         "tag": "Rule",
         "source": "cwf_lox",
-        "text": "At 15Z or 7 AM PST, a 997 mb low was near Point Conception with a cold front extending to the south. A strong atmospheric river storm will continue to impact the coastal waters through early Saturday. There is a chance of thunderstorms, including a risk of waterspouts, large and hazardous seas, and widespread Gale Force winds during this time."
-       },
-       {
-        "kind": "text",
-        "label": "NWS Special Marine Warning, in the agency's words",
-        "tag": "Rule",
-        "source": "alerts",
-        "text": "SMWLOX  The National Weather Service in Los Angeles/Oxnard has issued a  * Special Marine Warning for... Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands... Outer waters from Santa Cruz Island to San Clemente Island to 60 NM offshore including San Nicolas and Santa Barbara Islands...  * Until 245 PM PST.  * At 1244 PM PST, Strong storms capable of producing thunder and waterspouts was located 7 NM northeast of Avalon, moving north at 25 knots.  HAZARD...Wind gusts to 40 knots. Waterspouts possible.  SOURCE...Radar indicated.  IMPACT...Waterspouts can easily overturn boats and create locally hazardous seas. Small craft could be damaged in briefly higher winds and suddenly higher waves.  * Locations impacted include... Avalon, Catalina Island, Two Harbors, Los Angeles Harbor, Port of Los Angeles, Rancho Palos Verdes, Newport Harbor, North San Cl"
-       },
-       {
-        "kind": "text",
-        "label": "NWS Gale Warning, in the agency's words",
-        "tag": "Rule",
-        "source": "alerts",
-        "text": "* WHAT...West winds 25 to 35 kt with gusts up to 45 kt and combined seas 11 to 16 ft when conditions are worst.  * WHERE...Outer waters from Santa Cruz Island to San Clemente Island to 60 NM offshore including San Nicolas and Santa Barbara Islands.  * WHEN...Until 9 PM PST Saturday.  * IMPACTS...Strong winds will create dangerous sea conditions which could capsize or damage small and large vessels.  * ADDITIONAL DETAILS...See the Coastal Waters Forecast (CWFLOX) for more."
+        "text": "At 21Z or 1 PM PST, a 997 mb low was near Point Conception with a cold front extending to the south. A strong atmospheric river storm will continue to impact the coastal waters through early Saturday. There is a chance of thunderstorms, including a risk of waterspouts, large and hazardous seas, and widespread Gale Force winds during this time."
        },
        {
         "kind": "text",
@@ -2499,18 +2455,25 @@
         "text": "* WHAT...Southwest winds 25 to 35 kt with gusts up to 45 kt becoming northwest on Saturday, and combined seas 12 to 16 ft expected.  * WHERE...Coastal Waters from San Mateo Point to the Mexican Border and out to 10 nm and Waters from San Mateo Point to the Mexican Border Extending 10 to 60 nm out including San Clemente Island.  * WHEN...Until 1 AM PST Sunday.  * IMPACTS...Strong winds will cause hazardous seas which could capsize or damage vessels and reduce visibility.  * ADDITIONAL DETAILS...There is a 20% chance of storm-force winds for Friday into Saturday morning. Winds weaken on Sunday but conditions hazardous to small craft could persist through Sunday morning."
        },
        {
-        "kind": "obs",
-        "label": "Buoy 46086 San Clemente Basin, 1:20 PM",
-        "tag": "Observed",
-        "source": "buoy_46086",
-        "text": "waves 13.1 ft, swell 11.5 ft at 8 s SW, wind waves 6.6 ft at 6 s, wind 16 kt from SW, gusts 21, water 67.3°F"
+        "kind": "text",
+        "label": "NWS Gale Warning, in the agency's words",
+        "tag": "Rule",
+        "source": "alerts",
+        "text": "* WHAT...Northwest winds 20 to 30 kt with gusts up to 35 kt and combined seas 10 to 15 ft when conditions are worst.  * WHERE...Outer waters from Santa Cruz Island to San Clemente Island to 60 NM offshore including San Nicolas and Santa Barbara Islands.  * WHEN...Until 3 PM PST Saturday.  * IMPACTS...Strong winds will create dangerous sea conditions which could capsize or damage small and large vessels.  * ADDITIONAL DETAILS...See the Coastal Waters Forecast (CWFLOX) for more."
        },
        {
         "kind": "obs",
-        "label": "Buoy 46047 Tanner Bank, 1:40 PM",
+        "label": "Buoy 46086 San Clemente Basin, 3:50 PM",
+        "tag": "Observed",
+        "source": "buoy_46086",
+        "text": "waves 13.1 ft, swell 12.8 ft at 16 s W, wind waves 3.9 ft at 5 s, wind 14 kt from SSW, gusts 19, water 67.3°F"
+       },
+       {
+        "kind": "obs",
+        "label": "Buoy 46047 Tanner Bank, 3:40 PM",
         "tag": "Observed",
         "source": "buoy_46047",
-        "text": "waves 15.1 ft, swell 14.4 ft at 15 s WNW, wind waves 4.9 ft at 6 s, wind 10 kt from W, gusts 14, water 65.5°F"
+        "text": "waves 15.1 ft, swell 14.8 ft at 16 s NW, wind waves 3.9 ft at 5 s, wind 14 kt from W, gusts 17, water 65.5°F"
        }
       ]
      },
@@ -2531,7 +2494,7 @@
         "key": "wind",
         "label": "Wind",
         "level": "outside",
-        "value": "NW up to 35 kt, gusts 45 kt",
+        "value": "NW up to 35 kt",
         "rule": "Sustained 15 kt or less within, up to 20 kt marginal; gusts 25 kt+ outside.",
         "source": "cwf_lox",
         "tag": "Rule",
@@ -2541,7 +2504,7 @@
         "key": "seas",
         "label": "Seas",
         "level": "outside",
-        "value": "12 to 17 ft",
+        "value": "12 to 16 ft",
         "rule": "Combined seas 4 ft or less within, up to 7 ft marginal.",
         "source": "cwf_lox",
         "tag": "Rule",
@@ -2551,7 +2514,7 @@
         "key": "steepness",
         "label": "Wave steepness",
         "level": "outside",
-        "value": "S 3 ft at 9 s, NW 14 ft at 10 s, NW 15 ft at 13 s (steepest: 15 ft at 13 s)",
+        "value": "NW 10 ft at 9 s, NW 14 ft at 14 s (steepest: 14 ft at 14 s)",
         "rule": "NWS San Diego steepness rule: seas of 6-10 ft with height (ft) at or above period (s), or 11 ft+, is outside; any train with period under twice its height is marginal (short, steep chop).",
         "source": "cwf_lox",
         "tag": "Rule",
@@ -2565,7 +2528,7 @@
       "period": "SAT",
       "period_fallback": false,
       "label": "Outside our thresholds",
-      "why": "NWS marine headlines: Gale Warning. Wind: NW up to 35 kt, gusts 45 kt. Seas: 12 to 17 ft.",
+      "why": "NWS marine headlines: Gale Warning. Wind: NW up to 35 kt. Seas: 12 to 16 ft.",
       "evidence": [
        {
         "kind": "series",
@@ -2627,7 +2590,7 @@
          {
           "time": "3 PM",
           "level": "outside",
-          "text": "wind 21 kt from NW, waves 11.6 ft at 14 s"
+          "text": "wind 21 kt from NW, waves 11.7 ft at 14 s"
          },
          {
           "time": "4 PM",
@@ -2656,14 +2619,7 @@
         "label": "NWS forecaster's synopsis",
         "tag": "Rule",
         "source": "cwf_lox",
-        "text": "At 15Z or 7 AM PST, a 997 mb low was near Point Conception with a cold front extending to the south. A strong atmospheric river storm will continue to impact the coastal waters through early Saturday. There is a chance of thunderstorms, including a risk of waterspouts, large and hazardous seas, and widespread Gale Force winds during this time."
-       },
-       {
-        "kind": "text",
-        "label": "NWS Gale Warning, in the agency's words",
-        "tag": "Rule",
-        "source": "alerts",
-        "text": "* WHAT...West winds 25 to 35 kt with gusts up to 45 kt and combined seas 11 to 16 ft when conditions are worst.  * WHERE...Outer waters from Santa Cruz Island to San Clemente Island to 60 NM offshore including San Nicolas and Santa Barbara Islands.  * WHEN...Until 9 PM PST Saturday.  * IMPACTS...Strong winds will create dangerous sea conditions which could capsize or damage small and large vessels.  * ADDITIONAL DETAILS...See the Coastal Waters Forecast (CWFLOX) for more."
+        "text": "At 21Z or 1 PM PST, a 997 mb low was near Point Conception with a cold front extending to the south. A strong atmospheric river storm will continue to impact the coastal waters through early Saturday. There is a chance of thunderstorms, including a risk of waterspouts, large and hazardous seas, and widespread Gale Force winds during this time."
        },
        {
         "kind": "text",
@@ -2673,18 +2629,25 @@
         "text": "* WHAT...Southwest winds 25 to 35 kt with gusts up to 45 kt becoming northwest on Saturday, and combined seas 12 to 16 ft expected.  * WHERE...Coastal Waters from San Mateo Point to the Mexican Border and out to 10 nm and Waters from San Mateo Point to the Mexican Border Extending 10 to 60 nm out including San Clemente Island.  * WHEN...Until 1 AM PST Sunday.  * IMPACTS...Strong winds will cause hazardous seas which could capsize or damage vessels and reduce visibility.  * ADDITIONAL DETAILS...There is a 20% chance of storm-force winds for Friday into Saturday morning. Winds weaken on Sunday but conditions hazardous to small craft could persist through Sunday morning."
        },
        {
-        "kind": "obs",
-        "label": "Buoy 46086 San Clemente Basin, 1:20 PM",
-        "tag": "Observed",
-        "source": "buoy_46086",
-        "text": "waves 13.1 ft, swell 11.5 ft at 8 s SW, wind waves 6.6 ft at 6 s, wind 16 kt from SW, gusts 21, water 67.3°F"
+        "kind": "text",
+        "label": "NWS Gale Warning, in the agency's words",
+        "tag": "Rule",
+        "source": "alerts",
+        "text": "* WHAT...Northwest winds 20 to 30 kt with gusts up to 35 kt and combined seas 10 to 15 ft when conditions are worst.  * WHERE...Outer waters from Santa Cruz Island to San Clemente Island to 60 NM offshore including San Nicolas and Santa Barbara Islands.  * WHEN...Until 3 PM PST Saturday.  * IMPACTS...Strong winds will create dangerous sea conditions which could capsize or damage small and large vessels.  * ADDITIONAL DETAILS...See the Coastal Waters Forecast (CWFLOX) for more."
        },
        {
         "kind": "obs",
-        "label": "Buoy 46047 Tanner Bank, 1:40 PM",
+        "label": "Buoy 46086 San Clemente Basin, 3:50 PM",
+        "tag": "Observed",
+        "source": "buoy_46086",
+        "text": "waves 13.1 ft, swell 12.8 ft at 16 s W, wind waves 3.9 ft at 5 s, wind 14 kt from SSW, gusts 19, water 67.3°F"
+       },
+       {
+        "kind": "obs",
+        "label": "Buoy 46047 Tanner Bank, 3:40 PM",
         "tag": "Observed",
         "source": "buoy_46047",
-        "text": "waves 15.1 ft, swell 14.4 ft at 15 s WNW, wind waves 4.9 ft at 6 s, wind 10 kt from W, gusts 14, water 65.5°F"
+        "text": "waves 15.1 ft, swell 14.8 ft at 16 s NW, wind waves 3.9 ft at 5 s, wind 14 kt from W, gusts 17, water 65.5°F"
        }
       ]
      }
@@ -2697,7 +2660,7 @@
     "today": {
      "level": "outside",
      "label": "Outside our thresholds",
-     "why": "Surface conditions follow San Diego inshore. NWS marine headlines: Gale Warning. Wind: S up to 35 kt, gusts 45 kt. Seas: 9 to 12 ft.",
+     "why": "Surface conditions follow San Diego inshore. NWS marine headlines: Gale Warning. Wind: SW/W up to 30 kt. Seas: 11 to 14 ft.",
      "evidence": [
       {
        "kind": "series",
@@ -2788,7 +2751,7 @@
        "label": "NWS forecaster's synopsis",
        "tag": "Rule",
        "source": "cwf_sgx",
-       "text": "At 1 AM, a 1008 mb low was over western Nevada and a 1003 mb low was about 490 miles west of Point Conception, with a cold front extending to the southwest across Los Angeles County. A 1017 mb high was off the coast of southern Baja California and a 1023 mb high was over northern New Mexico. The cold front will move to the the southeast across Southern California later this morning through this evening. Combined seas near 10 ft in the outer waters with steep waves are expected through Saturday afternoon. Winds will continue to strengthen, gusting 35-45 kts today and Saturday along with combined seas of 12-15 ft and steep waves this evening through late Saturday night. Additionally, there is the threat of thunderstorms and waterspouts through Saturday. The greatest chance for thunderstorms will be later this morning through tonight. Please continue to monitor the forecast in the coming days for the latest information."
+       "text": "At 3 PM, a 997 mb low was over Point Conception and a 1027 mb low was over southern Colorado. Combined seas near 10 ft in the outer waters with steep waves are expected through Saturday afternoon. Winds are expected to gust 35-45 kts into Saturday along with combined seas of 12-15 ft and steep waves this evening through late Saturday night. Winds and seas will gradually diminish Saturday into Sunday."
       },
       {
        "kind": "text",
@@ -2799,17 +2762,17 @@
       },
       {
        "kind": "obs",
-       "label": "Buoy 46232 Point Loma South, 1:26 PM",
+       "label": "Buoy 46232 Point Loma South, 3:56 PM",
        "tag": "Observed",
        "source": "buoy_46232",
-       "text": "waves 13.1 ft, swell 7.9 ft at 17 s WNW, wind waves 10.5 ft at 8 s, water 68.4°F"
+       "text": "waves 12.5 ft, swell 7.9 ft at 15 s WNW, wind waves 9.5 ft at 8 s, water 68.5°F"
       }
      ]
     },
     "tomorrow": {
      "level": "outside",
      "label": "Outside our thresholds",
-     "why": "Surface conditions follow San Diego inshore. NWS marine headlines: Gale Warning. Wind: NW up to 25 kt, gusts 30 kt. Seas: 8 to 10 ft.",
+     "why": "Surface conditions follow San Diego inshore. NWS marine headlines: Gale Warning. Wind: W up to 30 kt. Seas: 12 to 15 ft.",
      "evidence": [
       {
        "kind": "series",
@@ -2900,7 +2863,7 @@
        "label": "NWS forecaster's synopsis",
        "tag": "Rule",
        "source": "cwf_sgx",
-       "text": "At 1 AM, a 1008 mb low was over western Nevada and a 1003 mb low was about 490 miles west of Point Conception, with a cold front extending to the southwest across Los Angeles County. A 1017 mb high was off the coast of southern Baja California and a 1023 mb high was over northern New Mexico. The cold front will move to the the southeast across Southern California later this morning through this evening. Combined seas near 10 ft in the outer waters with steep waves are expected through Saturday afternoon. Winds will continue to strengthen, gusting 35-45 kts today and Saturday along with combined seas of 12-15 ft and steep waves this evening through late Saturday night. Additionally, there is the threat of thunderstorms and waterspouts through Saturday. The greatest chance for thunderstorms will be later this morning through tonight. Please continue to monitor the forecast in the coming days for the latest information."
+       "text": "At 3 PM, a 997 mb low was over Point Conception and a 1027 mb low was over southern Colorado. Combined seas near 10 ft in the outer waters with steep waves are expected through Saturday afternoon. Winds are expected to gust 35-45 kts into Saturday along with combined seas of 12-15 ft and steep waves this evening through late Saturday night. Winds and seas will gradually diminish Saturday into Sunday."
       },
       {
        "kind": "text",
@@ -2911,10 +2874,10 @@
       },
       {
        "kind": "obs",
-       "label": "Buoy 46232 Point Loma South, 1:26 PM",
+       "label": "Buoy 46232 Point Loma South, 3:56 PM",
        "tag": "Observed",
        "source": "buoy_46232",
-       "text": "waves 13.1 ft, swell 7.9 ft at 17 s WNW, wind waves 10.5 ft at 8 s, water 68.4°F"
+       "text": "waves 12.5 ft, swell 7.9 ft at 15 s WNW, wind waves 9.5 ft at 8 s, water 68.5°F"
       }
      ]
     }
@@ -2924,87 +2887,18 @@
   "freedive": "Solo freediving is outside our thresholds in any conditions: one up, one down. Never hyperventilate. Size exposure protection for the bottom temperature, not the surface.",
   "headlines": [
    {
-    "event": "Special Marine Warning",
-    "area": "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands; Outer waters from Santa Cruz Island to San Clemente Island to 60 NM offshore including San Nicolas and Santa Barbara Islands",
-    "zones": [
-     "PZZ655",
-     "PZZ676"
-    ],
-    "from": "12:44 PM Jan 1",
-    "until": "2:45 PM Jan 1",
-    "headline": "Special Marine Warning issued January 1 at 12:44PM PST until January 1 at 2:45PM PST by NWS Los Angeles/Oxnard CA",
-    "description": "SMWLOX\n\nThe National Weather Service in Los Angeles/Oxnard has issued a\n\n* Special Marine Warning for...\nInner waters from Point Mugu to San Mateo Pt. CA including Santa\nCatalina and Anacapa Islands...\nOuter waters from Santa Cruz Island to San Clemente Island to 60 NM\noffshore including San Nicolas and Santa Barbara Islands...\n\n* Until 245 PM PST.\n\n* At 1244 PM PST, Strong storms capable of producing thunder and\nwaterspouts was located 7 NM northeast of Avalon, moving north at\n25 knots.\n\nHAZARD...Wind gusts to 40 knots. Waterspouts possible.\n\nSOURCE...Radar indicated.\n\nIMPACT...Waterspouts can easily overturn boats and create locally\nhazardous seas. Small craft could be damaged in briefly\nhigher winds and suddenly higher waves.\n\n* Locations impacted include...\nAvalon, Catalina Island, Two Harbors, Los Angeles Harbor, Port of\nLos Angeles, Rancho Palos Verdes, Newport Harbor, North San\nCl",
-    "instruction": "Move to safe harbor until hazardous weather passes.\n\nMove to safe harbor immediately as gusty winds and high waves are\nexpected.",
-    "where": "LA inner waters and Catalina and outer waters to San Clemente Island"
-   },
-   {
-    "event": "Severe Thunderstorm Watch",
+    "event": "Gale Warning",
     "area": "Coastal Waters from San Mateo Point to the Mexican Border and out to 10 nm; Waters from San Mateo point to the Mexican Border Extending 10 to 60 nm out including San Clemente Island",
     "zones": [
      "PZZ740",
      "PZZ745"
     ],
-    "from": "9:12 AM Jan 1",
-    "until": "3:00 PM Jan 1",
-    "headline": "Severe Thunderstorm Watch issued January 1 at 9:12AM PST until January 1 at 3:00PM PST by NWS San Diego CA",
-    "description": "THE NATIONAL WEATHER SERVICE HAS ISSUED SEVERE THUNDERSTORM WATCH\nIN EFFECT UNTIL 3 PM PST THIS AFTERNOON FOR THE FOLLOWING AREAS:\n\nTHIS WATCH INCLUDES THE FOLLOWING ADJACENT COASTAL WATERS:\n\nCOASTAL WATERS FROM SAN MATEO POINT TO THE MEXICAN BORDER AND OUT\nTO 10 NM\nWATERS FROM SAN MATEO POINT TO THE MEXICAN BORDER EXTENDING 10 TO\n60 NM OUT INCLUDING SAN CLEMENTE ISLAND",
-    "instruction": null,
-    "where": "San Diego coastal waters and San Diego offshore waters"
-   },
-   {
-    "event": "Gale Warning",
-    "area": "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands",
-    "zones": [
-     "PZZ655"
-    ],
-    "from": "8:27 AM Jan 1",
-    "until": "9:00 PM Jan 2",
-    "headline": "Gale Warning issued January 1 at 8:27AM PST until January 2 at 9:00PM PST by NWS Los Angeles/Oxnard CA",
-    "description": "* WHAT...West winds 25 to 35 kt with gusts up to 40 kt and\ncombined seas 8 to 13 ft when conditions are worst.\n\n* WHERE...Inner waters from Point Mugu to San Mateo Pt. CA\nincluding Santa Catalina and Anacapa Islands.\n\n* WHEN...Until 9 PM PST Saturday.\n\n* IMPACTS...Strong winds will create dangerous sea conditions\nwhich could capsize or damage small and large vessels.\n\n* ADDITIONAL DETAILS...See the Coastal Waters Forecast (CWFLOX)\nfor more.",
+    "from": "2:38 PM Jan 1",
+    "until": "1:00 AM Jan 3",
+    "headline": "Gale Warning issued January 1 at 2:38PM PST until January 3 at 1:00AM PST by NWS San Diego CA",
+    "description": "* WHAT...Southwest winds 25 to 35 kt with gusts up to 45 kt\nbecoming northwest on Saturday, and combined seas 12 to 16 ft\nexpected.\n\n* WHERE...Coastal Waters from San Mateo Point to the Mexican\nBorder and out to 10 nm and Waters from San Mateo Point to the\nMexican Border Extending 10 to 60 nm out including San\nClemente Island.\n\n* WHEN...Until 1 AM PST Sunday.\n\n* IMPACTS...Strong winds will cause hazardous seas which could\ncapsize or damage vessels and reduce visibility.\n\n* ADDITIONAL DETAILS...There is a 20% chance of storm-force\nwinds for Friday into Saturday morning. Winds weaken on Sunday\nbut conditions hazardous to small craft could persist through\nSunday morning.",
     "instruction": "Mariners should alter plans to avoid these hazardous conditions.\nRemain in port, seek safe harbor, alter course, and/or secure the\nvessel for severe conditions.",
-    "where": "LA inner waters and Catalina"
-   },
-   {
-    "event": "Gale Warning",
-    "area": "Outer waters from Santa Cruz Island to San Clemente Island to 60 NM offshore including San Nicolas and Santa Barbara Islands",
-    "zones": [
-     "PZZ676"
-    ],
-    "from": "8:27 AM Jan 1",
-    "until": "9:00 PM Jan 2",
-    "headline": "Gale Warning issued January 1 at 8:27AM PST until January 2 at 9:00PM PST by NWS Los Angeles/Oxnard CA",
-    "description": "* WHAT...West winds 25 to 35 kt with gusts up to 45 kt and\ncombined seas 11 to 16 ft when conditions are worst.\n\n* WHERE...Outer waters from Santa Cruz Island to San Clemente\nIsland to 60 NM offshore including San Nicolas and Santa\nBarbara Islands.\n\n* WHEN...Until 9 PM PST Saturday.\n\n* IMPACTS...Strong winds will create dangerous sea conditions\nwhich could capsize or damage small and large vessels.\n\n* ADDITIONAL DETAILS...See the Coastal Waters Forecast (CWFLOX)\nfor more.",
-    "instruction": "Mariners should alter plans to avoid these hazardous conditions.\nRemain in port, seek safe harbor, alter course, and/or secure the\nvessel for severe conditions.",
-    "where": "outer waters to San Clemente Island"
-   },
-   {
-    "event": "Marine Weather Statement",
-    "area": "Coastal Waters from San Mateo Point to the Mexican Border and out to 10 nm; Waters from San Mateo point to the Mexican Border Extending 10 to 60 nm out including San Clemente Island",
-    "zones": [
-     "PZZ740",
-     "PZZ745"
-    ],
-    "from": "3:06 AM Jan 1",
-    "until": "2:15 PM Jan 1",
-    "headline": "Marine Weather Statement issued January 1 at 3:06AM PST by NWS San Diego CA",
-    "description": "The threat of thunderstorms will gradually increase over the\ncoastal waters through this morning, and will be most likely this\nafternoon.\n\nAny thunderstorms that develop will be capable of producing erratic\nwinds gusting over 40 knots, locally rough seas, dangerous cloud\nto surface lightning, small hail and waterspouts.",
-    "instruction": null,
     "where": "San Diego coastal waters and San Diego offshore waters"
-   },
-   {
-    "event": "Wind Advisory",
-    "area": "San Diego County Coastal Areas; Orange County Coastal; Orange County Inland",
-    "zones": [
-     "CAZ043",
-     "CAZ552",
-     "CAZ554"
-    ],
-    "from": "4:00 AM Jan 1",
-    "until": "8:00 PM Jan 1",
-    "headline": "Wind Advisory issued January 1 at 2:23AM PST until January 1 at 8:00PM PST by NWS San Diego CA",
-    "description": "* WHAT...South winds 15 to 25 mph with gusts up to 45 mph expected.\n\n* WHERE...Orange County Coastal Areas, Orange County Inland Areas,\nand San Diego County Coastal Areas.\n\n* WHEN...Until 8 PM PST this evening.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\nlimbs could be blown down and a few power outages may result.\n\n* ADDITIONAL DETAILS...Isolated gusts of 50-60 mph or more are\npossible in thunderstorms.",
-    "instruction": "Winds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.\n\nSecure outdoor objects.",
-    "where": "San Diego County beaches and Orange County beaches"
    },
    {
     "event": "High Surf Advisory",
@@ -3013,10 +2907,10 @@
      "CAZ043",
      "CAZ552"
     ],
-    "from": "1:07 AM Jan 1",
+    "from": "2:35 PM Jan 1",
     "until": "4:00 PM Jan 2",
-    "headline": "High Surf Advisory issued January 1 at 1:07AM PST until January 2 at 4:00PM PST by NWS San Diego CA",
-    "description": "* WHAT...For the High Surf Advisory, large breaking waves of 5-\n8 ft, with sets of 10 to 12 ft. Highest surf in Orange County\non Friday and San Diego County on Saturday. For the Coastal\nFlood Advisory, minor coastal flooding expected with morning\nhigh tides.\n\n* WHERE...San Diego County Coastal Areas and Orange County\nCoastal Areas.\n\n* WHEN...For the Coastal Flood Advisory, until 10 AM PST\nSaturday. For the High Surf Advisory, until 4 PM PST Saturday.\n\n* IMPACTS...Flooding of lots, parks, and roads with only\nisolated road closures expected. Dangerous swimming and\nsurfing conditions and localized beach erosion.\n\n* ADDITIONAL DETAILS...Large swells of 10 to 14 feet from the\nsouthwest and northwest will arrive Friday into Saturday, with\nthe potential to produce surf 10 to 12 ft and very strong rip\ncurrents. The combination of surf and astronomical high tides\ncould produce coastal flooding th",
+    "headline": "High Surf Advisory issued January 1 at 2:35PM PST until January 2 at 4:00PM PST by NWS San Diego CA",
+    "description": "* WHAT...For the High Surf Advisory, large breaking waves of 5- 8\nft, with sets of 10 to 12 ft. Highest surf in Orange County today\nand San Diego County on Saturday. For the Coastal Flood\nAdvisory, minor coastal flooding expected with morning high\ntides.\n\n* WHERE...San Diego County Coastal Areas and Orange County\nCoastal Areas.\n\n* WHEN...For the Coastal Flood Advisory, until 10 AM PST\nSaturday. For the High Surf Advisory, until 4 PM PST Saturday.\n\n* IMPACTS...Flooding of lots, parks, and roads with only\nisolated road closures expected. Dangerous swimming and\nsurfing conditions and localized beach erosion.\n\n* ADDITIONAL DETAILS...Large swells of 10 to 14 feet from the\nsouthwest and northwest will arrive Friday into Saturday, with\nthe potential to produce surf 10 to 12 ft and very strong rip\ncurrents. The combination of surf and astronomical high tides\ncould produce coastal flooding this m",
     "instruction": "If travel is required, allow extra time as some roads may be\nclosed. Do not drive around barricades or through water of\nunknown depth. Take the necessary actions to protect flood-prone\nproperty.\n\nInexperienced swimmers should remain out of the water due to\ndangerous surf conditions.",
     "where": "San Diego County beaches and Orange County beaches"
    },
@@ -3027,12 +2921,90 @@
      "CAZ043",
      "CAZ552"
     ],
-    "from": "1:07 AM Jan 1",
+    "from": "2:35 PM Jan 1",
     "until": "10:00 AM Jan 2",
-    "headline": "Coastal Flood Advisory issued January 1 at 1:07AM PST until January 2 at 10:00AM PST by NWS San Diego CA",
-    "description": "* WHAT...For the High Surf Advisory, large breaking waves of 5-\n8 ft, with sets of 10 to 12 ft. Highest surf in Orange County\non Friday and San Diego County on Saturday. For the Coastal\nFlood Advisory, minor coastal flooding expected with morning\nhigh tides.\n\n* WHERE...San Diego County Coastal Areas and Orange County\nCoastal Areas.\n\n* WHEN...For the Coastal Flood Advisory, until 10 AM PST\nSaturday. For the High Surf Advisory, until 4 PM PST Saturday.\n\n* IMPACTS...Flooding of lots, parks, and roads with only\nisolated road closures expected. Dangerous swimming and\nsurfing conditions and localized beach erosion.\n\n* ADDITIONAL DETAILS...Large swells of 10 to 14 feet from the\nsouthwest and northwest will arrive Friday into Saturday, with\nthe potential to produce surf 10 to 12 ft and very strong rip\ncurrents. The combination of surf and astronomical high tides\ncould produce coastal flooding th",
+    "headline": "Coastal Flood Advisory issued January 1 at 2:35PM PST until January 2 at 10:00AM PST by NWS San Diego CA",
+    "description": "* WHAT...For the High Surf Advisory, large breaking waves of 5- 8\nft, with sets of 10 to 12 ft. Highest surf in Orange County today\nand San Diego County on Saturday. For the Coastal Flood\nAdvisory, minor coastal flooding expected with morning high\ntides.\n\n* WHERE...San Diego County Coastal Areas and Orange County\nCoastal Areas.\n\n* WHEN...For the Coastal Flood Advisory, until 10 AM PST\nSaturday. For the High Surf Advisory, until 4 PM PST Saturday.\n\n* IMPACTS...Flooding of lots, parks, and roads with only\nisolated road closures expected. Dangerous swimming and\nsurfing conditions and localized beach erosion.\n\n* ADDITIONAL DETAILS...Large swells of 10 to 14 feet from the\nsouthwest and northwest will arrive Friday into Saturday, with\nthe potential to produce surf 10 to 12 ft and very strong rip\ncurrents. The combination of surf and astronomical high tides\ncould produce coastal flooding this m",
     "instruction": "If travel is required, allow extra time as some roads may be\nclosed. Do not drive around barricades or through water of\nunknown depth. Take the necessary actions to protect flood-prone\nproperty.\n\nInexperienced swimmers should remain out of the water due to\ndangerous surf conditions.",
     "where": "San Diego County beaches and Orange County beaches"
+   },
+   {
+    "event": "Flood Watch",
+    "area": "San Bernardino and Riverside County Valleys-The Inland Empire; San Bernardino County Mountains; Santa Ana Mountains and Foothills; Orange County Coastal; Orange County Inland",
+    "zones": [
+     "CAZ048",
+     "CAZ055",
+     "CAZ057",
+     "CAZ552",
+     "CAZ554"
+    ],
+    "from": "2:33 PM Jan 1",
+    "until": "8:00 AM Jan 2",
+    "headline": "Flood Watch issued January 1 at 2:33PM PST until January 2 at 8:00AM PST by NWS San Diego CA",
+    "description": "* WHAT...Flash flooding caused by excessive rainfall continues to be\npossible.\n\n* WHERE...A portion of Southwest California, including the following\nareas, Orange County Coastal Areas, Orange County Inland Areas, San\nBernardino County Mountains, San Bernardino and Riverside County\nValleys-The Inland Empire and Santa Ana Mountains and Foothills.\n\n* WHEN...Through Saturday morning.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nCreeks and streams may rise out of their banks. Extensive street\nflooding and flooding of creeks and rivers are possible. Area\ncreeks and streams are running high and could flood with more heavy\nrain.\n\n* ADDITIONAL DETAILS...\n- An Atmospheric River will bring widespread moderate rain to the\nregion into tonight, tapering off Saturday morning. Rainfall\nrates 0f 0.5 to 0.75 inches per hour",
+    "instruction": "You should monitor later forecasts and be prepared to take action\nshould Flash Flood Warnings be issued.",
+    "where": "Orange County beaches"
+   },
+   {
+    "event": "Flood Watch",
+    "area": "San Diego County Coastal Areas; San Diego County Inland Valleys; Riverside County Mountains; San Diego County Mountains; Apple and Lucerne Valleys; Coachella Valley; San Diego County Deserts; San Gorgonio Pass Near Banning",
+    "zones": [
+     "CAZ043",
+     "CAZ050",
+     "CAZ056",
+     "CAZ058",
+     "CAZ060",
+     "CAZ061",
+     "CAZ062",
+     "CAZ065"
+    ],
+    "from": "2:33 PM Jan 1",
+    "until": "8:00 AM Jan 2",
+    "headline": "Flood Watch issued January 1 at 2:33PM PST until January 2 at 8:00AM PST by NWS San Diego CA",
+    "description": "* WHAT...Flash flooding caused by excessive rainfall continues to be\npossible.\n\n* WHERE...A portion of Southwest California, including the following\nareas, Apple and Lucerne Valleys, Coachella Valley, Riverside\nCounty Mountains, San Diego County Coastal Areas, San Diego County\nDeserts, San Diego County Mountains, San Diego County Valleys and\nSan Gorgonio Pass near Banning.\n\n* WHEN...Through Saturday morning.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nExtensive street flooding and flooding of creeks and rivers are\npossible. Area creeks and streams are running high and could flood\nwith more heavy rain.\n\n* ADDITIONAL DETAILS...\n- An Atmospheric River will bring widespread moderate rain to the\nregion into tonight, tapering off Saturday morning. Rainfall\nrates 0f 0.5 to 0.75 inches per hour are possible for t",
+    "instruction": "You should monitor later forecasts and be prepared to take action\nshould Flash Flood Warnings be issued.",
+    "where": "San Diego County beaches"
+   },
+   {
+    "event": "Wind Advisory",
+    "area": "San Diego County Coastal Areas; Orange County Coastal; Orange County Inland",
+    "zones": [
+     "CAZ043",
+     "CAZ552",
+     "CAZ554"
+    ],
+    "from": "2:25 PM Jan 1",
+    "until": "8:00 PM Jan 1",
+    "headline": "Wind Advisory issued January 1 at 2:25PM PST until January 1 at 8:00PM PST by NWS San Diego CA",
+    "description": "* WHAT...South winds 20 to 30 mph with gusts up to 50 mph expected.\nIsolated gusts to 60 mph.\n\n* WHERE...Orange County Coastal Areas, Orange County Inland Areas,\nand San Diego County Coastal Areas.\n\n* WHEN...Until 8 PM PST this evening.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\nlimbs could be blown down and a few power outages may result.",
+    "instruction": "Winds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.\n\nSecure outdoor objects.",
+    "where": "San Diego County beaches and Orange County beaches"
+   },
+   {
+    "event": "Gale Warning",
+    "area": "Outer waters from Santa Cruz Island to San Clemente Island to 60 NM offshore including San Nicolas and Santa Barbara Islands",
+    "zones": [
+     "PZZ676"
+    ],
+    "from": "2:06 PM Jan 1",
+    "until": "3:00 PM Jan 2",
+    "headline": "Gale Warning issued January 1 at 2:06PM PST until January 2 at 3:00PM PST by NWS Los Angeles/Oxnard CA",
+    "description": "* WHAT...Northwest winds 20 to 30 kt with gusts up to 35 kt and\ncombined seas 10 to 15 ft when conditions are worst.\n\n* WHERE...Outer waters from Santa Cruz Island to San Clemente\nIsland to 60 NM offshore including San Nicolas and Santa\nBarbara Islands.\n\n* WHEN...Until 3 PM PST Saturday.\n\n* IMPACTS...Strong winds will create dangerous sea conditions\nwhich could capsize or damage small and large vessels.\n\n* ADDITIONAL DETAILS...See the Coastal Waters Forecast (CWFLOX)\nfor more.",
+    "instruction": "Mariners should alter plans to avoid these hazardous conditions.\nRemain in port, seek safe harbor, alter course, and/or secure the\nvessel for severe conditions.",
+    "where": "outer waters to San Clemente Island"
+   },
+   {
+    "event": "Gale Warning",
+    "area": "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands",
+    "zones": [
+     "PZZ655"
+    ],
+    "from": "2:06 PM Jan 1",
+    "until": "3:00 PM Jan 2",
+    "headline": "Gale Warning issued January 1 at 2:06PM PST until January 2 at 3:00PM PST by NWS Los Angeles/Oxnard CA",
+    "description": "* WHAT...West winds 20 to 30 kt with gusts up to 35 kt and\ncombined seas 6 to 11 ft when conditions are worst.\n\n* WHERE...Inner waters from Point Mugu to San Mateo Pt. CA\nincluding Santa Catalina and Anacapa Islands.\n\n* WHEN...Until 3 PM PST Saturday.\n\n* IMPACTS...Strong winds will create dangerous sea conditions\nwhich could capsize or damage small and large vessels.\n\n* ADDITIONAL DETAILS...See the Coastal Waters Forecast (CWFLOX)\nfor more.",
+    "instruction": "Mariners should alter plans to avoid these hazardous conditions.\nRemain in port, seek safe harbor, alter course, and/or secure the\nvessel for severe conditions.",
+    "where": "LA inner waters and Catalina"
    },
    {
     "event": "Marine Weather Statement",
@@ -3051,56 +3023,6 @@
     "description": "Thunderstorms will be possible across all of the coastal waters\nthrough late this evening. There is a 30-50% chance of\nthunderstorms during this time.\n\nAny thunderstorms that develop will be capable of producing gusty\nand erratic winds, locally rough seas, dangerous cloud-to-surface\nlightning as well as the possibility of waterspouts.",
     "instruction": null,
     "where": "East Santa Barbara Channel, LA inner waters and Catalina, western Santa Barbara Channel, and outer waters to San Clemente Island"
-   },
-   {
-    "event": "Flood Watch",
-    "area": "San Diego County Coastal Areas; San Diego County Inland Valleys; Riverside County Mountains; San Diego County Mountains; Coachella Valley; San Diego County Deserts; San Gorgonio Pass Near Banning",
-    "zones": [
-     "CAZ043",
-     "CAZ050",
-     "CAZ056",
-     "CAZ058",
-     "CAZ061",
-     "CAZ062",
-     "CAZ065"
-    ],
-    "from": "2:00 AM Jan 1",
-    "until": "8:00 AM Jan 2",
-    "headline": "Flood Watch issued January 1 at 12:52AM PST until January 2 at 8:00AM PST by NWS San Diego CA",
-    "description": "* WHAT...Flash flooding caused by excessive rainfall continues to be\npossible.\n\n* WHERE...A portion of Southwest California, including the following\nareas, Coachella Valley, Riverside County Mountains, San Diego\nCounty Coastal Areas, San Diego County Deserts, San Diego County\nMountains, San Diego County Valleys and San Gorgonio Pass near\nBanning.\n\n* WHEN...Through Saturday morning.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nExtensive street flooding and flooding of creeks and rivers are\npossible. Area creeks and streams are running high and could flood\nwith more heavy rain.\n\n* ADDITIONAL DETAILS...\n- An Atmospheric River will bring widespread moderate to heavy rain\nto the region into tonight, tapering off Saturday morning.\nRainfall rates up to 1 inch per hour are possible for the\nmountains westward, loca",
-    "instruction": "You should monitor later forecasts and be prepared to take action\nshould Flash Flood Warnings be issued.",
-    "where": "San Diego County beaches"
-   },
-   {
-    "event": "Flood Watch",
-    "area": "San Bernardino and Riverside County Valleys-The Inland Empire; San Bernardino County Mountains; Santa Ana Mountains and Foothills; Orange County Coastal; Orange County Inland",
-    "zones": [
-     "CAZ048",
-     "CAZ055",
-     "CAZ057",
-     "CAZ552",
-     "CAZ554"
-    ],
-    "from": "12:52 AM Jan 1",
-    "until": "8:00 AM Jan 2",
-    "headline": "Flood Watch issued January 1 at 12:52AM PST until January 2 at 8:00AM PST by NWS San Diego CA",
-    "description": "* WHAT...Flash flooding caused by excessive rainfall continues to be\npossible.\n\n* WHERE...A portion of Southwest California, including the following\nareas, Orange County Coastal Areas, Orange County Inland Areas, San\nBernardino County Mountains, San Bernardino and Riverside County\nValleys-The Inland Empire and Santa Ana Mountains and Foothills.\n\n* WHEN...Through Saturday morning.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nCreeks and streams may rise out of their banks. Extensive street\nflooding and flooding of creeks and rivers are possible. Area\ncreeks and streams are running high and could flood with more heavy\nrain.\n\n* ADDITIONAL DETAILS...\n- An Atmospheric River will bring widespread moderate to heavy rain\nto the region into tonight, tapering off Saturday morning.\nRainfall rates up to 1 inch per hour",
-    "instruction": "You should monitor later forecasts and be prepared to take action\nshould Flash Flood Warnings be issued.",
-    "where": "Orange County beaches"
-   },
-   {
-    "event": "Gale Warning",
-    "area": "Coastal Waters from San Mateo Point to the Mexican Border and out to 10 nm; Waters from San Mateo point to the Mexican Border Extending 10 to 60 nm out including San Clemente Island",
-    "zones": [
-     "PZZ740",
-     "PZZ745"
-    ],
-    "from": "12:50 AM Jan 1",
-    "until": "1:00 AM Jan 3",
-    "headline": "Gale Warning issued January 1 at 12:50AM PST until January 3 at 1:00AM PST by NWS San Diego CA",
-    "description": "* WHAT...Southwest winds 25 to 35 kt with gusts up to 45 kt\nbecoming northwest on Saturday, and combined seas 12 to 16 ft\nexpected.\n\n* WHERE...Coastal Waters from San Mateo Point to the Mexican\nBorder and out to 10 nm and Waters from San Mateo Point to the\nMexican Border Extending 10 to 60 nm out including San\nClemente Island.\n\n* WHEN...Until 1 AM PST Sunday.\n\n* IMPACTS...Strong winds will cause hazardous seas which could\ncapsize or damage vessels and reduce visibility.\n\n* ADDITIONAL DETAILS...There is a 20% chance of storm-force\nwinds for Friday into Saturday morning. Winds weaken on Sunday\nbut conditions hazardous to small craft could persist through\nSunday morning.",
-    "instruction": "Mariners should alter plans to avoid these hazardous conditions.\nRemain in port, seek safe harbor, alter course, and/or secure the\nvessel for severe conditions.",
-    "where": "San Diego coastal waters and San Diego offshore waters"
    },
    {
     "event": "Marine Weather Statement",
@@ -3162,18 +3084,18 @@
     "id": "46254",
     "name": "Scripps Nearshore (La Jolla)",
     "status": "ok",
-    "observed": "1:26 PM",
-    "age_h": 0.7,
+    "observed": "3:26 PM",
+    "age_h": 0.9,
     "nearshore": true,
-    "wave_ft": 5.9,
-    "temp_f": 68.2,
+    "wave_ft": 5.6,
+    "temp_f": 67.8,
     "swell": {
      "ft": 3.0,
-     "s": 15.4,
+     "s": 11.1,
      "dir": "WNW"
     },
     "wind_waves": {
-     "ft": 4.9,
+     "ft": 4.6,
      "s": 8.3,
      "dir": "WSW"
     }
@@ -3182,19 +3104,19 @@
     "id": "46232",
     "name": "Point Loma South",
     "status": "ok",
-    "observed": "1:26 PM",
-    "age_h": 0.7,
+    "observed": "3:56 PM",
+    "age_h": 0.4,
     "nearshore": true,
-    "wave_ft": 13.1,
-    "temp_f": 68.4,
+    "wave_ft": 12.5,
+    "temp_f": 68.5,
     "swell": {
      "ft": 7.9,
-     "s": 16.7,
+     "s": 15.4,
      "dir": "WNW"
     },
     "wind_waves": {
-     "ft": 10.5,
-     "s": 7.7,
+     "ft": 9.5,
+     "s": 8.3,
      "dir": "SSW"
     }
    },
@@ -3202,143 +3124,143 @@
     "id": "46258",
     "name": "Mission Bay West",
     "status": "ok",
-    "observed": "1:26 PM",
-    "age_h": 0.7,
+    "observed": "3:56 PM",
+    "age_h": 0.4,
     "nearshore": true,
-    "wave_ft": 12.8,
+    "wave_ft": 11.5,
     "temp_f": 68.7,
     "swell": {
      "ft": 6.9,
-     "s": 15.4,
+     "s": 16.7,
      "dir": "W"
     },
     "wind_waves": {
-     "ft": 10.8,
-     "s": 7.7,
-     "dir": "S"
+     "ft": 8.9,
+     "s": 8.3,
+     "dir": "SSW"
     }
    },
    {
     "id": "46225",
     "name": "Torrey Pines Outer",
     "status": "ok",
-    "observed": "1:26 PM",
-    "age_h": 0.7,
+    "observed": "3:56 PM",
+    "age_h": 0.4,
     "nearshore": true,
-    "wave_ft": 11.8,
-    "temp_f": 68.5,
+    "wave_ft": 10.5,
+    "temp_f": 68.7,
     "swell": {
      "ft": 5.9,
      "s": 16.7,
      "dir": "W"
     },
     "wind_waves": {
-     "ft": 10.2,
+     "ft": 9.5,
      "s": 7.7,
-     "dir": "SSW"
+     "dir": "S"
     }
    },
    {
     "id": "46253",
     "name": "San Pedro South",
     "status": "ok",
-    "observed": "1:26 PM",
-    "age_h": 0.7,
+    "observed": "3:26 PM",
+    "age_h": 0.9,
     "nearshore": true,
-    "wave_ft": 9.2,
+    "wave_ft": 8.2,
     "temp_f": 68.7,
     "swell": {
-     "ft": 3.9,
+     "ft": 3.0,
      "s": 13.3,
      "dir": "W"
     },
     "wind_waves": {
-     "ft": 8.2,
+     "ft": 7.5,
      "s": 8.3,
-     "dir": "S"
+     "dir": "SSE"
     }
    },
    {
     "id": "46086",
     "name": "San Clemente Basin",
     "status": "ok",
-    "observed": "1:20 PM",
-    "age_h": 0.8,
+    "observed": "3:50 PM",
+    "age_h": 0.5,
     "nearshore": false,
     "wave_ft": 13.1,
     "temp_f": 67.3,
     "swell": {
-     "ft": 11.5,
-     "s": 8.3,
-     "dir": "SW"
+     "ft": 12.8,
+     "s": 16.0,
+     "dir": "W"
     },
     "wind_waves": {
-     "ft": 6.6,
-     "s": 5.9,
-     "dir": "S"
+     "ft": 3.9,
+     "s": 4.8,
+     "dir": "SW"
     },
     "wind": {
-     "kt": 16,
-     "gust_kt": 21,
-     "from_deg": 220.0
+     "kt": 14,
+     "gust_kt": 19,
+     "from_deg": 200.0
     }
    },
    {
     "id": "46047",
     "name": "Tanner Bank",
     "status": "ok",
-    "observed": "1:40 PM",
-    "age_h": 0.4,
+    "observed": "3:40 PM",
+    "age_h": 0.6,
     "nearshore": false,
     "wave_ft": 15.1,
     "temp_f": 65.5,
     "swell": {
-     "ft": 14.4,
-     "s": 14.8,
-     "dir": "WNW"
+     "ft": 14.8,
+     "s": 16.0,
+     "dir": "NW"
     },
     "wind_waves": {
-     "ft": 4.9,
-     "s": 5.9,
+     "ft": 3.9,
+     "s": 5.0,
      "dir": "SW"
     },
     "wind": {
-     "kt": 10,
-     "gust_kt": 14,
-     "from_deg": 280.0
+     "kt": 14,
+     "gust_kt": 17,
+     "from_deg": 260.0
     }
    }
   ],
   "piers": [
    {
     "name": "Scripps Pier, La Jolla",
-    "temp_f": 67.8,
-    "observed": "1:54 PM"
+    "temp_f": 68.0,
+    "observed": "4:12 PM"
    },
    {
     "name": "San Diego Bay (Broadway Pier)",
-    "temp_f": 63.3,
-    "observed": "1:54 PM"
+    "temp_f": 62.8,
+    "observed": "4:06 PM"
    }
   ],
   "surf": {
    "today": {
     "rip_risk": "High",
-    "surf_text": "7 to 9 feet with sets to 12 feet",
-    "sets_ft": 12,
-    "swell_from_deg": 210,
-    "thunder": "Chance",
-    "water_temp_lo_f": 67,
+    "surf_text": "7 to 11 feet with local sets to 14 feet",
+    "sets_ft": 14,
+    "swell_from_deg": 280,
+    "thunder": "None expected",
+    "water_temp_lo_f": 66,
     "water_temp_hi_f": 69
    },
    "tomorrow": {
     "rip_risk": "High",
     "surf_text": "7 to 11 feet with local sets to 14 feet",
     "sets_ft": 14,
-    "swell_from_deg": 290,
+    "swell_from_deg": 280,
     "thunder": "None expected",
-    "water_temp_lo_f": null,
-    "water_temp_hi_f": null
+    "water_temp_lo_f": 66,
+    "water_temp_hi_f": 69
    },
    "county": "San Diego County",
    "headlines": [
@@ -3352,25 +3274,25 @@
     "zone": "PZZ740",
     "name": "San Diego coastal waters, to 10 nm",
     "status": "ok",
-    "issued": "126 AM PST Fri Jan 1 2027",
-    "url": "https://api.weather.gov/products/89228cee-75b7-429d-9c8a-c13a12776cc9",
+    "issued": "354 PM PST Fri Jan 1 2027",
+    "url": "https://api.weather.gov/products/491e12fa-2b83-4440-a6bd-56d2a44ec500",
     "headlines": [
      "GALE WARNING IN EFFECT THROUGH LATE SATURDAY NIGHT"
     ],
-    "today": "Wind S 25 to 35 kt with gusts to 45 kt. Seas 9 to 12 ft...building to 12 to 14 ft this afternoon. S 12 ft at 9 seconds and W 5 ft at 16 seconds. Showers with a chance of tstms.",
-    "tomorrow": "Wind NW 20 to 25 kt with gusts to 30 kt. Seas 8 to 10 ft... building to 12 to 15 ft in the afternoon. W 11 ft at 9 seconds and SW 7 ft at 10 seconds. Showers, mainly in the morning."
+    "today": "Wind SW 20 to 25 kt...becoming W 25 to 30 kt after midnight. Seas 11 to 14 ft. Wave Detail: SW 12 ft at 9 seconds and W 8 ft at 9 seconds. A slight chance of tstms this evening. Showers.",
+    "tomorrow": "Wind W 25 to 30 kt. Seas 12 to 15 ft. Wave Detail: W 11 ft at 9 seconds and SW 7 ft at 9 seconds. Showers, mainly in the morning."
    },
    {
     "zone": "PZZ745",
     "name": "San Diego waters 10-60 nm, incl. San Clemente Island",
     "status": "ok",
-    "issued": "126 AM PST Fri Jan 1 2027",
-    "url": "https://api.weather.gov/products/89228cee-75b7-429d-9c8a-c13a12776cc9",
+    "issued": "354 PM PST Fri Jan 1 2027",
+    "url": "https://api.weather.gov/products/491e12fa-2b83-4440-a6bd-56d2a44ec500",
     "headlines": [
      "GALE WARNING IN EFFECT THROUGH LATE SATURDAY NIGHT"
     ],
-    "today": "Wind S 25 to 30 kt with gusts to 45 kt. Seas 12 to 15 ft. Wave Detail: S 11 ft at 9 seconds and W 7 ft at 16 seconds. A chance of tstms this morning. Showers. A slight chance of tstms this afternoon.",
-    "tomorrow": "Wind NW 25 to 30 kt. Seas 9 to 11 ft... building to 13 to 16 ft in the afternoon. NW 13 ft at 9 seconds and S 7 ft at 10 seconds. Showers likely, mainly in the morning."
+    "today": "Wind SW 20 to 25 kt...becoming W 25 to 30 kt after midnight. Seas 11 to 14 ft...building to 13 to 15 ft after midnight. W 10 ft at 9 seconds and S 9 ft at 9 seconds. A slight chance of tstms this evening. Showers.",
+    "tomorrow": "Wind NW 25 to 30 kt. Seas 12 to 15 ft. Wave Detail: W 12 ft at 9 seconds and S 6 ft at 9 seconds. Showers likely, mainly in the morning."
    },
    {
     "zone": "PMZ009",
@@ -3388,26 +3310,25 @@
     "zone": "PZZ655",
     "name": "Inner waters incl. Catalina",
     "status": "ok",
-    "issued": "906 AM PST Fri Jan 1 2027",
-    "url": "https://api.weather.gov/products/1dff92de-56b9-47ee-b5c2-f095724d0f0c",
+    "issued": "206 PM PST Fri Jan 1 2027",
+    "url": "https://api.weather.gov/products/5f0afb06-9aac-4b3f-9dbb-ad5f28c828da",
     "headlines": [
-     "GALE WARNING IN EFFECT THROUGH SATURDAY EVENING",
-     "TORNADO WATCH 1 IN EFFECT UNTIL NOON PST TODAY"
+     "GALE WARNING IN EFFECT THROUGH SATURDAY AFTERNOON"
     ],
-    "today": "S wind 30 to 40 kt. Seas 9 to 11 ft. Wave Detail: S 9 ft at 7 seconds and W 6 ft at 15 seconds. A chance of tstms this morning then a slight chance of thunderstorms into early afternoon. Rain.",
-    "tomorrow": "NW wind 20 to 30 kt with gusts to 40 kt. Seas 9 to 12 ft. Wave Detail: NW 11 ft at 8 seconds and W 4 ft at 15 seconds. A chance of rain in the morning."
+    "today": "W wind 20 to 30 kt, becoming NW 25 to 35 kt after midnight. Seas 7 to 9 ft, building to 8 to 11 ft. Wave Detail: NW 7 ft at 8 seconds and W 6 ft at 15 seconds. A slight chance of tstms this evening. Rain.",
+    "tomorrow": "NW wind 25 to 35 kt, becoming 30 to 35 kt in the afternoon. Seas 8 to 11 ft. Wave Detail: NW 9 ft at 8 seconds and W 5 ft at 15 seconds. A chance of rain in the morning."
    },
    {
     "zone": "PZZ676",
     "name": "Outer waters, Santa Cruz Island to San Clemente Island",
     "status": "ok",
-    "issued": "906 AM PST Fri Jan 1 2027",
-    "url": "https://api.weather.gov/products/1dff92de-56b9-47ee-b5c2-f095724d0f0c",
+    "issued": "206 PM PST Fri Jan 1 2027",
+    "url": "https://api.weather.gov/products/5f0afb06-9aac-4b3f-9dbb-ad5f28c828da",
     "headlines": [
-     "GALE WARNING IN EFFECT THROUGH SATURDAY EVENING"
+     "GALE WARNING IN EFFECT THROUGH SATURDAY AFTERNOON"
     ],
-    "today": "S wind 30 to 35 kt, becoming SW 20 to 30 kt this afternoon. Seas 11 to 15 ft. Wave Detail: S 8 ft at 7 seconds and W 12 ft at 16 seconds. A slight chance of tstms until late afternoon. Rain.",
-    "tomorrow": "NW wind 25 to 35 kt with gusts to 45 kt. Seas 12 to 17 ft. Wave Detail: S 3 ft at 9 seconds, NW 14 ft at 10 seconds and NW 15 ft at 13 seconds. Rain in the morning, then a slight chance of rain in the afternoon."
+    "today": "W wind 20 to 30 kt, becoming NW 30 to 35 kt after midnight. Seas 10 to 14 ft. Wave Detail: NW 9 ft at 8 seconds and W 12 ft at 16 seconds. Rain.",
+    "tomorrow": "NW wind 30 to 35 kt. Seas 12 to 16 ft. Wave Detail: NW 10 ft at 9 seconds and NW 14 ft at 14 seconds. Rain likely in the morning, then a slight chance of rain in the afternoon."
    }
   ],
   "sst_field": {
@@ -3502,51 +3423,47 @@
      "site": "La Jolla Cove",
      "depth_ft": 33,
      "buoy": "46254",
-     "u_m_s": 0.73,
-     "u_ft_s": 2.4,
+     "u_m_s": 0.68,
+     "u_ft_s": 2.2,
      "level": "strong"
     },
     {
      "site": "La Jolla Canyon wall",
      "depth_ft": 66,
      "buoy": "46254",
-     "u_m_s": 0.42,
-     "u_ft_s": 1.4,
+     "u_m_s": 0.39,
+     "u_ft_s": 1.3,
      "level": "strong"
     },
     {
      "site": "Point Loma kelp",
      "depth_ft": 49,
      "buoy": "46232",
-     "u_m_s": 1.24,
-     "u_ft_s": 4.1,
+     "u_m_s": 1.21,
+     "u_ft_s": 4.0,
      "level": "strong"
     },
     {
      "site": "Wreck Alley",
      "depth_ft": 66,
      "buoy": "46258",
-     "u_m_s": 0.91,
-     "u_ft_s": 3.0,
+     "u_m_s": 0.88,
+     "u_ft_s": 2.9,
      "level": "strong"
     },
     {
      "site": "Laguna Beach coves",
      "depth_ft": 33,
      "buoy": "46253",
-     "u_m_s": 1.14,
-     "u_ft_s": 3.7,
+     "u_m_s": 1.0,
+     "u_ft_s": 3.3,
      "level": "strong"
     }
    ],
    "tag": "Modeled",
    "method": "Linear wave theory on the nearest buoy's swell and wind waves; peak near-bottom water speed. Fine sand starts moving at about 0.15 m/s (0.5 ft/s)."
   },
-  "rain": {
-   "inches": 1.83,
-   "gauge": "San Diego airport (KSAN)",
-   "advisory": true
-  },
+  "rain": null,
   "water_quality": {
    "status": "not_connected",
    "url": "https://www.sdbeachinfo.com",
@@ -3598,7 +3515,7 @@
    "id": "alerts",
    "label": "NWS active alerts",
    "url": "https://api.weather.gov/alerts/active?zone=CAZ043,CAZ552,PZZ655,PZZ676,PZZ740,PZZ745",
-   "time_utc": "2027-01-01T22:05Z",
+   "time_utc": "2027-01-02T00:17Z",
    "age_h": 0.0,
    "error": null,
    "status": "ok"
@@ -3606,27 +3523,27 @@
   {
    "id": "cwf_sgx",
    "label": "NWS Coastal Waters Forecast (SGX)",
-   "url": "https://api.weather.gov/products/89228cee-75b7-429d-9c8a-c13a12776cc9",
-   "time_utc": "2027-01-01T09:26Z",
-   "age_h": 12.7,
+   "url": "https://api.weather.gov/products/491e12fa-2b83-4440-a6bd-56d2a44ec500",
+   "time_utc": "2027-01-01T23:54Z",
+   "age_h": 0.4,
    "error": null,
    "status": "ok"
   },
   {
    "id": "cwf_lox",
    "label": "NWS Coastal Waters Forecast (LOX)",
-   "url": "https://api.weather.gov/products/1dff92de-56b9-47ee-b5c2-f095724d0f0c",
-   "time_utc": "2027-01-01T17:06Z",
-   "age_h": 5.0,
+   "url": "https://api.weather.gov/products/5f0afb06-9aac-4b3f-9dbb-ad5f28c828da",
+   "time_utc": "2027-01-01T22:06Z",
+   "age_h": 2.2,
    "error": null,
    "status": "ok"
   },
   {
    "id": "srf_sgx",
    "label": "NWS Surf Zone Forecast (SGX)",
-   "url": "https://api.weather.gov/products/ac7f15dc-9c31-41b3-88e8-94ca418aa7a3",
-   "time_utc": "2027-01-01T09:30Z",
-   "age_h": 12.6,
+   "url": "https://api.weather.gov/products/9618ffe0-7093-4af0-bbe8-7c4f94c857df",
+   "time_utc": "2027-01-01T23:30Z",
+   "age_h": 0.8,
    "error": null,
    "status": "ok"
   },
@@ -3635,7 +3552,7 @@
    "label": "NHC Offshore Waters Forecast (Mexico, OFFPZ7)",
    "url": "https://www.nhc.noaa.gov/text/MIAOFFPZ7.shtml",
    "time_utc": "2027-01-01T19:21Z",
-   "age_h": 2.7,
+   "age_h": 4.9,
    "error": null,
    "status": "ok"
   },
@@ -3643,8 +3560,8 @@
    "id": "buoy_46254",
    "label": "Buoy 46254 Scripps Nearshore (La Jolla)",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46254",
-   "time_utc": "2027-01-01T21:26Z",
-   "age_h": 0.7,
+   "time_utc": "2027-01-01T23:26Z",
+   "age_h": 0.9,
    "error": null,
    "status": "ok"
   },
@@ -3652,8 +3569,8 @@
    "id": "buoy_46232",
    "label": "Buoy 46232 Point Loma South",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46232",
-   "time_utc": "2027-01-01T21:26Z",
-   "age_h": 0.7,
+   "time_utc": "2027-01-01T23:56Z",
+   "age_h": 0.4,
    "error": null,
    "status": "ok"
   },
@@ -3661,8 +3578,8 @@
    "id": "buoy_46258",
    "label": "Buoy 46258 Mission Bay West",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46258",
-   "time_utc": "2027-01-01T21:26Z",
-   "age_h": 0.7,
+   "time_utc": "2027-01-01T23:56Z",
+   "age_h": 0.4,
    "error": null,
    "status": "ok"
   },
@@ -3670,8 +3587,8 @@
    "id": "buoy_46225",
    "label": "Buoy 46225 Torrey Pines Outer",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46225",
-   "time_utc": "2027-01-01T21:26Z",
-   "age_h": 0.7,
+   "time_utc": "2027-01-01T23:56Z",
+   "age_h": 0.4,
    "error": null,
    "status": "ok"
   },
@@ -3679,8 +3596,8 @@
    "id": "buoy_46253",
    "label": "Buoy 46253 San Pedro South",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46253",
-   "time_utc": "2027-01-01T21:26Z",
-   "age_h": 0.7,
+   "time_utc": "2027-01-01T23:26Z",
+   "age_h": 0.9,
    "error": null,
    "status": "ok"
   },
@@ -3688,8 +3605,8 @@
    "id": "buoy_46086",
    "label": "Buoy 46086 San Clemente Basin",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46086",
-   "time_utc": "2027-01-01T21:20Z",
-   "age_h": 0.8,
+   "time_utc": "2027-01-01T23:50Z",
+   "age_h": 0.5,
    "error": null,
    "status": "ok"
   },
@@ -3697,8 +3614,8 @@
    "id": "buoy_46047",
    "label": "Buoy 46047 Tanner Bank",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46047",
-   "time_utc": "2027-01-01T21:40Z",
-   "age_h": 0.4,
+   "time_utc": "2027-01-01T23:40Z",
+   "age_h": 0.6,
    "error": null,
    "status": "ok"
   },
@@ -3706,8 +3623,8 @@
    "id": "coops_9410230",
    "label": "NOAA CO-OPS Scripps Pier, La Jolla",
    "url": "https://tidesandcurrents.noaa.gov/stationhome.html?id=9410230",
-   "time_utc": "2027-01-01T21:54Z",
-   "age_h": 0.2,
+   "time_utc": "2027-01-02T00:12Z",
+   "age_h": 0.1,
    "error": null,
    "status": "ok"
   },
@@ -3715,7 +3632,7 @@
    "id": "coops_9410170",
    "label": "NOAA CO-OPS San Diego Bay (Broadway Pier)",
    "url": "https://tidesandcurrents.noaa.gov/stationhome.html?id=9410170",
-   "time_utc": "2027-01-01T21:54Z",
+   "time_utc": "2027-01-02T00:06Z",
    "age_h": 0.2,
    "error": null,
    "status": "ok"
@@ -3723,18 +3640,18 @@
   {
    "id": "rain",
    "label": "Rain gauge, San Diego airport (KSAN) (IEM daily climate)",
-   "url": "https://mesonet.agron.iastate.edu/sites/site.php?station=SAN&network=CA_ASOS",
-   "time_utc": "2027-01-01T22:05Z",
-   "age_h": 0.0,
-   "error": null,
-   "status": "ok"
+   "url": "https://mesonet.agron.iastate.edu/api/1/daily.json?station=SAN&network=CA_ASOS",
+   "time_utc": null,
+   "age_h": null,
+   "error": "RuntimeError: HTTP no response",
+   "status": "missing"
   },
   {
    "id": "enso",
    "label": "NOAA CPC ENSO diagnostic discussion",
    "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml",
    "time_utc": "2026-12-10T00:00Z",
-   "age_h": 550.1,
+   "age_h": 552.3,
    "error": null,
    "status": "ok"
   },
@@ -3742,8 +3659,8 @@
    "id": "manifest",
    "label": "ShoudiDive layer manifest",
    "url": "/data/manifest.json",
-   "time_utc": "2027-01-01T22:02Z",
-   "age_h": 0.0,
+   "time_utc": "2027-01-01T21:41Z",
+   "age_h": 2.6,
    "error": null,
    "status": "ok"
   },
@@ -3751,8 +3668,8 @@
    "id": "tides",
    "label": "NOAA CO-OPS tide predictions (ShoudiDive tides.json)",
    "url": "/data/tides.json",
-   "time_utc": "2027-01-01T22:03Z",
-   "age_h": 0.0,
+   "time_utc": "2027-01-01T21:43Z",
+   "age_h": 2.6,
    "error": null,
    "status": "ok"
   },
@@ -3761,7 +3678,7 @@
    "label": "ShoudiDive water-column heuristic",
    "url": "/data/viz_column_spots.json",
    "time_utc": "2027-01-01T21:45Z",
-   "age_h": 0.3,
+   "age_h": 2.5,
    "error": null,
    "status": "ok"
   },
@@ -3770,7 +3687,7 @@
    "label": "Dive-shop condition posts (ShoudiDive ground-truth ingest)",
    "url": "/pipeline/validation/data/observations.jsonl",
    "time_utc": "2027-01-01T10:40Z",
-   "age_h": 11.4,
+   "age_h": 13.6,
    "error": null,
    "status": "ok"
   },
@@ -3779,7 +3696,7 @@
    "label": "CDIP MOP nearshore wave model, point D0482",
    "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/model/MOP_alongshore/D0482_forecast.nc.html",
    "time_utc": "2027-01-01T19:05Z",
-   "age_h": 3.0,
+   "age_h": 5.2,
    "error": null,
    "status": "ok"
   },
@@ -3788,7 +3705,7 @@
    "label": "CDIP MOP nearshore wave model, point D0500",
    "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/model/MOP_alongshore/D0500_forecast.nc.html",
    "time_utc": "2027-01-01T19:05Z",
-   "age_h": 3.0,
+   "age_h": 5.2,
    "error": null,
    "status": "ok"
   },
@@ -3797,7 +3714,7 @@
    "label": "CDIP MOP nearshore wave model, point D0324",
    "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/model/MOP_alongshore/D0324_forecast.nc.html",
    "time_utc": "2027-01-01T19:04Z",
-   "age_h": 3.0,
+   "age_h": 5.2,
    "error": null,
    "status": "ok"
   },
@@ -3806,7 +3723,7 @@
    "label": "CDIP MOP nearshore wave model, point OC283",
    "url": "https://thredds.cdip.ucsd.edu/thredds/dodsC/cdip/model/MOP_alongshore/OC283_forecast.nc.html",
    "time_utc": "2027-01-01T19:09Z",
-   "age_h": 2.9,
+   "age_h": 5.1,
    "error": null,
    "status": "ok"
   },
@@ -3815,7 +3732,7 @@
    "label": "Spray glider temperature profile (Scripps CUGN via IOOS Glider DAC)",
    "url": "https://gliders.ioos.us/erddap/tabledap/sp207-20261123T1915.html",
    "time_utc": "2026-12-31T23:29Z",
-   "age_h": 22.6,
+   "age_h": 24.8,
    "error": null,
    "status": "ok"
   },
@@ -3833,7 +3750,7 @@
    "label": "Buoy 46254 Scripps Nearshore (La Jolla), last 45 days",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46254",
    "time_utc": "2027-01-01T00:00Z",
-   "age_h": 22.1,
+   "age_h": 24.3,
    "error": null,
    "status": "ok"
   },
@@ -3842,7 +3759,7 @@
    "label": "Buoy 46232 Point Loma South, last 45 days",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46232",
    "time_utc": "2027-01-01T00:00Z",
-   "age_h": 22.1,
+   "age_h": 24.3,
    "error": null,
    "status": "ok"
   },
@@ -3851,7 +3768,7 @@
    "label": "Buoy 46086 San Clemente Basin, last 45 days",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46086",
    "time_utc": "2027-01-01T00:00Z",
-   "age_h": 22.1,
+   "age_h": 24.3,
    "error": null,
    "status": "ok"
   },
@@ -3860,7 +3777,7 @@
    "label": "Buoy 46047 Tanner Bank, last 45 days",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46047",
    "time_utc": "2027-01-01T00:00Z",
-   "age_h": 22.1,
+   "age_h": 24.3,
    "error": null,
    "status": "ok"
   },
@@ -3869,7 +3786,7 @@
    "label": "Buoy 46253 San Pedro South, last 45 days",
    "url": "https://www.ndbc.noaa.gov/station_page.php?station=46253",
    "time_utc": "2027-01-01T00:00Z",
-   "age_h": 22.1,
+   "age_h": 24.3,
    "error": null,
    "status": "ok"
   },
@@ -3878,7 +3795,7 @@
    "label": "Spray glider profiles, one a day for 10 days",
    "url": "https://gliders.ioos.us/erddap/",
    "time_utc": "2026-12-31T00:00Z",
-   "age_h": 46.1,
+   "age_h": 48.3,
    "error": null,
    "status": "ok"
   },
@@ -3887,7 +3804,7 @@
    "label": "NOAA CPC weekly Nino-3.4 anomaly (OISST, 1991-2020 base)",
    "url": "https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for",
    "time_utc": "2026-12-23T00:00Z",
-   "age_h": 238.1,
+   "age_h": 240.3,
    "error": null,
    "status": "ok"
   },
@@ -3904,7 +3821,7 @@
    "id": "field_reports",
    "label": "Field reports sent in from the water (approved)",
    "url": null,
-   "time_utc": "2027-01-01T22:05Z",
+   "time_utc": "2027-01-02T00:17Z",
    "age_h": 0.0,
    "error": null,
    "status": "ok"
@@ -3914,7 +3831,7 @@
    "label": "Dana Wharf fish counts",
    "url": "https://danawharf.com/fish-counts/",
    "time_utc": "2027-01-01T23:00Z",
-   "age_h": -0.9,
+   "age_h": 1.3,
    "error": null,
    "status": "ok"
   },
@@ -3923,7 +3840,7 @@
    "label": "Davey's Locker fish counts",
    "url": "https://daveyslocker.com/fish-count/",
    "time_utc": "2026-12-29T23:00Z",
-   "age_h": 71.1,
+   "age_h": 73.3,
    "error": null,
    "status": "ok"
   },
@@ -3932,7 +3849,7 @@
    "label": "Everingham Bros bait report (San Diego Bay, Mission Bay, Dana Point)",
    "url": "https://baitbarge.com/bait-report",
    "time_utc": "2027-01-01T16:45Z",
-   "age_h": 5.3,
+   "age_h": 7.5,
    "error": null,
    "status": "ok"
   },
@@ -3940,8 +3857,8 @@
    "id": "model_frames",
    "label": "ShoudiDive hourly wind frames (HRRR/GFS/ECMWF blend)",
    "url": "/",
-   "time_utc": "2027-01-01T21:55Z",
-   "age_h": 0.2,
+   "time_utc": "2027-01-01T23:20Z",
+   "age_h": 0.9,
    "error": null,
    "status": "ok"
   },
@@ -3949,8 +3866,8 @@
    "id": "model_frames_waves",
    "label": "ShoudiDive hourly wave frames (NOAA WaveWatch III)",
    "url": "/",
-   "time_utc": "2027-01-01T21:55Z",
-   "age_h": 0.2,
+   "time_utc": "2027-01-01T21:46Z",
+   "age_h": 2.5,
    "error": null,
    "status": "ok"
   }
@@ -4606,9 +4523,9 @@
   "counts_note": "No dock counts: the network that publishes SoCal landing counts now forbids automated collection and republishing without a license."
  },
  "bottom_line": [
-  "Shore diving today: outside our thresholds at La Jolla Cove, La Jolla Shores, Point Loma and Sunset Cliffs, and Laguna Beach. The San Diego County surf forecast is 7 to 9 feet with sets to 12 feet from 210°, with a high rip current risk.",
+  "Shore diving today: outside our thresholds at La Jolla Cove, La Jolla Shores, Point Loma and Sunset Cliffs, and Laguna Beach. The San Diego County surf forecast is 7 to 11 feet with local sets to 14 feet from 280°, with a high rip current risk.",
   "By boat today: outside our thresholds for San Diego inshore, the Coronados, the offshore banks, Catalina and the San Pedro Channel, and the outer islands.",
-  "Nearshore buoys read 68-69°F as of 1:26 PM; the latest satellite temperature map is from Dec 30."
+  "Nearshore buoys read 68-69°F as of 3:56 PM; the latest satellite temperature map is from Dec 30."
  ],
  "views": {
   "fishing": [
@@ -4617,12 +4534,12 @@
    "Season and water both match today for bluefin tuna. That says the water is right, not that fish are there."
   ],
   "diving": [
-   "Shore diving today: outside our thresholds at La Jolla Cove, La Jolla Shores, Point Loma and Sunset Cliffs, and Laguna Beach. The San Diego County surf forecast is 7 to 9 feet with sets to 12 feet from 210°, with a high rip current risk.",
+   "Shore diving today: outside our thresholds at La Jolla Cove, La Jolla Shores, Point Loma and Sunset Cliffs, and Laguna Beach. The San Diego County surf forecast is 7 to 11 feet with local sets to 14 feet from 280°, with a high rip current risk.",
    "No shore entry is within or marginal on our thresholds today.",
    "Suit: 3-5 mm for most divers, sized for 69°F at 60 ft in the nearest glider profile. Kelp-bed bottoms can run colder when internal tides push cold water in. A glider 62 nm from San Diego measured 69°F at the surface and 69°F at 100 ft, with the sharpest drop near 312 ft (3:29 PM Dec 31)."
   ],
   "spearfishing": [
-   "Entries today: outside our thresholds at La Jolla Cove, La Jolla Shores, Point Loma and Sunset Cliffs, and Laguna Beach. The San Diego County surf forecast is 7 to 9 feet with sets to 12 feet from 210°, with a high rip current risk.",
+   "Entries today: outside our thresholds at La Jolla Cove, La Jolla Shores, Point Loma and Sunset Cliffs, and Laguna Beach. The San Diego County surf forecast is 7 to 11 feet with local sets to 14 feet from 280°, with a high rip current risk.",
    "No dive-shop visibility report in the last three days, so hunting visibility is unknown.",
    "A glider 62 nm from San Diego measured 69°F at the surface and 69°F at 100 ft, with the sharpest drop near 312 ft (3:29 PM Dec 31). White seabass: Surface water is 68°F, above the 55-61°F the tagged fish used; offshore, the nearest glider puts the thermocline about 312 ft down, and the cooler water they favored sits below it. Open now: spiny lobster (by hand only)."
   ]
@@ -7062,17 +6979,17 @@
     {
      "date": "2027-01-03",
      "label": "Sun",
-     "wind_max_kt": 10,
+     "wind_max_kt": 11,
      "wind_dir": "WNW",
      "hs_max_ft": 3.4,
      "tp_s": 9
     }
    ],
    "vis_pred": {
-    "ft": 46,
-    "lo_ft": 24,
-    "hi_ft": 80,
-    "raw_p50": 75.6355449131557,
+    "ft": 21,
+    "lo_ft": 11,
+    "hi_ft": 36,
+    "raw_p50": 34.015747615269255,
     "adjusted": true
    }
   },
@@ -7283,7 +7200,7 @@
      "label": "Sat",
      "wind_max_kt": 29,
      "wind_dir": "WNW",
-     "hs_max_ft": 6.0,
+     "hs_max_ft": 6.2,
      "tp_s": 8
     },
     {
@@ -7296,10 +7213,10 @@
     }
    ],
    "vis_pred": {
-    "ft": 45,
-    "lo_ft": 24,
-    "hi_ft": 79,
-    "raw_p50": 74.68066660563152,
+    "ft": 25,
+    "lo_ft": 13,
+    "hi_ft": 44,
+    "raw_p50": 41.67979007297092,
     "adjusted": true
    }
   },
@@ -7516,17 +7433,17 @@
     {
      "date": "2027-01-03",
      "label": "Sun",
-     "wind_max_kt": 8,
-     "wind_dir": "NW",
+     "wind_max_kt": 5,
+     "wind_dir": "E",
      "hs_max_ft": 2.0,
      "tp_s": 8
     }
    ],
    "vis_pred": {
-    "ft": 44,
-    "lo_ft": 23,
-    "hi_ft": 77,
-    "raw_p50": 72.50393676757812,
+    "ft": 23,
+    "lo_ft": 12,
+    "hi_ft": 41,
+    "raw_p50": 38.36220474243164,
     "adjusted": true
    }
   },
@@ -7762,10 +7679,10 @@
     "Bluefin tuna"
    ],
    "vis_pred": {
-    "ft": 46,
-    "lo_ft": 24,
-    "hi_ft": 81,
-    "raw_p50": 75.80052439371745,
+    "ft": 21,
+    "lo_ft": 11,
+    "hi_ft": 36,
+    "raw_p50": 33.805773417154946,
     "adjusted": true
    }
   },
@@ -7988,17 +7905,17 @@
     {
      "date": "2027-01-03",
      "label": "Sun",
-     "wind_max_kt": 12,
-     "wind_dir": "WSW",
-     "hs_max_ft": 4.2,
+     "wind_max_kt": 14,
+     "wind_dir": "W",
+     "hs_max_ft": 4.3,
      "tp_s": 6
     }
    ],
    "vis_pred": {
-    "ft": 25,
-    "lo_ft": 13,
-    "hi_ft": 43,
-    "raw_p50": 40.84645628929138,
+    "ft": 28,
+    "lo_ft": 15,
+    "hi_ft": 50,
+    "raw_p50": 46.692912578582764,
     "adjusted": true
    }
   },
@@ -8226,15 +8143,15 @@
      "label": "Sun",
      "wind_max_kt": 15,
      "wind_dir": "W",
-     "hs_max_ft": 5.7,
+     "hs_max_ft": 5.9,
      "tp_s": 13
     }
    ],
    "vis_pred": {
-    "ft": 25,
-    "lo_ft": 13,
-    "hi_ft": 44,
-    "raw_p50": 41.20506618333899,
+    "ft": 31,
+    "lo_ft": 16,
+    "hi_ft": 54,
+    "raw_p50": 50.393699645996094,
     "adjusted": true
    }
   },
@@ -8680,8 +8597,8 @@
     {
      "date": "2027-01-03",
      "label": "Sun",
-     "wind_max_kt": 14,
-     "wind_dir": "W",
+     "wind_max_kt": 13,
+     "wind_dir": "WNW",
      "hs_max_ft": 4.3,
      "tp_s": 8
     }
@@ -9375,7 +9292,7 @@
     {
      "date": "2027-01-03",
      "label": "Sun",
-     "wind_max_kt": 12,
+     "wind_max_kt": 13,
      "wind_dir": "WNW",
      "hs_max_ft": 7.6,
      "tp_s": 13
@@ -9948,7 +9865,7 @@
      },
      {
       "date": "2027-01-01",
-      "temp_f": 68.6,
+      "temp_f": 68.5,
       "wave_ft": 5.2,
       "wave_max_ft": 6.6,
       "period_s": 13
@@ -10270,7 +10187,7 @@
      {
       "date": "2027-01-01",
       "temp_f": 68.8,
-      "wave_ft": 11.5,
+      "wave_ft": 11.6,
       "wave_max_ft": 13.8,
       "period_s": 14
      }
@@ -10583,11 +10500,11 @@
      {
       "date": "2027-01-01",
       "temp_f": 67.4,
-      "wave_ft": 11.8,
+      "wave_ft": 11.9,
       "wave_max_ft": 14.4,
       "period_s": 15,
       "wind_max_kt": 29,
-      "wind_mean_kt": 20
+      "wind_mean_kt": 19
      }
     ]
    },
@@ -10993,12 +10910,12 @@
      },
      {
       "date": "2027-01-01",
-      "temp_f": 65.4,
+      "temp_f": 65.5,
       "wave_ft": 14.9,
       "wave_max_ft": 17.4,
       "period_s": 16,
       "wind_max_kt": 29,
-      "wind_mean_kt": 19
+      "wind_mean_kt": 18
      }
     ]
    },
@@ -11325,16 +11242,6 @@
    }
   ],
   "glider": [
-   {
-    "date": "2026-12-22",
-    "glider": "calanus",
-    "km": 33,
-    "thermocline_ft": 315,
-    "mixed_layer_ft": 344,
-    "surface_f": 69.7,
-    "t60_f": 69.7,
-    "t100_f": 69.8
-   },
    {
     "date": "2026-12-26",
     "glider": "calanus",
@@ -12129,39 +12036,39 @@
   "field_reports_used": 0,
   "sites": {
    "la-jolla-cove": {
-    "ft": 46,
-    "lo_ft": 24,
-    "hi_ft": 80,
-    "raw_p50": 75.6,
+    "ft": 15,
+    "lo_ft": 8,
+    "hi_ft": 26,
+    "raw_p50": 24.9,
     "adjusted": true,
     "area": "la-jolla"
    },
    "la-jolla-shores": {
-    "ft": 46,
-    "lo_ft": 24,
-    "hi_ft": 80,
-    "raw_p50": 75.6,
+    "ft": 15,
+    "lo_ft": 8,
+    "hi_ft": 26,
+    "raw_p50": 24.9,
     "adjusted": true,
     "area": "la-jolla"
    },
    "point-loma-shore": {
-    "ft": 45,
-    "lo_ft": 24,
-    "hi_ft": 79,
-    "raw_p50": 74.6,
+    "ft": 15,
+    "lo_ft": 8,
+    "hi_ft": 26,
+    "raw_p50": 24.3,
     "adjusted": true,
     "area": "la-jolla"
    },
    "laguna": {
-    "ft": 45,
-    "lo_ft": 24,
-    "hi_ft": 79,
-    "raw_p50": 74.3,
+    "ft": 18,
+    "lo_ft": 9,
+    "hi_ft": 31,
+    "raw_p50": 29.0,
     "adjusted": true,
     "area": "laguna"
    }
   },
-  "valid_at": "2027-01-01T22:04:28Z",
+  "valid_at": "2027-01-01T21:45:28Z",
   "url": "/data/viz_p50_ft.png",
   "range_ft": [
    0.0,
@@ -12172,96 +12079,27 @@
   "synopsis": [
    {
     "office": "San Diego (NWS)",
-    "text": "At 1 AM, a 1008 mb low was over western Nevada and a 1003 mb low was about 490 miles west of Point Conception, with a cold front extending to the southwest across Los Angeles County. A 1017 mb high was off the coast of southern Baja California and a 1023 mb high was over northern New Mexico. The cold front will move to the the southeast across Southern California later this morning through this evening. Combined seas near 10 ft in the outer waters with steep waves are expected through Saturday afternoon. Winds will continue to strengthen, gusting 35-45 kts today and Saturday along with combined seas of 12-15 ft and steep waves this evening through late Saturday night. Additionally, there is the threat of thunderstorms and waterspouts through Saturday. The greatest chance for thunderstorms will be later this morning through tonight. Please continue to monitor the forecast in the coming days for the latest information."
+    "text": "At 3 PM, a 997 mb low was over Point Conception and a 1027 mb low was over southern Colorado. Combined seas near 10 ft in the outer waters with steep waves are expected through Saturday afternoon. Winds are expected to gust 35-45 kts into Saturday along with combined seas of 12-15 ft and steep waves this evening through late Saturday night. Winds and seas will gradually diminish Saturday into Sunday."
    },
    {
     "office": "Los Angeles / Channel Islands (NWS)",
-    "text": "At 15Z or 7 AM PST, a 997 mb low was near Point Conception with a cold front extending to the south. A strong atmospheric river storm will continue to impact the coastal waters through early Saturday. There is a chance of thunderstorms, including a risk of waterspouts, large and hazardous seas, and widespread Gale Force winds during this time."
+    "text": "At 21Z or 1 PM PST, a 997 mb low was near Point Conception with a cold front extending to the south. A strong atmospheric river storm will continue to impact the coastal waters through early Saturday. There is a chance of thunderstorms, including a risk of waterspouts, large and hazardous seas, and widespread Gale Force winds during this time."
    }
   ],
   "headlines": [
    {
-    "event": "Special Marine Warning",
-    "area": "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands; Outer waters from Santa Cruz Island to San Clemente Island to 60 NM offshore including San Nicolas and Santa Barbara Islands",
-    "zones": [
-     "PZZ655",
-     "PZZ676"
-    ],
-    "from": "12:44 PM Jan 1",
-    "until": "2:45 PM Jan 1",
-    "headline": "Special Marine Warning issued January 1 at 12:44PM PST until January 1 at 2:45PM PST by NWS Los Angeles/Oxnard CA",
-    "description": "SMWLOX\n\nThe National Weather Service in Los Angeles/Oxnard has issued a\n\n* Special Marine Warning for...\nInner waters from Point Mugu to San Mateo Pt. CA including Santa\nCatalina and Anacapa Islands...\nOuter waters from Santa Cruz Island to San Clemente Island to 60 NM\noffshore including San Nicolas and Santa Barbara Islands...\n\n* Until 245 PM PST.\n\n* At 1244 PM PST, Strong storms capable of producing thunder and\nwaterspouts was located 7 NM northeast of Avalon, moving north at\n25 knots.\n\nHAZARD...Wind gusts to 40 knots. Waterspouts possible.\n\nSOURCE...Radar indicated.\n\nIMPACT...Waterspouts can easily overturn boats and create locally\nhazardous seas. Small craft could be damaged in briefly\nhigher winds and suddenly higher waves.\n\n* Locations impacted include...\nAvalon, Catalina Island, Two Harbors, Los Angeles Harbor, Port of\nLos Angeles, Rancho Palos Verdes, Newport Harbor, North San\nCl",
-    "instruction": "Move to safe harbor until hazardous weather passes.\n\nMove to safe harbor immediately as gusty winds and high waves are\nexpected.",
-    "where": "LA inner waters and Catalina and outer waters to San Clemente Island"
-   },
-   {
-    "event": "Severe Thunderstorm Watch",
+    "event": "Gale Warning",
     "area": "Coastal Waters from San Mateo Point to the Mexican Border and out to 10 nm; Waters from San Mateo point to the Mexican Border Extending 10 to 60 nm out including San Clemente Island",
     "zones": [
      "PZZ740",
      "PZZ745"
     ],
-    "from": "9:12 AM Jan 1",
-    "until": "3:00 PM Jan 1",
-    "headline": "Severe Thunderstorm Watch issued January 1 at 9:12AM PST until January 1 at 3:00PM PST by NWS San Diego CA",
-    "description": "THE NATIONAL WEATHER SERVICE HAS ISSUED SEVERE THUNDERSTORM WATCH\nIN EFFECT UNTIL 3 PM PST THIS AFTERNOON FOR THE FOLLOWING AREAS:\n\nTHIS WATCH INCLUDES THE FOLLOWING ADJACENT COASTAL WATERS:\n\nCOASTAL WATERS FROM SAN MATEO POINT TO THE MEXICAN BORDER AND OUT\nTO 10 NM\nWATERS FROM SAN MATEO POINT TO THE MEXICAN BORDER EXTENDING 10 TO\n60 NM OUT INCLUDING SAN CLEMENTE ISLAND",
-    "instruction": null,
-    "where": "San Diego coastal waters and San Diego offshore waters"
-   },
-   {
-    "event": "Gale Warning",
-    "area": "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands",
-    "zones": [
-     "PZZ655"
-    ],
-    "from": "8:27 AM Jan 1",
-    "until": "9:00 PM Jan 2",
-    "headline": "Gale Warning issued January 1 at 8:27AM PST until January 2 at 9:00PM PST by NWS Los Angeles/Oxnard CA",
-    "description": "* WHAT...West winds 25 to 35 kt with gusts up to 40 kt and\ncombined seas 8 to 13 ft when conditions are worst.\n\n* WHERE...Inner waters from Point Mugu to San Mateo Pt. CA\nincluding Santa Catalina and Anacapa Islands.\n\n* WHEN...Until 9 PM PST Saturday.\n\n* IMPACTS...Strong winds will create dangerous sea conditions\nwhich could capsize or damage small and large vessels.\n\n* ADDITIONAL DETAILS...See the Coastal Waters Forecast (CWFLOX)\nfor more.",
+    "from": "2:38 PM Jan 1",
+    "until": "1:00 AM Jan 3",
+    "headline": "Gale Warning issued January 1 at 2:38PM PST until January 3 at 1:00AM PST by NWS San Diego CA",
+    "description": "* WHAT...Southwest winds 25 to 35 kt with gusts up to 45 kt\nbecoming northwest on Saturday, and combined seas 12 to 16 ft\nexpected.\n\n* WHERE...Coastal Waters from San Mateo Point to the Mexican\nBorder and out to 10 nm and Waters from San Mateo Point to the\nMexican Border Extending 10 to 60 nm out including San\nClemente Island.\n\n* WHEN...Until 1 AM PST Sunday.\n\n* IMPACTS...Strong winds will cause hazardous seas which could\ncapsize or damage vessels and reduce visibility.\n\n* ADDITIONAL DETAILS...There is a 20% chance of storm-force\nwinds for Friday into Saturday morning. Winds weaken on Sunday\nbut conditions hazardous to small craft could persist through\nSunday morning.",
     "instruction": "Mariners should alter plans to avoid these hazardous conditions.\nRemain in port, seek safe harbor, alter course, and/or secure the\nvessel for severe conditions.",
-    "where": "LA inner waters and Catalina"
-   },
-   {
-    "event": "Gale Warning",
-    "area": "Outer waters from Santa Cruz Island to San Clemente Island to 60 NM offshore including San Nicolas and Santa Barbara Islands",
-    "zones": [
-     "PZZ676"
-    ],
-    "from": "8:27 AM Jan 1",
-    "until": "9:00 PM Jan 2",
-    "headline": "Gale Warning issued January 1 at 8:27AM PST until January 2 at 9:00PM PST by NWS Los Angeles/Oxnard CA",
-    "description": "* WHAT...West winds 25 to 35 kt with gusts up to 45 kt and\ncombined seas 11 to 16 ft when conditions are worst.\n\n* WHERE...Outer waters from Santa Cruz Island to San Clemente\nIsland to 60 NM offshore including San Nicolas and Santa\nBarbara Islands.\n\n* WHEN...Until 9 PM PST Saturday.\n\n* IMPACTS...Strong winds will create dangerous sea conditions\nwhich could capsize or damage small and large vessels.\n\n* ADDITIONAL DETAILS...See the Coastal Waters Forecast (CWFLOX)\nfor more.",
-    "instruction": "Mariners should alter plans to avoid these hazardous conditions.\nRemain in port, seek safe harbor, alter course, and/or secure the\nvessel for severe conditions.",
-    "where": "outer waters to San Clemente Island"
-   },
-   {
-    "event": "Marine Weather Statement",
-    "area": "Coastal Waters from San Mateo Point to the Mexican Border and out to 10 nm; Waters from San Mateo point to the Mexican Border Extending 10 to 60 nm out including San Clemente Island",
-    "zones": [
-     "PZZ740",
-     "PZZ745"
-    ],
-    "from": "3:06 AM Jan 1",
-    "until": "2:15 PM Jan 1",
-    "headline": "Marine Weather Statement issued January 1 at 3:06AM PST by NWS San Diego CA",
-    "description": "The threat of thunderstorms will gradually increase over the\ncoastal waters through this morning, and will be most likely this\nafternoon.\n\nAny thunderstorms that develop will be capable of producing erratic\nwinds gusting over 40 knots, locally rough seas, dangerous cloud\nto surface lightning, small hail and waterspouts.",
-    "instruction": null,
     "where": "San Diego coastal waters and San Diego offshore waters"
-   },
-   {
-    "event": "Wind Advisory",
-    "area": "San Diego County Coastal Areas; Orange County Coastal; Orange County Inland",
-    "zones": [
-     "CAZ043",
-     "CAZ552",
-     "CAZ554"
-    ],
-    "from": "4:00 AM Jan 1",
-    "until": "8:00 PM Jan 1",
-    "headline": "Wind Advisory issued January 1 at 2:23AM PST until January 1 at 8:00PM PST by NWS San Diego CA",
-    "description": "* WHAT...South winds 15 to 25 mph with gusts up to 45 mph expected.\n\n* WHERE...Orange County Coastal Areas, Orange County Inland Areas,\nand San Diego County Coastal Areas.\n\n* WHEN...Until 8 PM PST this evening.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\nlimbs could be blown down and a few power outages may result.\n\n* ADDITIONAL DETAILS...Isolated gusts of 50-60 mph or more are\npossible in thunderstorms.",
-    "instruction": "Winds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.\n\nSecure outdoor objects.",
-    "where": "San Diego County beaches and Orange County beaches"
    },
    {
     "event": "High Surf Advisory",
@@ -12270,10 +12108,10 @@
      "CAZ043",
      "CAZ552"
     ],
-    "from": "1:07 AM Jan 1",
+    "from": "2:35 PM Jan 1",
     "until": "4:00 PM Jan 2",
-    "headline": "High Surf Advisory issued January 1 at 1:07AM PST until January 2 at 4:00PM PST by NWS San Diego CA",
-    "description": "* WHAT...For the High Surf Advisory, large breaking waves of 5-\n8 ft, with sets of 10 to 12 ft. Highest surf in Orange County\non Friday and San Diego County on Saturday. For the Coastal\nFlood Advisory, minor coastal flooding expected with morning\nhigh tides.\n\n* WHERE...San Diego County Coastal Areas and Orange County\nCoastal Areas.\n\n* WHEN...For the Coastal Flood Advisory, until 10 AM PST\nSaturday. For the High Surf Advisory, until 4 PM PST Saturday.\n\n* IMPACTS...Flooding of lots, parks, and roads with only\nisolated road closures expected. Dangerous swimming and\nsurfing conditions and localized beach erosion.\n\n* ADDITIONAL DETAILS...Large swells of 10 to 14 feet from the\nsouthwest and northwest will arrive Friday into Saturday, with\nthe potential to produce surf 10 to 12 ft and very strong rip\ncurrents. The combination of surf and astronomical high tides\ncould produce coastal flooding th",
+    "headline": "High Surf Advisory issued January 1 at 2:35PM PST until January 2 at 4:00PM PST by NWS San Diego CA",
+    "description": "* WHAT...For the High Surf Advisory, large breaking waves of 5- 8\nft, with sets of 10 to 12 ft. Highest surf in Orange County today\nand San Diego County on Saturday. For the Coastal Flood\nAdvisory, minor coastal flooding expected with morning high\ntides.\n\n* WHERE...San Diego County Coastal Areas and Orange County\nCoastal Areas.\n\n* WHEN...For the Coastal Flood Advisory, until 10 AM PST\nSaturday. For the High Surf Advisory, until 4 PM PST Saturday.\n\n* IMPACTS...Flooding of lots, parks, and roads with only\nisolated road closures expected. Dangerous swimming and\nsurfing conditions and localized beach erosion.\n\n* ADDITIONAL DETAILS...Large swells of 10 to 14 feet from the\nsouthwest and northwest will arrive Friday into Saturday, with\nthe potential to produce surf 10 to 12 ft and very strong rip\ncurrents. The combination of surf and astronomical high tides\ncould produce coastal flooding this m",
     "instruction": "If travel is required, allow extra time as some roads may be\nclosed. Do not drive around barricades or through water of\nunknown depth. Take the necessary actions to protect flood-prone\nproperty.\n\nInexperienced swimmers should remain out of the water due to\ndangerous surf conditions.",
     "where": "San Diego County beaches and Orange County beaches"
    },
@@ -12284,12 +12122,90 @@
      "CAZ043",
      "CAZ552"
     ],
-    "from": "1:07 AM Jan 1",
+    "from": "2:35 PM Jan 1",
     "until": "10:00 AM Jan 2",
-    "headline": "Coastal Flood Advisory issued January 1 at 1:07AM PST until January 2 at 10:00AM PST by NWS San Diego CA",
-    "description": "* WHAT...For the High Surf Advisory, large breaking waves of 5-\n8 ft, with sets of 10 to 12 ft. Highest surf in Orange County\non Friday and San Diego County on Saturday. For the Coastal\nFlood Advisory, minor coastal flooding expected with morning\nhigh tides.\n\n* WHERE...San Diego County Coastal Areas and Orange County\nCoastal Areas.\n\n* WHEN...For the Coastal Flood Advisory, until 10 AM PST\nSaturday. For the High Surf Advisory, until 4 PM PST Saturday.\n\n* IMPACTS...Flooding of lots, parks, and roads with only\nisolated road closures expected. Dangerous swimming and\nsurfing conditions and localized beach erosion.\n\n* ADDITIONAL DETAILS...Large swells of 10 to 14 feet from the\nsouthwest and northwest will arrive Friday into Saturday, with\nthe potential to produce surf 10 to 12 ft and very strong rip\ncurrents. The combination of surf and astronomical high tides\ncould produce coastal flooding th",
+    "headline": "Coastal Flood Advisory issued January 1 at 2:35PM PST until January 2 at 10:00AM PST by NWS San Diego CA",
+    "description": "* WHAT...For the High Surf Advisory, large breaking waves of 5- 8\nft, with sets of 10 to 12 ft. Highest surf in Orange County today\nand San Diego County on Saturday. For the Coastal Flood\nAdvisory, minor coastal flooding expected with morning high\ntides.\n\n* WHERE...San Diego County Coastal Areas and Orange County\nCoastal Areas.\n\n* WHEN...For the Coastal Flood Advisory, until 10 AM PST\nSaturday. For the High Surf Advisory, until 4 PM PST Saturday.\n\n* IMPACTS...Flooding of lots, parks, and roads with only\nisolated road closures expected. Dangerous swimming and\nsurfing conditions and localized beach erosion.\n\n* ADDITIONAL DETAILS...Large swells of 10 to 14 feet from the\nsouthwest and northwest will arrive Friday into Saturday, with\nthe potential to produce surf 10 to 12 ft and very strong rip\ncurrents. The combination of surf and astronomical high tides\ncould produce coastal flooding this m",
     "instruction": "If travel is required, allow extra time as some roads may be\nclosed. Do not drive around barricades or through water of\nunknown depth. Take the necessary actions to protect flood-prone\nproperty.\n\nInexperienced swimmers should remain out of the water due to\ndangerous surf conditions.",
     "where": "San Diego County beaches and Orange County beaches"
+   },
+   {
+    "event": "Flood Watch",
+    "area": "San Bernardino and Riverside County Valleys-The Inland Empire; San Bernardino County Mountains; Santa Ana Mountains and Foothills; Orange County Coastal; Orange County Inland",
+    "zones": [
+     "CAZ048",
+     "CAZ055",
+     "CAZ057",
+     "CAZ552",
+     "CAZ554"
+    ],
+    "from": "2:33 PM Jan 1",
+    "until": "8:00 AM Jan 2",
+    "headline": "Flood Watch issued January 1 at 2:33PM PST until January 2 at 8:00AM PST by NWS San Diego CA",
+    "description": "* WHAT...Flash flooding caused by excessive rainfall continues to be\npossible.\n\n* WHERE...A portion of Southwest California, including the following\nareas, Orange County Coastal Areas, Orange County Inland Areas, San\nBernardino County Mountains, San Bernardino and Riverside County\nValleys-The Inland Empire and Santa Ana Mountains and Foothills.\n\n* WHEN...Through Saturday morning.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nCreeks and streams may rise out of their banks. Extensive street\nflooding and flooding of creeks and rivers are possible. Area\ncreeks and streams are running high and could flood with more heavy\nrain.\n\n* ADDITIONAL DETAILS...\n- An Atmospheric River will bring widespread moderate rain to the\nregion into tonight, tapering off Saturday morning. Rainfall\nrates 0f 0.5 to 0.75 inches per hour",
+    "instruction": "You should monitor later forecasts and be prepared to take action\nshould Flash Flood Warnings be issued.",
+    "where": "Orange County beaches"
+   },
+   {
+    "event": "Flood Watch",
+    "area": "San Diego County Coastal Areas; San Diego County Inland Valleys; Riverside County Mountains; San Diego County Mountains; Apple and Lucerne Valleys; Coachella Valley; San Diego County Deserts; San Gorgonio Pass Near Banning",
+    "zones": [
+     "CAZ043",
+     "CAZ050",
+     "CAZ056",
+     "CAZ058",
+     "CAZ060",
+     "CAZ061",
+     "CAZ062",
+     "CAZ065"
+    ],
+    "from": "2:33 PM Jan 1",
+    "until": "8:00 AM Jan 2",
+    "headline": "Flood Watch issued January 1 at 2:33PM PST until January 2 at 8:00AM PST by NWS San Diego CA",
+    "description": "* WHAT...Flash flooding caused by excessive rainfall continues to be\npossible.\n\n* WHERE...A portion of Southwest California, including the following\nareas, Apple and Lucerne Valleys, Coachella Valley, Riverside\nCounty Mountains, San Diego County Coastal Areas, San Diego County\nDeserts, San Diego County Mountains, San Diego County Valleys and\nSan Gorgonio Pass near Banning.\n\n* WHEN...Through Saturday morning.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nExtensive street flooding and flooding of creeks and rivers are\npossible. Area creeks and streams are running high and could flood\nwith more heavy rain.\n\n* ADDITIONAL DETAILS...\n- An Atmospheric River will bring widespread moderate rain to the\nregion into tonight, tapering off Saturday morning. Rainfall\nrates 0f 0.5 to 0.75 inches per hour are possible for t",
+    "instruction": "You should monitor later forecasts and be prepared to take action\nshould Flash Flood Warnings be issued.",
+    "where": "San Diego County beaches"
+   },
+   {
+    "event": "Wind Advisory",
+    "area": "San Diego County Coastal Areas; Orange County Coastal; Orange County Inland",
+    "zones": [
+     "CAZ043",
+     "CAZ552",
+     "CAZ554"
+    ],
+    "from": "2:25 PM Jan 1",
+    "until": "8:00 PM Jan 1",
+    "headline": "Wind Advisory issued January 1 at 2:25PM PST until January 1 at 8:00PM PST by NWS San Diego CA",
+    "description": "* WHAT...South winds 20 to 30 mph with gusts up to 50 mph expected.\nIsolated gusts to 60 mph.\n\n* WHERE...Orange County Coastal Areas, Orange County Inland Areas,\nand San Diego County Coastal Areas.\n\n* WHEN...Until 8 PM PST this evening.\n\n* IMPACTS...Gusty winds will blow around unsecured objects. Tree\nlimbs could be blown down and a few power outages may result.",
+    "instruction": "Winds this strong can make driving difficult, especially for high\nprofile vehicles. Use extra caution.\n\nSecure outdoor objects.",
+    "where": "San Diego County beaches and Orange County beaches"
+   },
+   {
+    "event": "Gale Warning",
+    "area": "Outer waters from Santa Cruz Island to San Clemente Island to 60 NM offshore including San Nicolas and Santa Barbara Islands",
+    "zones": [
+     "PZZ676"
+    ],
+    "from": "2:06 PM Jan 1",
+    "until": "3:00 PM Jan 2",
+    "headline": "Gale Warning issued January 1 at 2:06PM PST until January 2 at 3:00PM PST by NWS Los Angeles/Oxnard CA",
+    "description": "* WHAT...Northwest winds 20 to 30 kt with gusts up to 35 kt and\ncombined seas 10 to 15 ft when conditions are worst.\n\n* WHERE...Outer waters from Santa Cruz Island to San Clemente\nIsland to 60 NM offshore including San Nicolas and Santa\nBarbara Islands.\n\n* WHEN...Until 3 PM PST Saturday.\n\n* IMPACTS...Strong winds will create dangerous sea conditions\nwhich could capsize or damage small and large vessels.\n\n* ADDITIONAL DETAILS...See the Coastal Waters Forecast (CWFLOX)\nfor more.",
+    "instruction": "Mariners should alter plans to avoid these hazardous conditions.\nRemain in port, seek safe harbor, alter course, and/or secure the\nvessel for severe conditions.",
+    "where": "outer waters to San Clemente Island"
+   },
+   {
+    "event": "Gale Warning",
+    "area": "Inner waters from Point Mugu to San Mateo Pt. CA including Santa Catalina and Anacapa Islands",
+    "zones": [
+     "PZZ655"
+    ],
+    "from": "2:06 PM Jan 1",
+    "until": "3:00 PM Jan 2",
+    "headline": "Gale Warning issued January 1 at 2:06PM PST until January 2 at 3:00PM PST by NWS Los Angeles/Oxnard CA",
+    "description": "* WHAT...West winds 20 to 30 kt with gusts up to 35 kt and\ncombined seas 6 to 11 ft when conditions are worst.\n\n* WHERE...Inner waters from Point Mugu to San Mateo Pt. CA\nincluding Santa Catalina and Anacapa Islands.\n\n* WHEN...Until 3 PM PST Saturday.\n\n* IMPACTS...Strong winds will create dangerous sea conditions\nwhich could capsize or damage small and large vessels.\n\n* ADDITIONAL DETAILS...See the Coastal Waters Forecast (CWFLOX)\nfor more.",
+    "instruction": "Mariners should alter plans to avoid these hazardous conditions.\nRemain in port, seek safe harbor, alter course, and/or secure the\nvessel for severe conditions.",
+    "where": "LA inner waters and Catalina"
    },
    {
     "event": "Marine Weather Statement",
@@ -12308,56 +12224,6 @@
     "description": "Thunderstorms will be possible across all of the coastal waters\nthrough late this evening. There is a 30-50% chance of\nthunderstorms during this time.\n\nAny thunderstorms that develop will be capable of producing gusty\nand erratic winds, locally rough seas, dangerous cloud-to-surface\nlightning as well as the possibility of waterspouts.",
     "instruction": null,
     "where": "East Santa Barbara Channel, LA inner waters and Catalina, western Santa Barbara Channel, and outer waters to San Clemente Island"
-   },
-   {
-    "event": "Flood Watch",
-    "area": "San Diego County Coastal Areas; San Diego County Inland Valleys; Riverside County Mountains; San Diego County Mountains; Coachella Valley; San Diego County Deserts; San Gorgonio Pass Near Banning",
-    "zones": [
-     "CAZ043",
-     "CAZ050",
-     "CAZ056",
-     "CAZ058",
-     "CAZ061",
-     "CAZ062",
-     "CAZ065"
-    ],
-    "from": "2:00 AM Jan 1",
-    "until": "8:00 AM Jan 2",
-    "headline": "Flood Watch issued January 1 at 12:52AM PST until January 2 at 8:00AM PST by NWS San Diego CA",
-    "description": "* WHAT...Flash flooding caused by excessive rainfall continues to be\npossible.\n\n* WHERE...A portion of Southwest California, including the following\nareas, Coachella Valley, Riverside County Mountains, San Diego\nCounty Coastal Areas, San Diego County Deserts, San Diego County\nMountains, San Diego County Valleys and San Gorgonio Pass near\nBanning.\n\n* WHEN...Through Saturday morning.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nExtensive street flooding and flooding of creeks and rivers are\npossible. Area creeks and streams are running high and could flood\nwith more heavy rain.\n\n* ADDITIONAL DETAILS...\n- An Atmospheric River will bring widespread moderate to heavy rain\nto the region into tonight, tapering off Saturday morning.\nRainfall rates up to 1 inch per hour are possible for the\nmountains westward, loca",
-    "instruction": "You should monitor later forecasts and be prepared to take action\nshould Flash Flood Warnings be issued.",
-    "where": "San Diego County beaches"
-   },
-   {
-    "event": "Flood Watch",
-    "area": "San Bernardino and Riverside County Valleys-The Inland Empire; San Bernardino County Mountains; Santa Ana Mountains and Foothills; Orange County Coastal; Orange County Inland",
-    "zones": [
-     "CAZ048",
-     "CAZ055",
-     "CAZ057",
-     "CAZ552",
-     "CAZ554"
-    ],
-    "from": "12:52 AM Jan 1",
-    "until": "8:00 AM Jan 2",
-    "headline": "Flood Watch issued January 1 at 12:52AM PST until January 2 at 8:00AM PST by NWS San Diego CA",
-    "description": "* WHAT...Flash flooding caused by excessive rainfall continues to be\npossible.\n\n* WHERE...A portion of Southwest California, including the following\nareas, Orange County Coastal Areas, Orange County Inland Areas, San\nBernardino County Mountains, San Bernardino and Riverside County\nValleys-The Inland Empire and Santa Ana Mountains and Foothills.\n\n* WHEN...Through Saturday morning.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations.\nCreeks and streams may rise out of their banks. Extensive street\nflooding and flooding of creeks and rivers are possible. Area\ncreeks and streams are running high and could flood with more heavy\nrain.\n\n* ADDITIONAL DETAILS...\n- An Atmospheric River will bring widespread moderate to heavy rain\nto the region into tonight, tapering off Saturday morning.\nRainfall rates up to 1 inch per hour",
-    "instruction": "You should monitor later forecasts and be prepared to take action\nshould Flash Flood Warnings be issued.",
-    "where": "Orange County beaches"
-   },
-   {
-    "event": "Gale Warning",
-    "area": "Coastal Waters from San Mateo Point to the Mexican Border and out to 10 nm; Waters from San Mateo point to the Mexican Border Extending 10 to 60 nm out including San Clemente Island",
-    "zones": [
-     "PZZ740",
-     "PZZ745"
-    ],
-    "from": "12:50 AM Jan 1",
-    "until": "1:00 AM Jan 3",
-    "headline": "Gale Warning issued January 1 at 12:50AM PST until January 3 at 1:00AM PST by NWS San Diego CA",
-    "description": "* WHAT...Southwest winds 25 to 35 kt with gusts up to 45 kt\nbecoming northwest on Saturday, and combined seas 12 to 16 ft\nexpected.\n\n* WHERE...Coastal Waters from San Mateo Point to the Mexican\nBorder and out to 10 nm and Waters from San Mateo Point to the\nMexican Border Extending 10 to 60 nm out including San\nClemente Island.\n\n* WHEN...Until 1 AM PST Sunday.\n\n* IMPACTS...Strong winds will cause hazardous seas which could\ncapsize or damage vessels and reduce visibility.\n\n* ADDITIONAL DETAILS...There is a 20% chance of storm-force\nwinds for Friday into Saturday morning. Winds weaken on Sunday\nbut conditions hazardous to small craft could persist through\nSunday morning.",
-    "instruction": "Mariners should alter plans to avoid these hazardous conditions.\nRemain in port, seek safe harbor, alter course, and/or secure the\nvessel for severe conditions.",
-    "where": "San Diego coastal waters and San Diego offshore waters"
    },
    {
     "event": "Marine Weather Statement",
@@ -12429,7 +12295,7 @@
      {
       "date": "2027-01-03",
       "label": "Sun",
-      "wind_max_kt": 10,
+      "wind_max_kt": 11,
       "wind_dir": "WNW",
       "hs_max_ft": 3.4,
       "tp_s": 9
@@ -12516,7 +12382,7 @@
      {
       "date": "2027-01-03",
       "label": "Sun",
-      "wind_max_kt": 12,
+      "wind_max_kt": 13,
       "wind_dir": "WNW",
       "hs_max_ft": 7.6,
       "tp_s": 13
@@ -12576,7 +12442,7 @@
       "label": "Sun",
       "wind_max_kt": 15,
       "wind_dir": "W",
-      "hs_max_ft": 5.7,
+      "hs_max_ft": 5.9,
       "tp_s": 13
      }
     ]
@@ -12614,15 +12480,15 @@
   "wind_now": [
    {
     "name": "San Clemente Basin",
-    "kt": 16,
-    "gust_kt": 21,
-    "observed": "1:20 PM"
+    "kt": 14,
+    "gust_kt": 19,
+    "observed": "3:50 PM"
    },
    {
     "name": "Tanner Bank",
-    "kt": 10,
-    "gust_kt": 14,
-    "observed": "1:40 PM"
+    "kt": 14,
+    "gust_kt": 17,
+    "observed": "3:40 PM"
    }
   ]
  },
@@ -12852,22 +12718,22 @@
     },
     {
      "date": "2027-01-01",
-     "temp_f": 68.6
+     "temp_f": 68.5
     }
    ],
    "surge": {
     "site": "La Jolla Cove",
     "depth_ft": 33,
     "buoy": "46254",
-    "u_m_s": 0.73,
-    "u_ft_s": 2.4,
+    "u_m_s": 0.68,
+    "u_ft_s": 2.2,
     "level": "strong"
    },
    "vis_pred": {
-    "ft": 46,
-    "lo_ft": 24,
-    "hi_ft": 80,
-    "raw_p50": 75.6,
+    "ft": 15,
+    "lo_ft": 8,
+    "hi_ft": 26,
+    "raw_p50": 24.9,
     "adjusted": true,
     "area": "la-jolla"
    }
@@ -13097,22 +12963,22 @@
     },
     {
      "date": "2027-01-01",
-     "temp_f": 68.6
+     "temp_f": 68.5
     }
    ],
    "surge": {
     "site": "La Jolla Cove",
     "depth_ft": 33,
     "buoy": "46254",
-    "u_m_s": 0.73,
-    "u_ft_s": 2.4,
+    "u_m_s": 0.68,
+    "u_ft_s": 2.2,
     "level": "strong"
    },
    "vis_pred": {
-    "ft": 46,
-    "lo_ft": 24,
-    "hi_ft": 80,
-    "raw_p50": 75.6,
+    "ft": 15,
+    "lo_ft": 8,
+    "hi_ft": 26,
+    "raw_p50": 24.9,
     "adjusted": true,
     "area": "la-jolla"
    }
@@ -13250,15 +13116,15 @@
     "site": "Point Loma kelp",
     "depth_ft": 49,
     "buoy": "46232",
-    "u_m_s": 1.24,
-    "u_ft_s": 4.1,
+    "u_m_s": 1.21,
+    "u_ft_s": 4.0,
     "level": "strong"
    },
    "vis_pred": {
-    "ft": 45,
-    "lo_ft": 24,
-    "hi_ft": 79,
-    "raw_p50": 74.6,
+    "ft": 15,
+    "lo_ft": 8,
+    "hi_ft": 26,
+    "raw_p50": 24.3,
     "adjusted": true,
     "area": "la-jolla"
    }
@@ -13396,15 +13262,15 @@
     "site": "Laguna Beach coves",
     "depth_ft": 33,
     "buoy": "46253",
-    "u_m_s": 1.14,
-    "u_ft_s": 3.7,
+    "u_m_s": 1.0,
+    "u_ft_s": 3.3,
     "level": "strong"
    },
    "vis_pred": {
-    "ft": 45,
-    "lo_ft": 24,
-    "hi_ft": 79,
-    "raw_p50": 74.3,
+    "ft": 18,
+    "lo_ft": 9,
+    "hi_ft": 31,
+    "raw_p50": 29.0,
     "adjusted": true,
     "area": "laguna"
    }
@@ -15379,19 +15245,19 @@
    "Water cooled in every zone since Dec 24: 0.6-2.9°F down on the satellite map. Warmest: Catalina at 67.5°F; coolest: Tanner / Cortes at 65.7°F.",
    "Strongest offshore break: Tanner / Cortes, 0.9°F over 4.3 nm at 32 19 x 118 53, warm side NE. It has softened over the last three map days.",
    "AIS heard no offshore stops in the last three days (most boats under 65 ft never broadcast). The same weeks last year, the fleet's stops concentrated at 14 Mile / Avalon Bank (16 h), Tanner / Cortes (13 h) and La Jolla to IB (7 h).",
-   "NWS: Special Marine Warning (LA inner waters and Catalina and outer waters to San Clemente Island) until 2:45 PM Jan 1; Gale Warning (LA inner waters and Catalina) until 9:00 PM Jan 2; Gale Warning (outer waters to San Clemente Island) until 9:00 PM Jan 2.",
+   "NWS: Gale Warning (San Diego coastal waters and San Diego offshore waters) until 1:00 AM Jan 3; Gale Warning (outer waters to San Clemente Island) until 3:00 PM Jan 2; Gale Warning (LA inner waters and Catalina) until 3:00 PM Jan 2.",
    "Our model's windiest daytime spot in the next days: South 9 / 302 / 425, W 40 kt on Fri.",
    "El Niño: weekly Niño-3.4 anomaly +3.6°C, from +3.4°C four weeks earlier."
   ],
   "diving": [
-   "Predicted visibility today: La Jolla Cove about 46 ft (24-80); La Jolla Shores about 46 ft (24-80); Point Loma and Sunset Cliffs about 45 ft (24-79); Laguna Beach about 45 ft (24-79). Our model's number, scaled to where recent shop reports landed: La Jolla x0.61 from 26 reports; Laguna Beach x0.61 from 0 reports (too few, all-area ratio).",
+   "Predicted visibility today: La Jolla Cove about 15 ft (8-26); La Jolla Shores about 15 ft (8-26); Point Loma and Sunset Cliffs about 15 ft (8-26); Laguna Beach about 18 ft (9-31). Our model's number, scaled to where recent shop reports landed: La Jolla x0.61 from 26 reports; Laguna Beach x0.61 from 0 reports (too few, all-area ratio).",
    "Just Get Wet (La Jolla) visibility posts: 0-10 ft on Dec 23, against 25 ft on Dec 17.",
-   "Water at the La Jolla nearshore buoy: 68.6°F, -0.7°F over a week and -5.9°F since Nov 18.",
+   "Water at the La Jolla nearshore buoy: 68.5°F, -0.8°F over a week and -6.0°F since Nov 18.",
    "Set height at the entries (CDIP model): La Jolla Cove Fri 7 ft, Sat 11 ft, Sun 5 ft; La Jolla Shores Fri 4 ft, Sat 9 ft, Sun 4 ft; Point Loma and Sunset Cliffs Fri 10 ft, Sat 14 ft, Sun 7 ft.",
-   "Offshore water column (Spray gliders, nearest each day): the warm top layer reached 318 ft on Dec 31, against 344 ft on Dec 22; 68.7°F at 60 ft.",
+   "Offshore water column (Spray gliders, nearest each day): the warm top layer reached 318 ft on Dec 31, against 299 ft on Dec 26; 68.7°F at 60 ft.",
    "White seabass: Surface water is 68°F, above the 55-61°F the tagged fish used; offshore, the nearest glider puts the thermocline about 312 ft down, and the cooler water they favored sits below it.",
    "Yellowtail (islands and kelp): Surface water is 68°F.",
-   "NWS: Special Marine Warning (LA inner waters and Catalina and outer waters to San Clemente Island) until 2:45 PM Jan 1; Gale Warning (LA inner waters and Catalina) until 9:00 PM Jan 2; Gale Warning (outer waters to San Clemente Island) until 9:00 PM Jan 2."
+   "NWS: Gale Warning (San Diego coastal waters and San Diego offshore waters) until 1:00 AM Jan 3; Gale Warning (outer waters to San Clemente Island) until 3:00 PM Jan 2; Gale Warning (LA inner waters and Catalina) until 3:00 PM Jan 2."
   ]
  }
 }
